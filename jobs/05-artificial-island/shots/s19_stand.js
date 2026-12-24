@@ -1,0 +1,7 @@
+// Appude building nilabadutundi: the tower stands proud, and a whole skyline pops up.
+import { Wd, actor, isle, popIn, rock, run, sea, tower } from './sea.js';
+export async function build({ dur = 1.6667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const wv = sea(stage); const I = isle(5, 1.0, { palms: 0, grass: true }); scene.add(I); for (let i = 0; i < 30; i++) { const m = rock(.55, i); const q = i / 30 * 6.283; m.position.set(Math.cos(q) * 5.5, .1, Math.sin(q) * 5); scene.add(m); } const T1 = tower(3.6, '#f4a261', 1.6, 'relief'); T1.position.set(0, 1, .4); scene.add(T1); const S = [[-2, -1.2, 4.6, '#7cc4b8'], [2, -1.2, 5.2, '#8aa9e8'], [-3.6, -2, 3.4, '#f6c9a8'], [3.6, -2.1, 3.8, '#e9a0b8'], [.2, -2.6, 6.6, '#e8e0f0']].map(([x, z, h, c]) => { const q = tower(h, c, 1.4); q.position.set(x, 1, z); scene.add(q); return q; }); const a = await actor(stage, 'engineer', { a: { eyes: 'shades', brow: 'none', mouth: 'smile', pose: 'hips' } }, [-1.25, .95, 2.4], 1.7); const b = await actor(stage, 'guy', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' } }, [1.25, .95, 2.4], 1.7);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.4, 12], look: [0, 3.0, 0], fov: 46 }, { t: dur, pos: [0, 3.8, 14], look: [0, 3.3, 0], fov: 46 }], t => { wv(t); T1.scale.setScalar(popIn(t, 0.08, .3)); T1.userData.mood('calm'); S.forEach((q, i) => { const u = popIn(t, 0.59 + i * .1, .28); q.scale.set(1, u, 1); q.visible = u > .01; }); a.bob(t, .04); b.bob(t, .1, 9); });
+}

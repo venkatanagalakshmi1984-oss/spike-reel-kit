@@ -1,0 +1,7 @@
+// Anduke chuttoo, pedda raallato goda kadataaru: boulders drop in a ring; the waves bump into them and give up.
+import { Wd, clamp01, isle, popIn, puffs, rock, run, sea, waveGuy } from './sea.js';
+export async function build({ dur = 2.8 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const wv = sea(stage); const I = isle(2.5, .9, { palms: 3 }); scene.add(I); const R = Array.from({ length: 30 }, (_, i) => { const m = rock(.62, i); scene.add(m); return m; }); const W = [-1, 1].map(s => { const w = waveGuy(1.7, 'sad'); w.scale.x = -s; scene.add(w); return w; }); const pf = puffs(scene, 20, '#ffffff', .8);
+  return run(stage, dur, [{ t: 0, pos: [0, 7.5, 12.5], look: [0, 1.4, 0], fov: 46 }, { t: dur, pos: [0, 5.6, 11.6], look: [0, 1.75, 0], fov: 46 }], t => { wv(t); R.forEach((m, i) => { const q = i / 30 * 6.283 + 1.57; const s = 0.67 + i * .045, u = clamp01((t - s) / .3); m.position.set(Math.cos(q) * 3.05, .18 + 9 * (1 - u * u), Math.sin(q) * 2.7); m.visible = t > s; }); pf.forEach((p, i) => { const k = clamp01((t - 0.97 - i * .06) / .5); const q = i / 20 * 6.283 + 1.57; p.position.set(Math.cos(q) * 3.4, .3 + k, Math.sin(q) * 3 + .2); p.material.opacity = k > 0 ? (1 - k) * .8 : 0; }); W.forEach((w, i) => { const s = i ? 1 : -1; w.scale.set(-s, 1, 1).multiplyScalar(popIn(t, 1.92)); w.position.set(s * 1.15, .6 + .06 * Math.sin(t * 8), 3.6); w.rotation.z = s * .1 * Math.sin(t * 9); }); }, { shake: t => t > 0.87 && t < 2.37 ? .03 : 0 });
+}

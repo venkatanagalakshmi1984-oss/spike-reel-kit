@@ -1,0 +1,7 @@
+// Neella paiki island vachchestundi: the island bursts out of the sea with palms and a happy crew.
+import { Wd, actor, clamp01, h1, isle, popIn, puffs, run, sea } from './sea.js';
+export async function build({ dur = 1.6333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const wv = sea(stage); const I = isle(3.0, 1.1, { palms: 4 }); scene.add(I); const pf = puffs(scene, 22, '#ffffff', 1.1); const a = await actor(stage, 'engineer', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' } }, [-.55, 1.0, .9], 1.9); const b = await actor(stage, 'guy', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'shrug' } }, [.65, 1.0, .9], 1.9);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.4, 11.4], look: [0, 2.2, 0], fov: 46 }, { t: dur, pos: [0, 3.0, 10], look: [0, 2.3, 0], fov: 46 }], t => { wv(t); const u = clamp01((t - 0.17) / .4); const y = -2 * (1 - u) * (1 - u); I.position.y = y; I.userData.palms.forEach((p, i) => p.scale.setScalar(popIn(t, 0.47 + i * .08))); for (const [c, d] of [[a, 0], [b, .12]]) { c.card.scale.setScalar(popIn(t, 0.63 + d)); c.bob(t + d, .09, 9); } pf.forEach((s, i) => { const k = clamp01((t - 0.17) / .8); const q = i / 22 * 6.28; s.position.set(Math.cos(q) * (3 + k), .2 + k * 1.3 * h1(i), Math.sin(q) * 2 + .8); s.material.opacity = k > 0 ? (1 - k) * .9 : 0; s.scale.setScalar(1 + k); }); }, { shake: t => t > 0.22 && t < 0.62 ? .05 : 0 });
+}

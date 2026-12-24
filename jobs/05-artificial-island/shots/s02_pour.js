@@ -1,0 +1,7 @@
+// Isuka poste chaalu: a giant bucket tips sand into the sea and an island pops up.
+import { M, THREE, Wd, clamp01, cyl, h1, isle, mesh, popIn, puffs, run, sea, spray } from './sea.js';
+export async function build({ dur = 1.2333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const wv = sea(stage); const I = isle(2.3, .9, { palms: 3 }); scene.add(I); const b = new THREE.Group(); b.position.set(1.0, 5.1, 0); scene.add(b); b.add(mesh(new THREE.CylinderGeometry(.95, .68, 1.6, 36, 1, true), M('#e63946', { side: THREE.DoubleSide, roughness: .4 }), 0, 0, 0)); b.add(cyl(.86, .1, '#e9c67c', 0, .55, 0)); const sp = spray(scene, 420, .1); const pf = puffs(scene, 14, '#ffffff', 1);
+  return run(stage, dur, [{ t: 0, pos: [0, 4.0, 11], look: [0, 2.9, 0], fov: 46 }, { t: dur, pos: [0, 3.6, 10], look: [0, 2.7, 0], fov: 46 }], t => { wv(t); b.rotation.z = .3 + 1.5 * Wd.ease(clamp01(t / .3)); sp(t * 1.8, clamp01((t - .1) / .15) * (t > 0.98 ? 0 : 1), [.2, 4.9, 0], [0, .8, 0], .1, 1.5); const k = clamp01((t - 0.45) / .35); I.scale.set(.3 + .7 * k, k + .001, .3 + .7 * k); I.userData.palms.forEach((p, i) => p.scale.setScalar(popIn(t, 0.75 + i * .07))); pf.forEach((s, i) => { const u = clamp01((t - 0.53) / .6); s.position.set(Math.cos(i) * 2.6 * (.6 + u * .6), .2 + u * .8 * h1(i), Math.sin(i) * 1.8 + .6); s.material.opacity = u > 0 ? (1 - u) * .8 : 0; }); }, { shake: t => t > 0.53 && t < 0.83 ? .05 : 0 });
+}
