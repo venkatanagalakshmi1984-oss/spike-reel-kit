@@ -3,7 +3,7 @@ Take the first line without a tick, make the video, then tick it. When 3 or fewe
 
 - [x] 1. How Are Artificial Islands Built in the Middle of the Sea? (jobs/05-artificial-island, the user did not like it; kept private)
 - [x] 2. How Do 3D Printers Build Real Houses? (jobs/07-3d-printed-house, 42 s; 90 s version in jobs/08-3d-printed-house-90s)
-- [ ] 3. How Does a Touchscreen Detect Our Fingers?
+- [x] 3. How Does a Touchscreen Detect Our Fingers? (jobs/09-touchscreen, 90 s)
 - [ ] 4. How Are Car Tyres Manufactured in Factories?
 - [ ] 5. How Do Automatic Doors Know When Someone Is Near?
 - [ ] 6. How Are Underground Parking Buildings Constructed?
