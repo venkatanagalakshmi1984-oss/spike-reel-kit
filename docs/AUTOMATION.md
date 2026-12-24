@@ -1,4 +1,4 @@
-# Making the daily video (automatic run, no recording)
+# Making the video (automatic run every 2 days, no recording)
 
 **Every video is about 90 seconds long (88 to 92 s). The owner asked for this.** Copy the length and pace of
 `jobs/08-3d-printed-house-90s/` (40 scenes) and the style of `jobs/06-dubai/`, which the owner liked. They did not like the island video (`jobs/05`) or the flat
@@ -8,7 +8,7 @@ About 90 s, 200 to 210 Telugu words, **1,400 to 1,500 characters**, 18 to 20 lin
 
 ## Rules
 - Free voice plan only: 20,000 characters a month, at most 2 requests at a time, one voice take per video. Never pay.
-  A 90 s video uses about 1,450, so the free plan covers about 13 videos a month.
+  A 90 s video uses about 1,450, so the free plan covers about 13 videos a month. That is why the owner chose one video every 2 days.
   If the voice tool stops with an error (no credits, no key), stop the run and say so. Never use another voice.
 - YouTube uploads are always **Private**. Only the channel owner makes a video public.
 - Never skip a check, never report a check that did not run. A failed run uploads nothing.
