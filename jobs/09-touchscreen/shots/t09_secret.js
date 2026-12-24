@@ -1,0 +1,7 @@
+// Asalu rahasyam gaaju kinda undi: Baabai the detective; the glass lifts off the phone and light comes out from under it.
+import { Wd, actor, bubble, clamp01, eyes, glass, grid, lens, phone, popIn, room, run, zoomIn } from './touch.js';
+export async function build({ dur = 2.5667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  room(stage); const p = phone(1.08); p.position.set(.75, 3.75, -.1); p.userData.mood('none'); p.userData.screen('off'); scene.add(p); const gr = grid(4, 6, 1.0, 2.35); gr.position.set(.75, 3.75, .1); scene.add(gr); const gl = glass(1.75, 3.5); scene.add(gl); const ln = lens(1.35); scene.add(ln); const lb = bubble('GLASS', 1.8, .7, { px: 300 }); scene.add(lb); const a = await actor(stage, 'babai', { a: { eyes: 'half', brow: 'smug', mouth: 'smirk', arms: [[-60, 150, -110, 210, -62, 258], [60, 150, 130, 160, 170, 90]], hat: 'flat', hatColor: '#8a5a2c' }, b: { eyes: 'shock', brow: 'up', mouth: 'open', arms: [[-60, 150, -130, 160, -150, 100], [60, 150, 130, 160, 170, 90]], hat: 'flat', hatColor: '#8a5a2c' } }, [-1.3, 0, 1.5], 2.6);
+  return run(stage, dur, zoomIn(dur, 2.8, 10, 9.2), t => { const u = Wd.ease(clamp01((t - 1.52) / .5)); gl.position.set(.75 - .5 * u, 3.75 + 1.05 * u, .25 + 1.1 * u); gl.rotation.z = .22 * u; lb.position.set(.15, 5.45, 1.6); lb.scale.setScalar(popIn(t, 1.67)); gr.visible = u > .1; gr.userData.all(Math.floor(t * 8) % 2 ? '#59f0ff' : '#c9fbff'); ln.position.set(-.45 + .12 * Math.sin(t * 5), 2.75, 1.7); a.set(t > 1.91 ? 'b' : 'a'); a.bob(t, .05); });
+}
