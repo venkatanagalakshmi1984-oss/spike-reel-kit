@@ -6,7 +6,7 @@ One finished example to copy: `jobs/04-cooker-whistle/`. Length 40-50 s, about 8
 2. Write `02-script-telugu.txt` (Telugu script, one sentence group per line) and `03-script-captions.txt` (the same words
    in English letters, same line breaks, 1-2 word chunks split by `|`). End with like, subscribe, bell icon.
 3. Voice: `python tools/make_voice.py jobs/<job>/02-script-telugu.txt jobs/<job>/audio/vo_raw.wav --max-chars 750`.
-   Free plan only, 20,000 characters a month. If it stops with an error, stop the run and report it. Never pay.
+   The user chose Charan in the lively "excited" style (the default). At most 2 requests at a time. Free plan only, 20,000 characters a month. If it stops with an error, stop the run and report it. Never pay.
    Then `ffmpeg -i vo_raw.wav -ac 1 -ar 44100 -c:a pcm_s16le vo.wav`.
 4. Word times: `python tools/align_words.py jobs/<job> <model.onnx>`. Look at the least certain words.
 5. Scenes: copy `props.js`, `village.js`, `kitchen.js` into `shots/`, add the props the story needs, write `shots.txt` and
