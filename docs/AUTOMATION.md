@@ -42,10 +42,14 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
    and a contact sheet of the whole video.
 9. Write `01-brief.md`, `07-prompts-used.md` and `upload.json` (Telugu title with `#shorts`, description with the real facts, tags).
 10. Tick the topic in `TOPICS.md`, commit the job to `main` and push.
-11. Put the mp4, and nothing else, on the branch `latest-video` as one fresh commit (force push; that branch only ever holds the
-    newest video). Check that `https://raw.githubusercontent.com/<owner>/<repo>/latest-video/<file>.mp4` answers 200 with the full size.
+11. Make a small upload copy: `ffmpeg -i <final>.mp4 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart up.mp4`
+    (about 25 MB, looks the same). Put it on the branch `latest-video` as one fresh commit (force push). **Keep every mp4 there that is not
+    on YouTube yet** (Zapier may still be waiting to upload it); drop only those that are. Check that
+    `https://raw.githubusercontent.com/<owner>/<repo>/latest-video/<file>.mp4` answers 200 with the full size.
 12. Send title, description, tags and that link **once** as JSON (`title`, `description`, `tags`, `video`) to the Zapier address
     given in the scheduled task. Zapier uploads it as Private. An answer with `"status":"success"` means Zapier received it,
     not that YouTube has the video. Never send it twice.
+    Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. Over that, the workflow waits and tries again every hour
+    (up to 30 times): a run that says `started` is waiting, not broken. Say so to the owner instead of sending it again.
 13. Finish with a short, plain message to the owner: topic, title, length, what was checked, credits used, anything that failed,
     and "watch it in YouTube Studio, then make it Public if you like it". When 3 or fewer topics are left, ask for the next list.
