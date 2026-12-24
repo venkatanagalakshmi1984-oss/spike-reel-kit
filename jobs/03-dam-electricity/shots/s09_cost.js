@@ -1,0 +1,9 @@
+// Kharchu aakasaniki vellindi: a stack of money shoots up past the clouds.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 2.0333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const nt = canvasTex(512, 128, (g, W, H) => { g.fillStyle = '#5fae6a'; g.fillRect(0, 0, W, H); g.fillStyle = '#e8f6df'; g.fillRect(0, 44, W, 40); txt(g, '\u20B9', W / 2, 68, 88, '#1f6b34'); }); const N = []; for (let i = 0; i < 46; i++) { const m = mesh(new THREE.BoxGeometry(1.9, .42, 1.0), new THREE.MeshStandardMaterial({ map: nt, roughness: .8 }), -9.3 + (h1(i) - .5) * .22, .22 + i * .43, 6); m.rotation.y = (h1(i + 60) - .5) * .4; scene.add(m); N.push(m); }
+  const cl = T.cloudTex(); for (const [x, y, z, s] of [[-13, 15, 2, 9], [-5.6, 16.5, 1, 9], [-9.6, 18.5, 0, 11]]) { const c = new THREE.Sprite(new THREE.SpriteMaterial({ map: cl, transparent: true, depthWrite: false, fog: false })); c.userData.billboard = true; c.position.set(x, y, z); c.scale.set(s, s / 2, 1); scene.add(c); }
+  const a = await actor(stage, 'engineer', { a: { eyes: 'wide', brow: 'worried', mouth: 'open', pose: 'shrug', sweat: true } }, [-11.0, 0, 6.8]);
+  return run(stage, dur, [{ t: 0, pos: [-10.1, 1.7, 13.8], look: [-10, 1.7, 5], fov: 50 }, { t: .5, pos: [-10.1, 1.7, 14], look: [-10, 2, 5], fov: 50 }, { t: dur, pos: [-10, 13, 22], look: [-9.6, 13.6, 5], fov: 52 }], t => { const n = 3 + Math.pow(clamp01(t / 1.7), 1.6) * 43; N.forEach((m, i) => { m.visible = i < n; m.position.x = -9.3 + (h1(i) - .5) * .22 + Math.sin(t * 7 + i * .16) * .01 * i; }); a.bob(t, .04, 12); });
+}

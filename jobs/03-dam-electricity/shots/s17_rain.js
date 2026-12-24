@@ -1,0 +1,10 @@
+// Varshaalu paddaayi: monsoon clouds burst over the wall, engineer under a leaf umbrella.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 1.5667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const d = dam(stage, { X: 14, level: 1.5 }); stage.sun.intensity = 1.1; stage.hemi.intensity = .95; stage.hemi.color.set('#9fb0c4'); scene.children.filter(o => o.material?.side === THREE.BackSide).forEach(o => o.material.color.set('#66727f'));
+  const cl = T.cloudTex(); for (let i = 0; i < 26; i++) { const c = new THREE.Sprite(new THREE.SpriteMaterial({ map: cl, transparent: true, depthWrite: false, fog: false, color: ['#56616d', '#6d7884', '#48525d'][i % 3] })); c.userData.billboard = true; c.position.set(30 + h1(i) * 20, 17 + h1(i + 40) * 14, -32 + h1(i + 80) * 60); c.scale.set(24, 12, 1); scene.add(c); }
+  const r = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .9, .03), new THREE.MeshBasicMaterial({ color: '#d9ecff', transparent: true, opacity: .75 }), 700); r.frustumCulled = false; r.userData.billboard = true; scene.add(r); const o = new THREE.Object3D(); const um = umbrella(); scene.add(um);
+  const a = await actor(stage, 'engineer', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', arms: [[-60, 150, -90, 230, -92, 300], [60, 150, 100, 170, 96, 90]] } }, [-6, 0, 6.6], 2.15);
+  return run(stage, dur, [{ t: 0, pos: [-13, 2.0, 9.6], look: [2, 2.6, 3], fov: 52 }, { t: dur, pos: [-12, 2.2, 9.2], look: [2, 2.3, 3], fov: 52 }], t => { v.tick(t, .4); d.tick(t); a.bob(t, .04, 9); um.position.set(-5.95, 2.32, 6.95); for (let i = 0; i < 700; i++) { const k = (h1(i) + t * 1.9) % 1; o.position.set(-11 + h1(i + 700) * 22, 13 * (1 - k), 9 - h1(i + 1400) * 15); o.rotation.z = .08; o.updateMatrix(); r.setMatrixAt(i, o.matrix); } r.instanceMatrix.needsUpdate = true; });
+}

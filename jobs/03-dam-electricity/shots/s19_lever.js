@@ -1,0 +1,8 @@
+// Appudu aayana, goda aduguna: engineer at the control wheel, one dramatic pull.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 2.3333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const d = dam(stage, { X: 14, level: 11 }); const post = new THREE.Group(); post.add(box(.5, 1.0, .4, '#59636b', 0, .5, 0)); const hw = new THREE.Group(); hw.add(mesh(new THREE.TorusGeometry(.46, .06, 12, 36), M('#e63946'))); for (let i = 0; i < 3; i++) { const b = box(.9, .06, .05, '#e63946', 0, 0, 0); b.rotation.z = i * 1.047; hw.add(b); } hw.position.set(0, 1.35, .3); post.add(hw); post.position.set(-6.9, 0, 6.6); post.rotation.y = -.5; scene.add(post); const lb = sign('GATE', 1.1, .34, { bg: '#1c1612', px: 190 }); lb.position.set(-6.9, .55, 6.95); lb.rotation.y = -.6; scene.add(lb);
+  const pull = m => ({ eyes: 'dot', brow: 'angry', mouth: m, sweat: true, arms: [[-60, 150, 10, 190, 100, 150], [60, 150, 110, 200, 140, 190]] }); const a = await actor(stage, 'engineer', { a: pull('flat'), b: pull('grin'), c: pull('shout') }, [-7.9, 0, 6.6], 2.2);
+  return run(stage, dur, [{ t: 0, pos: [-12.6, 2.0, 11.2], look: [-3, 2.6, 4], fov: 48 }, { t: dur, pos: [-11.8, 1.7, 10.2], look: [-4, 1.9, 4.6], fov: 46 }], t => { v.tick(t); d.tick(t); hw.rotation.z = -Math.max(0, t - .7) * 4; a.set(t < .7 ? 'a' : Math.floor(t * 6) % 2 ? 'b' : 'c'); a.bob(t, t > .7 ? .06 : .01, 12); });
+}

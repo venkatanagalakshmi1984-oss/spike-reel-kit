@@ -1,0 +1,20 @@
+{
+  "name": "spike-effect-telugu-10s",
+  "fps": 30,
+  "phrases": [
+    [0.13, 1.97, ["Prati car", "steering", "madhyalo"]],
+    [2.14, 3.54, ["oka padunaina", "spike", "pedithe..."]],
+    [3.89, 4.95, ["accidents", "thaggipothaayi."]],
+    [5.42, 5.78, ["Choodandi,"]],
+    [6.22, 8.60, ["ee city lo", "deshamlone", "worst drivers", "unnaru."]],
+    [9.03, 11.18, ["Traffic chief", "ippatike", "anni", "try chesaadu."]]
+  ],
+  "shots": [
+    { "file": "s1a_road",  "dur": 2.067 },
+    { "file": "s1b_cabin", "dur": 3.333, "in": "cut" },
+    { "file": "s3_city",   "dur": 3.7,   "in": "dissolve" },
+    { "file": "s4_chief",  "dur": 2.767, "in": "dissolve" }
+  ],
+  "music": { "bpm": 112, "transpose": 0 },
+  "sfx": { "ding": [2.55] }
+}

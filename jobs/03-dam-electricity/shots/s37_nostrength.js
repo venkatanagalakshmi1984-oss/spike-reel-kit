@@ -1,0 +1,8 @@
+// "Current teesesina neellalo balam undadu" ani: he lectures the villagers, glass in hand.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 2.4333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const gl = `<g transform="translate(-140 190)"><path d="M-26 -44 L-20 36 L20 36 L26 -44Z" fill="#e6f6ff" stroke="#1c1612" stroke-width="7"/><path d="M-23 -16 L-19 32 L19 32 L23 -16Z" fill="#49b0f5"/></g>`; const nm = TATA.replace(/<path d="M-26 32[^>]*>/, ''); const A1 = [[-60, 150, -110, 200, -140, 210], [60, 150, 130, 140, 140, 40]], A2 = [[-60, 150, -110, 200, -140, 210], [60, 150, 130, 150, 175, 70]];
+  const a = await actor(stage, 'tata', { a: { eyes: 'dot', brow: 'angry', mouth: 'open', arms: A1, extra: nm + gl }, b: { eyes: 'dot', brow: 'up', mouth: 'flat', arms: A2, extra: nm + gl } }, [-10.7, 0, 7.4], 2.2); const e = await actor(stage, 'engineer', { a: { eyes: 'half', brow: 'flat', mouth: 'flat', pose: 'hips' }, b: { eyes: 'half', brow: 'worried', mouth: 'wavy', arms: [[-60, 150, -90, 230, -92, 300], [60, 150, 120, 80, 40, -6]] } }, [-9.0, 0, 6.9], 2.1);
+  return run(stage, dur, [{ t: 0, pos: [-9.9, 1.7, 13.4], look: [-9.9, 1.55, 5], fov: 46 }, { t: dur, pos: [-10.1, 1.7, 12.5], look: [-9.95, 1.5, 5], fov: 46 }], t => { v.tick(t); a.set(Math.floor(t * 6) % 2 ? 'a' : 'b'); a.bob(t, .03, 8); e.set(t > 1.43 ? 'b' : 'a'); e.bob(t, .01, 4); });
+}

@@ -1,0 +1,32 @@
+﻿<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#8fb7dd}
+body{width:1800px;height:1100px;position:relative;font-family:Montserrat,sans-serif;
+ background:linear-gradient(#7fb0e6 0%,#bcd8f0 55%,#b9b3aa 55%,#a39d95 100%)}
+svg{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:64px;color:#fff;
+ -webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.55);letter-spacing:-0.5px}
+.lab{position:absolute;font:800 22px Montserrat;color:#1c1612;background:#fff9;padding:2px 8px;border-radius:6px}
+</style></head><body>
+<svg id="s" width="1800" height="1100"></svg>
+<div class="cap" style="top:960px">a spike</div>
+<script src="kit.js"></script>
+<script>
+const C=[
+ {x:170,lab:'Nervous driver',o:{hair:'side',eyes:'wide',brow:'worried',mouth:'tache',sweat:true,shirt:'#bcd6f2',tie:true,pose:'wheel'}},
+ {x:470,lab:'Traffic chief',o:{hair:'none',hat:'police',eyes:'half',brow:'flat',mouth:'flat',shirt:'#c6f03a',vest:true,pose:'down'}},
+ {x:770,lab:'Angry old man',o:{hair:'grey',hat:'flat',hatColor:'#6b6e66',eyes:'dot',brow:'angry',mouth:'shout',shirt:'#6f8a3a',buttons:true,pose:'point'}},
+ {x:1070,lab:'Reporter',o:{hair:'bob',hairColor:'#b0642a',eyes:'dot',brow:'smug',mouth:'smile',shirt:'#d1262e',pose:'hips'}},
+ {x:1370,lab:'Overconfident',o:{hair:'side',eyes:'shades',brow:'none',mouth:'smirk',shirt:'#a9cbea',belt:true,pose:'down'}},
+ {x:1650,lab:'Cheering',o:{hair:'side',hairColor:'#2a2a2a',hat:'cap',hatColor:'#2f53b8',eyes:'happy',brow:'up',mouth:'grin',shirt:'#e23b3b',pose:'wave'}},
+];
+let g='';
+C.forEach(c=>{ // ground shadow like the reference (characters cast soft shadows in 3D)
+ g+=`<ellipse cx="${c.x+40}" cy="${330+600*0.62}" rx="70" ry="12" fill="#000" opacity=".28" filter="url(#b)"/>`;
+ g+=`<g transform="translate(${c.x} 330) scale(0.62)">${char(c.o)}</g>`;
+});
+document.getElementById('s').innerHTML=`<defs><filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs>`+g;
+C.forEach(c=>{const d=document.createElement('div');d.className='lab';d.style.left=(c.x-80)+'px';d.style.top='40px';d.textContent=c.lab;document.body.appendChild(d)});
+</script></body></html>
+

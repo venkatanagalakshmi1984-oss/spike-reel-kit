@@ -1,0 +1,10 @@
+// donga kooda torch adukkuni veltaadu: masked thief politely borrows a torch from a sleepy villager.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 2.5667 } = {}) {
+  const stage = Wd.makeStage({ night: true }); const { scene } = stage;
+  const v = valley(stage, { night: true }); stage.hemi.intensity = 1.15; const L = new THREE.PointLight('#ffd98a', 30, 12, 2); L.position.set(-10, 2.6, 9.5); scene.add(L);
+  const tor = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-10" y="-14" width="56" height="28" rx="6" fill="#d62839" stroke="#1c1612" stroke-width="7"/><path d="M44 -20 h22 v40 h-22z" fill="#e9edf0" stroke="#1c1612" stroke-width="7"/></g>`;
+  const a = await actor(stage, 'thief', { ask: { eyes: 'none', mouth: 'smile', arms: [[-60, 150, -110, 190, -128, 170], [60, 150, 120, 160, 170, 130]], extra: stripes + sack + mask(8) }, got: { eyes: 'none', mouth: 'grin', arms: [[-60, 150, -110, 190, -128, 170], [60, 150, 110, 200, 140, 210]], extra: stripes + sack + mask(0) + tor(140, 210) } }, [-10.75, 0, 7], 2.15);
+  const b = await actor(stage, 'farmer', { give: { eyes: 'half', brow: 'flat', mouth: 'wavy', arms: [[-60, 150, -120, 165, -165, 135], [60, 150, 90, 230, 92, 300]], extra: tor(-185, 128, 0) }, done: { eyes: 'half', brow: 'up', mouth: 'smile', arms: [[-60, 150, -120, 120, -140, 40], [60, 150, 90, 230, 92, 300]] } }, [-9.05, 0, 7], 2.15);
+  return run(stage, dur, [{ t: 0, pos: [-10, 1.7, 13.4], look: [-9.95, 1.45, 5], fov: 46 }, { t: dur, pos: [-9.9, 1.6, 12.2], look: [-9.9, 1.35, 5], fov: 46 }], t => { v.tick(t); const g = t > 1.42; a.set(g ? 'got' : 'ask'); b.set(g ? 'done' : 'give'); a.bob(t, g ? .06 : .02, 9); b.bob(t, .01); });
+}

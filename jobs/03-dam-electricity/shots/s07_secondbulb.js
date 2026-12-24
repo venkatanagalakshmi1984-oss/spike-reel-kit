@@ -1,0 +1,9 @@
+// kaani daanni chooddaaniki inko bulb kaavaali: two villagers need a second, brighter bulb to find the first one.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 2.6667 } = {}) {
+  const stage = Wd.makeStage({ night: true }); const { scene } = stage;
+  const v = valley(stage, { night: true }); const b = bulb(.3, 'sleep'); b.position.set(-10, 1.5, 7); scene.add(b); scene.add(cyl(.05, 1.0, '#6b4524', -10, .5, 7)); const big = bulb(.42, 'happy'); scene.add(big); const L = new THREE.PointLight('#ffd070', 0, 12, 2); scene.add(L);
+  const a = await actor(stage, 'guy', { sq: { eyes: 'half', brow: 'worried', mouth: 'wavy', arms: [[-60, 150, -90, 230, -92, 300], [60, 150, 130, 120, 100, 20]] }, ah: { eyes: 'wide', brow: 'up', mouth: 'open', pose: 'point' } }, [-11.05, 0, 6.8], 2.1);
+  const c = await actor(stage, 'lady', { h: { eyes: 'dot', brow: 'flat', mouth: 'flat', arms: [[-60, 150, -120, 90, -100, -30], [60, 150, 90, 230, 92, 300]] }, i: { eyes: 'happy', brow: 'up', mouth: 'grin', arms: [[-60, 150, -120, 90, -100, -30], [60, 150, 90, 230, 92, 300]] } }, [-8.95, 0, 6.8], 2.1);
+  return run(stage, dur, [{ t: 0, pos: [-10, 1.7, 13.2], look: [-10, 1.55, 5], fov: 46 }, { t: dur, pos: [-10, 1.7, 13], look: [-10, 1.5, 5], fov: 46 }], t => { b.userData.set(.14); const on = t > 1.37; big.position.set(-9.62, 2.62, 7.1); big.userData.set(on ? .55 : 0); L.position.set(-9.8, 2.6, 9.6); L.intensity = on ? 9 : 3; a.set(on ? 'ah' : 'sq'); c.set(on ? 'i' : 'h'); a.bob(t, .02); c.bob(t, .02, 6); });
+}

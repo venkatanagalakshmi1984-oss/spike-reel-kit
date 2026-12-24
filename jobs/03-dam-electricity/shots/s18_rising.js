@@ -1,0 +1,7 @@
+// Goda venaka neellu perigaayi, perigaayi, kondanta ettuki cheraayi: cutaway, the lake climbs up the wall.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 4.2333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const c = damCut(stage, { level: -2 }); c.spin.visible = true; const e = await actor(stage, 'engineer', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' }, b: { eyes: 'wide', brow: 'up', mouth: 'open', pose: 'hips' } }, [.6, 5.4, -.4], 1.7); const s = umbrella; const ar = [0, 1, 2].map(i => { const q = arrow(.9, '#ffffff'); q.rotation.z = Math.PI; scene.add(q); return q; });
+  return run(stage, dur, [{ t: 0, pos: [.6, .5, 18], look: [.2, -.6, 0], fov: 48 }, { t: dur, pos: [.2, 1.6, 20], look: [-.1, .2, 0], fov: 48 }], t => { const u = clamp01((t - .2) / (dur - .9)); const l = -2 + 6.3 * (u * .5 + .5 * Math.floor(u * 3 + .001) / 3 + .5 / 3 * Wd.ease((u * 3) % 1)); c.setLevel(Math.min(4.3, l)); c.tick(0, 0); ar.forEach((q, i) => { q.position.set(2.3 + i * 1.15, l - .9 + .18 * Math.sin(t * 8 + i), .3); q.material.opacity = u < 1 ? 1 : Math.max(0, 1 - (t - dur + .7) * 3); }); e.set(u > .6 ? 'a' : 'b'); e.bob(t, .08); });
+}

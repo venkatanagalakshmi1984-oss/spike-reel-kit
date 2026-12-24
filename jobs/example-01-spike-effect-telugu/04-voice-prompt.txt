@@ -1,0 +1,7 @@
+Tool: Cartesia (Sonic, Telugu) or Google AI Studio (Gemini TTS).
+
+AI Studio style prompt (paste above the script):
+Read this in natural, conversational Telugu like a friendly storyteller explaining something surprising. Medium-fast pace, playful and clear. Short pause at "...".
+
+Script: see 02-script-telugu.txt
+Voice / settings used: Cartesia, model sonic-3.6, voice "Charan", language te-IN (from the file name of Nikhil's export). Result 11.36 s.

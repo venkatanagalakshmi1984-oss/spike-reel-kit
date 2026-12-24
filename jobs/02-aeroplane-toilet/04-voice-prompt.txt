@@ -1,0 +1,5 @@
+Tool: the user generated the voice from 02-script-telugu.txt and sent a WAV (63.19 s, 24 kHz mono).
+Suggested settings:
+- Cartesia: Sonic 3, Telugu, male storyteller voice, normal speed.
+- Google AI Studio (Gemini TTS) style prompt:
+  Read this in natural, conversational Telugu like a friendly storyteller explaining something surprising. Medium-fast pace, playful and clear. Short pause at '...'.

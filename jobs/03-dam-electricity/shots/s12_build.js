@@ -1,0 +1,9 @@
+// nadiki addanga, kondanta goda kattadam modalupettadu: the wall rises row by row across the river.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 3.6 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const d = dam(stage, { X: 14 }); d.rail.visible = false; const p = puffs(scene, 18, '#d9c9a8', 3);
+  const crane = new THREE.Group(); crane.add(box(.8, 24, .8, '#ffb703', 0, 12, 0)); crane.add(box(18, .7, .7, '#ffb703', -5, 24, 0)); const cab = cyl(.05, 1, '#333', -10, 20, 0); crane.add(cab); const blk = box(2.6, 1.1, 2.6, '#c6c3ba', -10, 12, 0); crane.add(blk); crane.position.set(16, 0, -11); crane.rotation.y = -.5; scene.add(crane);
+  const a = await actor(stage, 'engineer', { a: { eyes: 'dot', brow: 'angry', mouth: 'open', pose: 'point' }, b: { eyes: 'dot', brow: 'angry', mouth: 'grin', pose: 'wave' } }, [-4.6, 0, 6.9], 2.3);
+  return run(stage, dur, [{ t: 0, pos: [-11.6, 2.2, 11.2], look: [8, 1.7, -.5], fov: 52 }, { t: dur, pos: [-12.8, 2.4, 11.8], look: [9, 2.6, -1], fov: 56 }], t => { v.tick(t, .1); const n = 1 + clamp01(t / (dur - .5)) * 11.2; d.rows.forEach((r, i) => { r.visible = i < n; const u = clamp01((n - i) / .8); r.position.y = -.6 + 1.15 * (i + .5) + (1 - u) * 3; }); const s = (t * 1.6) % 1; const y = 22 - 12 * s; blk.position.y = y; cab.scale.y = 24 - y; cab.position.y = (24 + y) / 2; a.set(Math.floor(t * 3) % 2 ? 'a' : 'b'); a.bob(t, .05); p.forEach((q, i) => { const k = (h1(i) + t * 1.4) % 1; q.position.set(9 + h1(i + 3) * 2, n * 1.1 - 1 + k * 1.5, (h1(i + 8) - .5) * 24); q.material.opacity = (1 - k) * .5; }); });
+}

@@ -1,0 +1,9 @@
+node_modules/
+/renders/
+jobs/*/render/
+jobs/*/out/
+jobs/*/audio/mix.wav
+jobs/*/audio/music.wav
+jobs/*/audio/sfx.wav
+*.zip
+__pycache__/

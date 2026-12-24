@@ -1,0 +1,7 @@
+// ooru mottam!: board says ALL, every window blazes, the village dances.
+import { THREE, Wd, T, V, M, mesh, box, cyl, clamp01, popIn, canvasTex, rr, txt, sign, decal, actor, crowd, waterTank, tube, puffs, dots, h1, blueSky, umbrella, run, mask, sack, stripes, TATA, waterMat, house, palm, lamp, stars, hill, valley, wheel, bulb, dam, arrow, turbine, damCut, generator, bolt, board } from './village.js';
+export async function build({ dur = 1.4333 } = {}) {
+  const stage = Wd.makeStage({ night: true }); const { scene } = stage;
+  const v = valley(stage, { night: true }); stage.hemi.intensity = 1.4; const b = board(); b.position.set(-10, 1.4, 1.5); scene.add(b); const c = await crowd(stage, 16, { cx: -10, cz: 8.4, w: 6.6, rows: 3, dz: .8, happy: true }); const L = new THREE.PointLight('#ffd898', 60, 20, 2); L.position.set(-10, 5, 12.5); scene.add(L); const cf = dots(scene, 90, { r: .045, color: '#ffd23f', glow: .25 });
+  return run(stage, dur, [{ t: 0, pos: [-10, 2.7, 15.6], look: [-10, 3.0, 3], fov: 50 }, { t: dur, pos: [-10, 2.8, 17.4], look: [-10, 2.8, 3], fov: 52 }], t => { b.userData.show(t, [[0, '100'], [0.33, 'ALL']]); v.houses.forEach((h, i) => h.userData.lit(t > 0.28 + h1(i) * .35 || i % 2 ? 1 : 0)); v.lamps.forEach(l => l.userData.lit(t > 0.33 ? 1 : 0)); c.tick(t, .28); for (let i = 0; i < 90; i++) { const k = t - 0.33; cf.put(i, -10 + (h1(i) - .5) * 6, 8 - k * 3.6 * (.5 + h1(i + 8)) - h1(i + 90) * 2, 6 + h1(i + 40) * 4, k > 0 ? 1 : .0001); } });
+}
