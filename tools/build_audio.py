@@ -64,8 +64,11 @@ def rush(at): noise_bed(at, 1.6, .3, 14)
 def zap(at, amp=.16):
     i0 = int(at * SR); m = min(int(.22 * SR), n - i0); x = np.arange(m) / SR
     sfx[i0:i0 + m] += amp * np.sign(np.sin(2 * np.pi * 110 * x)) * (rng.random(m) > .45) * env(x, .002, .09)
+def whistle(at, amp=.13):  # pressure cooker whistle: two detuned high tones with a warble and hiss
+    i0 = int(at * SR); m = min(int(.95 * SR), n - i0); x = np.arange(m) / SR; f = 1750 + 350 * np.minimum(1, x / .15) + 35 * np.sin(2 * np.pi * 19 * x); ph = 2 * np.pi * np.cumsum(f) / SR
+    sfx[i0:i0 + m] += amp * (np.sin(ph) + .5 * np.sin(1.013 * ph) + .25 * rng.standard_normal(m)) * np.clip(np.minimum(x / .04, (m / SR - x) / .2), 0, 1)
 for c in cuts: whoosh(c)
-FX = {'whoosh': whoosh, 'ding': ding, 'click': click, 'pop': pop, 'boom': boom, 'rain': rain, 'rush': rush, 'zap': zap}
+FX = {'whoosh': whoosh, 'ding': ding, 'click': click, 'pop': pop, 'boom': boom, 'rain': rain, 'rush': rush, 'zap': zap, 'whistle': whistle}
 for name, times in E.get('sfx', {}).items():
     for at in times: FX[name](at)
 
@@ -86,3 +89,14 @@ def wr(p, a):
     w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 for nm, a in (('music', mus), ('sfx', sfx * db(-6)), ('mix', mix)): wr(os.path.join(J, 'audio', nm + '.wav'), a)
 print(f'{len(caps)} captions, timeline {DUR:.2f} s, cuts at', [round(c, 2) for c in cuts])
+
+# ---- loudness: raise the mix to about -16 LUFS with a limiter so short peaks do not hold it down ----
+import subprocess, re
+mp = os.path.join(J, 'audio', 'mix.wav'); tmp = mp[:-4] + '_loud.wav'
+def lufs(f): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+gain, target = 0.0, E.get('lufs', -16.0); now = lufs(mp)
+for _ in range(5):
+    if abs(target - now) < .15: break
+    gain = min(12, gain + target - now); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.8:level=disabled:attack=3:release=60', '-ar', '44100', '-c:a', 'pcm_s16le', tmp], check=True); now = lufs(tmp)
+if gain: os.replace(tmp, mp)
+print(f'loudness {now:.1f} LUFS (gain {gain:+.1f} dB)')

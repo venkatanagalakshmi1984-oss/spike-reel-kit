@@ -1,0 +1,8 @@
+// Endukante, neellu vanda degreela daggara aagipotaayi: cut-open pot, the thermometer climbs and jams at 100.
+import { BASE, Wd, bubble, buddy, clamp01, dots, h1, jet, kitchen, liquid, popIn, pot, run, stove, thermo } from './kitchen.js';
+export async function build({ dur = 3.4667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  kitchen(stage, { shelf: false }); const fl = stove(scene, -.45); const p = pot(true); p.position.set(-.45, BASE, 0); scene.add(p); const w = liquid(.66, .5); w.position.set(-.45, BASE + .06, 0); scene.add(w); const f = dots(scene, 40, { r: .035, color: '#e8f8ff', glow: .5 }); const j = jet(scene, 18, .4);
+  const D = [-.35, 0, .35].map((x, i) => { const b = buddy('drop', 'happy', .36); b.position.set(-.45 + x, BASE + .3, .06 + i * .01); scene.add(b); return b; }); const th = thermo(2.6); th.position.set(.82, 2.75, .5); scene.add(th); const stop = bubble('STOP!', 1.25, .5, { px: 270, bg: '#e01b1b', fg: '#fff' }); stop.position.set(-.45, 3.35, .5); scene.add(stop);
+  return run(stage, dur, [{ t: 0, pos: [.1, 2.6, 6.6], look: [.1, 2.3, 0], fov: 46 }, { t: dur, pos: [.1, 2.55, 6.1], look: [.1, 2.3, 0], fov: 46 }], t => { fl(t, 1); const c = 25 + 75 * clamp01((t - .3) / (2.00 - .3)); th.userData.set(c >= 100 ? 100 + .6 * Math.sin(t * 40) : c); const k = (c - 25) / 75; for (let i = 0; i < 40; i++) { const u = (h1(i) + t * 1.3) % 1; f.put(i, -.45 + (h1(i + 20) - .5) * 1.15, BASE + .08 + u * .46, .03, i / 40 < k ? .5 + u : .001); } j(t, k * k * .7, [-.45, BASE + .7, 0], 1.4, .6); D.forEach((b, i) => { b.position.y = BASE + .3 + Math.abs(Math.sin(t * 7 + i)) * .1 * k; }); stop.scale.setScalar(popIn(t, 2.62)); });
+}

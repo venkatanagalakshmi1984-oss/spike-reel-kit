@@ -47,10 +47,10 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
-page.on('pageerror', e => console.log('[pageerror]', e.message));
+let ready = false; page.on('pageerror', async e => { console.log('[pageerror]', e.message); if (!ready) { await browser.close(); process.exit(1); } }); // a broken shot fails at once instead of waiting 2 minutes
 const q = `shot=${shot}${opt('q') ? '&' + opt('q') : ''}${opt('dur') ? '&dur=' + opt('dur') : ''}${opt('caps') ? '&caps=' + opt('caps') + '&offset=' + (opt('offset') || 0) : ''}`;
 await page.goto(`http://127.0.0.1:${port}/index.html?${q}`, { waitUntil: 'networkidle0', timeout: 120000 });
-await page.waitForFunction('window.__ready === true', { timeout: 120000 });
+await page.waitForFunction('window.__ready === true', { timeout: 120000 }); ready = true;
 const info = await page.evaluate(() => ({ ...window.SHOT, gl: (() => { const g = document.querySelector('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })() }));
 console.log('shot', shot, info);
 

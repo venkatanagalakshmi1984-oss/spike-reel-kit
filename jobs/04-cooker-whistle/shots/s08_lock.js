@@ -1,0 +1,7 @@
+// Anduke cooker, moota gattiga bigistundi: the lid drops, twists and locks with a click.
+import { BASE, Wd, canvasTex, clamp01, cooker, decal, kitchen, popIn, rr, run, stove } from './kitchen.js';
+export async function build({ dur = 2.6333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  kitchen(stage); const fl = stove(scene); const c = cooker({ face: 'calm' }); c.position.set(0, BASE, 0); scene.add(c); const L = c.userData.lid; const lk = decal(canvasTex(300, 340, g => { g.lineWidth = 40; g.strokeStyle = '#1c1612'; g.beginPath(); g.arc(150, 130, 74, Math.PI, 0); g.lineTo(224, 180); g.moveTo(76, 130); g.lineTo(76, 180); g.stroke(); rr(g, 30, 160, 240, 166, 26, '#ffbe0b', '#1c1612', 16); g.beginPath(); g.arc(150, 232, 24, 0, 7); g.fillStyle = '#1c1612'; g.fill(); g.fillRect(140, 236, 20, 50); }), .95, 1.08, { lit: 1 }); lk.position.set(-.5, 3.4, .5); scene.add(lk);
+  return run(stage, dur, [{ t: 0, pos: [.5, 2.9, 6.2], look: [.15, 2.3, 0], fov: 46 }, { t: dur, pos: [.2, 2.6, 5.4], look: [.12, 2.2, 0], fov: 46 }], t => { fl(t, .7); const u = clamp01((t - 0.73) / .45); L.position.y = .85 + 1.5 * (1 - u * u); const r = Wd.ease(clamp01((t - 1.49) / .4)); L.rotation.y = (1 - r) * .95; lk.scale.setScalar(popIn(t, 1.88)); c.userData.mood(t > 1.88 ? 'relief' : 'calm'); }, { shake: t => (t > 1.18 && t < 1.33) || (t > 1.88 && t < 2.01) ? .04 : 0 });
+}
