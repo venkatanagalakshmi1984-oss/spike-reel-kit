@@ -17,4 +17,4 @@ Take the first line without a tick, make the video, then tick it. When 3 or fewe
 - [ ] 14. How Are Massive Stadium Roofs Built Without Pillars?
 
 ## The user's own ideas (made first when they send one)
-- [x] How Dubai was built (jobs/06-dubai, script approved by the user before the voice was made; private, waiting for the user)
+- [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
