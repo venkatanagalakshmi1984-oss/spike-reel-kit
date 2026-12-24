@@ -1,0 +1,7 @@
+// Mana Bengaluru lo ilaa oka post office ni: the printer proudly prints a red post office in Bengaluru.
+import { Wd, box, bubble, clamp01, gantry, layers, popIn, run, sign, tower, yard } from './printer.js';
+export async function build({ dur = 2.3333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage, { houses: false }); [[-4.4, -10, 4.6, '#7cc4b8'], [3.2, -11, 5.4, '#8aa9e8'], [-1.6, -13, 6.4, '#e8e0f0'], [5.8, -10, 3.8, '#e9a0b8']].forEach(([x, z, h, c]) => { const q = tower(h, c, 1.9); q.position.set(x, 0, z); scene.add(q); }); const w = layers(3.5, 2, 11, .2, '#e8623f'); scene.add(w); const rf = box(4.0, .24, 2.5, '#ffd23c', 0, 2.35, 0); scene.add(rf); const s = sign('POST OFFICE', 3.2, .72, { bg: '#c8202a', px: 135 }); s.position.set(0, 2.95, 1.1); scene.add(s); const y = bubble('BENGALURU', 2.9, .75, { px: 175, bg: '#ffbe0b' }); y.position.set(0, 5.95, .6); scene.add(y); const g = gantry(4.9, 5.4); g.position.z = -.1; scene.add(g);
+  return run(stage, dur, [{ t: 0, pos: [-1, 3.2, 12.6], look: [0, 2.9, 0], fov: 46 }, { t: dur, pos: [.4, 3.2, 11.8], look: [0, 2.9, 0], fov: 46 }], t => { y.scale.setScalar(popIn(t, 0.34)); const k = clamp01((t - 0.10) / 1.35); const p = w.userData.grow(.02 + .98 * k); const u = clamp01((t - 1.50) / .18); g.userData.head(p[0] * (1 - u), p[1] + .1 + 1.3 * Wd.ease(clamp01((t - 1.40) / .2))); rf.visible = u > 0; rf.position.y = 2.35 + 1.2 * (1 - u); s.scale.setScalar(popIn(t, 1.62)); });
+}

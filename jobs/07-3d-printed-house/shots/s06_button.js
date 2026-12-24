@@ -1,0 +1,7 @@
+// Button nokkite chaalu: Baabai belly-flops onto a giant red button.
+import { Wd, actor, bubble, clamp01, popIn, puffs, redButton, run, yard } from './printer.js';
+export async function build({ dur = 1.2333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const b = redButton(); b.scale.setScalar(1.35); scene.add(b); const a = await actor(stage, 'babai', { a: { eyes: 'happy', brow: 'up', mouth: 'tache', arms: [[-60, 150, -130, 100, -140, 0], [60, 150, 130, 100, 140, 0]] }, b: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'shrug' } }, [0, 5, .2], 2.2); const lb = bubble('START', 2.4, .85, { px: 300, bg: '#1f9d4d', fg: '#fff' }); lb.position.set(0, 4.7, .2); scene.add(lb); const pf = puffs(scene, 14, '#ffffff', .8);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.3, 9.8], look: [0, 2.9, 0], fov: 46 }, { t: dur, pos: [0, 3.0, 9], look: [0, 2.65, 0], fov: 46 }], t => { const u = clamp01((t - 0.00) / .38); const k = clamp01((t - 0.36) / .08) * (1 - .6 * clamp01((t - 0.55) / .2)); b.userData.press(k); a.card.position.y = 1.35 - .35 * k + 3.4 * (1 - u * u); a.set(u >= 1 ? 'b' : 'a'); lb.scale.setScalar(popIn(t, 0.40)); pf.forEach((s, i) => { const q = clamp01((t - 0.36) / .5); s.position.set(Math.cos(i * .45) * (1.4 + q), .6 + q * .4, Math.sin(i * .45) * .8 + .5); s.material.opacity = q > 0 ? (1 - q) * .8 : 0; }); }, { shake: t => t > 0.36 && t < 0.60 ? .07 : 0 });
+}

@@ -1,0 +1,7 @@
+// Nalabhai moodu rojullo kattesaaru: the calendar races to 43 days and everybody dances.
+import { Wd, actor, calendar, clamp01, dots, h1, run, yard } from './printer.js';
+export async function build({ dur = 1.6667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const N = [9, 21, 34, 43].map((n, i) => { const c = calendar('DAYS', '' + n, { bg: i === 3 ? '#1f9d4d' : '#e01b1b' }); c.scale.setScalar(1.15); c.position.set(0, 4.35, .3); scene.add(c); return c; }); const A = []; for (const [w, x] of [['engineer', -1.45], ['babai', 0], ['worker', 1.45]]) A.push(await actor(stage, w, { a: { eyes: 'dot', brow: 'up', mouth: 'open' }, b: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' }, c: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'shrug' } }, [x, 0, .9], 2.1)); const F = dots(scene, 70, { r: .07, color: '#ffd23c', glow: .4 });
+  return run(stage, dur, [{ t: 0, pos: [0, 2.9, 10.2], look: [0, 2.8, 0], fov: 46 }, { t: dur, pos: [0, 2.8, 9.4], look: [0, 2.8, 0], fov: 46 }], t => { const j = Math.min(3, Math.floor(clamp01((t - 0.03) / .5) * 3.99)); N.forEach((c, i) => { c.visible = i === j; }); N[3].rotation.z = Math.sin(t * 12) * .08; const o = t > 0.53; A.forEach((a, i) => { a.set(o ? (Math.floor(t * 6 + i) % 2 ? 'b' : 'c') : 'a'); a.bob(t + i * .15, o ? .28 : 0, 11); }); for (let i = 0; i < 70; i++) { const u = (h1(i) + t * .9) % 1; F.put(i, (h1(i + 30) - .5) * 5, 6.4 - u * 6, 1.4 + h1(i + 60), o ? 1 : .0001); } });
+}
