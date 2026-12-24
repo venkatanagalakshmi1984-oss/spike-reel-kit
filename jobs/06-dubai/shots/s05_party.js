@@ -1,0 +1,7 @@
+// Andaroo party chesukuntunte: the whole town dances under falling money.
+import { Wd, actor, barrel, bubble, coin, crowd, desert, h1, popIn, run } from './dubai.js';
+export async function build({ dur = 1.6667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  desert(stage); const c = await crowd(stage, 12, { cx: 0, cz: 1.6, w: 4.6, rows: 3, happy: true }); const B = [-1.5, 1.5].map(x => { const b = barrel(); b.position.set(x, 0, 2.6); scene.add(b); return b; }); const Q = Array.from({ length: 26 }, () => { const q = coin(.2); scene.add(q); return q; }); const p = bubble('PARTY!', 2.6, .95, { px: 270, bg: '#ff3d8b', fg: '#fff' }); p.position.set(0, 4.3, 1); scene.add(p); const a = await actor(stage, 'arab', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' }, b: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'shrug' } }, [0, 0, 3], 2.1);
+  return run(stage, dur, [{ t: 0, pos: [-.8, 2.9, 11.6], look: [0, 2.4, 1], fov: 46 }, { t: dur, pos: [.6, 2.6, 10.6], look: [0, 2.4, 1], fov: 46 }], t => { c.tick(t, .3); a.set(Math.floor(t * 5) % 2 ? 'a' : 'b'); a.bob(t, .25, 10); a.card.rotation.z = Math.sin(t * 10) * .12; p.scale.setScalar(popIn(t, 0.43) * (1 + .06 * Math.sin(t * 14))); B.forEach((b, i) => { b.rotation.z = Math.sin(t * 10 + i) * .1; }); Q.forEach((q, i) => { const u = (h1(i) + t * .7) % 1; q.position.set((h1(i + 40) - .5) * 5, 6 - u * 6, 1 + h1(i + 80) * 2.4); q.scale.x = Math.cos(t * 9 + i) || .01; }); });
+}

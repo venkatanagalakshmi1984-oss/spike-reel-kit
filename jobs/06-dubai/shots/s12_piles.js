@@ -1,0 +1,7 @@
+// Daadaapu rendu vandala pillarlu dinchaaru: row after row of pillars slam down; the counter runs to about 200.
+import { THREE, Wd, box, bubble, burj, clamp01, cyl, mesh, run, sandMat, sky } from './dubai.js';
+export async function build({ dur = 1.9 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  sky(stage); const sm = sandMat(1); sm.map.repeat.set(8, 6); scene.add(mesh(new THREE.BoxGeometry(60, 24, 6), sm, 0, -12, -3.02)); const b = burj(8, 1.3); b.position.set(0, .3, -1.7); scene.add(b); scene.add(box(4.6, .5, 2.4, '#9ba1a5', 0, .1, -.6)); const P = Array.from({ length: 11 }, (_, i) => { const g = new THREE.Group(); g.add(cyl(.15, 4.6, '#c4c9cc', 0, -2.3, .12)); g.add(cyl(.17, .1, '#7f868b', 0, -.05, .12)); g.position.x = (i - 5) * .42; scene.add(g); return g; }); const N = [40, 90, 140, 200].map(n => { const d = bubble((n === 200 ? '~' : '') + n, 1.9, .9, { px: 380, bg: '#ffbe0b' }); d.position.set(1.1, 3.6, .6); scene.add(d); return d; });
+  return run(stage, dur, [{ t: 0, pos: [0, .6, 11.6], look: [0, -.1, 0], fov: 46 }, { t: dur, pos: [0, .5, 10.8], look: [0, .1, 0], fov: 46 }], t => { P.forEach((g, i) => { const s = 0.09 + ((i * 7) % 11) * .1; const u = clamp01((t - s) / .14); g.scale.y = Math.max(.001, u); g.visible = u > 0; }); const j = Math.min(3, Math.floor(clamp01((t - 0.07) / .85) * 4)); N.forEach((d, i) => { d.visible = i === j; }); N[3].scale.setScalar(1 + .15 * Math.max(0, Math.sin((t - 0.92) * 9)) * (t < 1.27 ? 1 : 0)); }, { shake: t => t < 1.27 ? .04 : 0 });
+}

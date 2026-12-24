@@ -1,0 +1,7 @@
+// Peratlo goyyi tavvaadu: he digs like a machine; soil flies everywhere.
+import { M, TATA, THREE, Wd, actor, clamp01, cyl, fountain, mesh, run, valley } from './dubai.js';
+export async function build({ dur = 1.2667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  const v = valley(stage, {}); const hole = cyl(.95, .06, '#4a2f1a', -10, .03, 7.2); scene.add(hole); const hp = mesh(new THREE.ConeGeometry(.95, 1.1, 28), M('#7a4f2c', { roughness: 1 }), -8.6, .4, 6.6); scene.add(hp); const rim = mesh(new THREE.TorusGeometry(1.0, .16, 10, 30), M('#7a4f2c', { roughness: 1 }), -10, .06, 7.2); rim.rotation.x = Math.PI / 2; scene.add(rim); const ft = fountain(scene, 90, '#7a4f2c', .09, 0); const a = await actor(stage, 'tata', { a: { eyes: 'dot', brow: 'angry', arms: [[-60, 150, -20, 220, 60, 250], [60, 150, 110, 200, 90, 260]], extra: TATA }, b: { eyes: 'happy', brow: 'angry', arms: [[-60, 150, -110, 80, -90, 10], [60, 150, 110, 80, 90, 10]], extra: TATA } }, [-10.1, 0, 7.0], 2.3);
+  return run(stage, dur, [{ t: 0, pos: [-10, 3.2, 14.8], look: [-10, 1.9, 6], fov: 46 }, { t: dur, pos: [-10, 3.0, 14], look: [-10, 1.85, 6], fov: 46 }], t => { v.tick(t, .02); const k = clamp01(t / dur); const d = Math.floor(t * 9) % 2; a.set(d ? 'b' : 'a'); a.card.position.y = -.15 * k + (d ? .1 : 0); hp.scale.setScalar(.5 + .6 * k); ft(t * 1.4, 1, [-8.9, .5, 6.2], 2.4, 1.5); }, { shake: () => .02 });
+}

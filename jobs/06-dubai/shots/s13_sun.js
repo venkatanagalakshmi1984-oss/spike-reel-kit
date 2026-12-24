@@ -1,0 +1,7 @@
+// Endaki concrete paadavakundaa: an evil sun roasts a sweating concrete block.
+import { Wd, actor, block, box, desert, dots, h1, puffs, run, sun } from './dubai.js';
+export async function build({ dur = 1.7 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  desert(stage); const s = sun(2.7); s.position.set(.35, 5.0, -1); scene.add(s); const b = block(2.0, 1.6, 'worry'); b.position.set(.2, 1.15, .6); scene.add(box(2.5, 1.15, 1.3, '#8a5a2e', .2, .57, .6)); scene.add(b); b.scale.setScalar(1); const h = puffs(scene, 14, '#ffffff', .5); const D = dots(scene, 16, { r: .07, color: '#5cc3ff', glow: .4 }); const a = await actor(stage, 'engineer', { a: { eyes: 'shock', brow: 'worried', mouth: 'open', pose: 'shrug', sweat: true } }, [-1.55, 0, 1.4], 1.8);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.0, 10.6], look: [0, 2.85, 0], fov: 46 }, { t: dur, pos: [0, 2.8, 9.6], look: [0, 2.8, 0], fov: 46 }], t => { s.rotation.z = Math.sin(t * 3) * .12; s.scale.setScalar(1 + .06 * Math.sin(t * 10)); b.rotation.z = Math.sin(t * 30) * .012; a.bob(t, .05, 9); h.forEach((p, i) => { const u = (h1(i) + t * .9) % 1; p.position.set((h1(i + 3) - .5) * 1.9, 2.8 + u * .8, .5); p.material.opacity = (1 - u) * .6; }); for (let i = 0; i < 16; i++) { const u = (h1(i) + t * 1.2) % 1; const d = i % 2 ? 1 : -1; D.put(i, .2 + d * (1.0 + u * .55), 2.5 + u * 1.0 - u * u * 2.2, 1.15, 1); } });
+}
