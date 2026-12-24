@@ -1,0 +1,7 @@
+// Achcham maa amma dosa pindi kalipinatte: Amma stirs dosa batter in the kitchen, exactly like the concrete.
+import { TOP, Wd, actor, bubble, cyl, dots, h1, kitchen, popIn, run, tub } from './ninety.js';
+export async function build({ dur = 2.7 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  kitchen(stage, { shelf: false }); const T = tub(1.15, .95, '#c9ced3'); T.position.set(.75, TOP, .4); scene.add(T); T.userData.mix.material.color.set('#fff6e0'); const st = cyl(.07, 2.1, '#8a4a22', .55, 2.6, .4); scene.add(st); const lb = bubble('DOSA', 1.9, .75, { px: 330, bg: '#ffbe0b' }); lb.position.set(.45, 5.0, .8); scene.add(lb); const a = await actor(stage, 'amma', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'point' }, b: { eyes: 'dot', brow: 'smug', mouth: 'smirk', pose: 'point' } }, [-1.12, 0, 1.6], 2.8); const d = dots(scene, 24, { r: .06, color: '#fff6e0', glow: .3 });
+  return run(stage, dur, [{ t: 0, pos: [0, 3.9, 9.6], look: [0, 3.1, 0], fov: 46 }, { t: dur, pos: [0, 3.8, 8.7], look: [0, 3.1, 0], fov: 46 }], t => { a.set(t > 1.45 ? 'a' : 'b'); a.bob(t, .06, 9); st.position.set(.75 + Math.cos(t * 12) * .5, 2.7, .4 + Math.sin(t * 12) * .35); st.rotation.z = -Math.cos(t * 12) * .22; lb.scale.setScalar(popIn(t, 1.45)); for (let i = 0; i < 24; i++) { const u = (h1(i) + t * 1.6) % 1; d.put(i, .75 + (h1(i + 7) - .5) * 2 * (.4 + u), 2.0 + 1.6 * u * (1 - u) * 2, .9, 1); } });
+}

@@ -1,0 +1,7 @@
+// Santosham to kaadu, fridge pette chotu marchipoyaadu: a big sad fridge stands in the doorway; no place for it.
+import { Wd, actor, bubble, clamp01, fridge, layers, popIn, roof, run, yard } from './ninety.js';
+export async function build({ dur = 2.5667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const w = layers(3.4, 2, 11, .2); w.position.z = -2.4; scene.add(w); const r = roof(4.1, 1.3, 2.9); r.position.set(0, 2.2, -2.4); scene.add(r); const f = fridge(); f.scale.setScalar(1.12); scene.add(f); const q = bubble('WHERE?', 2.2, .8, { px: 260, bg: '#e01b1b', fg: '#fff' }); q.position.set(.65, 4.9, .8); scene.add(q); const a = await actor(stage, 'babai', { a: { eyes: 'half', brow: 'worried', mouth: 'flat', pose: 'shrug' }, b: { eyes: 'shock', brow: 'up', mouth: 'shout', arms: [[-60, 150, -150, 60, -78, -20], [60, 150, 150, 60, 78, -20]] } }, [-1.15, 0, 1.4], 2.5);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.1, 10], look: [0, 2.8, 0], fov: 46 }, { t: dur, pos: [0, 3.0, 9], look: [0, 2.8, 0], fov: 46 }], t => { const u = clamp01((t - 0.57) / .25); f.position.set(.8, 5.5 * (1 - u * u), .5); f.visible = t > 0.57; f.rotation.z = u >= 1 ? .04 * Math.sin(t * 12) : 0; f.userData.mood(t > 1.76 ? 'shout' : 'worry'); a.set(t > 1.76 ? 'b' : 'a'); a.bob(t, .05, 9); q.scale.setScalar(popIn(t, 1.76)); }, { shake: t => t > 0.79 && t < 1.02 ? .07 : 0 });
+}

@@ -1,0 +1,7 @@
+// Idi Xerox koodaa teestundaa: Pinni holds a paper up to the giant printer and asks for a photocopy.
+import { Wd, actor, bubble, canvasTex, decal, gantry, popIn, rr, run, yard } from './ninety.js';
+export async function build({ dur = 2.8 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const g = gantry(4.4, 5.6); g.position.z = -.6; g.userData.head(.75, 2.9); scene.add(g); const pg = decal(canvasTex(300, 380, g => { rr(g, 8, 8, 284, 364, 10, '#ffffff', '#1c1612', 12); g.fillStyle = '#9aa4ad'; for (let i = 0; i < 6; i++) g.fillRect(44, 60 + i * 46, i % 2 ? 150 : 210, 16); }), .8, 1.0, { lit: 1 }); pg.position.set(-.05, 2.55, 1.1); scene.add(pg); const b = bubble('XEROX?', 2.2, .8, { px: 270 }); b.position.set(-.9, 5.4, .8); scene.add(b); const a = await actor(stage, 'pinni', { a: { eyes: 'dot', brow: 'up', mouth: 'smile', pose: 'hips' }, b: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'wave' } }, [-.95, 0, 1], 2.4);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.2, 10.8], look: [0, 3.0, 0], fov: 46 }, { t: dur, pos: [0, 3.2, 9.8], look: [0, 3.0, 0], fov: 46 }], t => { const o = t > 1.19; a.set(o ? 'b' : 'a'); a.bob(t, .06, 9); pg.scale.setScalar(popIn(t, 0.70)); pg.rotation.z = .12 * Math.sin(t * 9); b.scale.setScalar(popIn(t, 1.43)); g.userData.mood(t > 1.50 ? 'shout' : o ? 'worry' : 'happy'); g.userData.head(.75, 2.9 + (t > 1.50 ? .06 * Math.sin(t * 40) : 0)); });
+}

@@ -1,0 +1,7 @@
+// Kotta illu choosi baabai edchesaadu: the new house is ready; Baabai bursts into fountains of tears.
+import { Wd, actor, bubble, door, dots, h1, layers, popIn, roof, run, win, yard } from './ninety.js';
+export async function build({ dur = 2.8667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const w = layers(3.4, 2, 11, .2); w.position.z = -2; scene.add(w); const r = roof(4.1, 1.3, 2.9); r.position.set(0, 2.2, -2); scene.add(r); const d = door(); d.position.set(0, 0, -.95); scene.add(d); for (const x of [-1.05, 1.05]) { const q = win(.55); q.position.set(x, 1.35, -.88); scene.add(q); } const nw = bubble('NEW HOUSE', 2.8, .72, { px: 170, bg: '#ffbe0b' }); nw.position.set(0, 4.6, -.6); scene.add(nw); const a = await actor(stage, 'babai', { a: { eyes: 'happy', brow: 'up', mouth: 'grin', pose: 'hips' }, b: { eyes: 'half', brow: 'worried', mouth: 'shout', pose: 'shrug' } }, [0, 0, 1.6], 2.6); const D = dots(scene, 160, { r: .06, color: '#7ecbff', glow: .5 });
+  return run(stage, dur, [{ t: 0, pos: [0, 3.0, 10], look: [0, 2.7, 0], fov: 46 }, { t: dur, pos: [0, 2.9, 8.8], look: [0, 2.7, 0], fov: 46 }], t => { nw.scale.setScalar(popIn(t, 0.23)); const o = t > 1.54; a.set(o ? 'b' : 'a'); a.bob(t, .05, 12); for (let i = 0; i < 160; i++) { const s = i % 2 ? 1 : -1, u = (h1(i) + t * 1.5) % 1; D.put(i, s * (.15 + u * 1.25), 2.12 + 1.5 * u - 3.4 * u * u, 1.8 + (h1(i + 7) - .5) * .15, o ? 1 : .0001); } });
+}

@@ -1,0 +1,7 @@
+// Pedda vaana vaste, pani aapeyaali: heavy rain; the printer panics under a small umbrella and work stops.
+import { Wd, actor, canvasTex, decal, drops, gantry, layers, popIn, run, txt, umbrella, yard } from './ninety.js';
+export async function build({ dur = 1.9333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const D = drops(scene, 260); const w = layers(3, 1.8, 6, .2); scene.add(w); const g = gantry(4.6, 5.6); g.userData.head(0, 2.4); scene.add(g); const U = umbrella(); U.scale.setScalar(1.5); U.position.set(0, 4.75, .5); scene.add(U); const s = decal(canvasTex(500, 500, c => { c.beginPath(); for (let i = 0; i < 8; i++) c.lineTo(250 + 230 * Math.cos(i * .7854 + .3927), 250 + 230 * Math.sin(i * .7854 + .3927)); c.closePath(); c.fillStyle = '#e01b1b'; c.fill(); c.lineWidth = 18; c.strokeStyle = '#fff'; c.stroke(); txt(c, 'STOP', 250, 262, 150, '#fff', 400); }), 1.5, 1.5, { lit: 1 }); s.position.set(1.15, 2.75, 2.2); scene.add(s); const a = await actor(stage, 'engineer', { a: { eyes: 'wide', brow: 'worried', mouth: 'open', pose: 'shrug' }, b: { eyes: 'dot', brow: 'angry', mouth: 'shout', pose: 'point' } }, [-1.15, 0, 2.2], 2.3);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.3, 11.2], look: [0, 3.0, 0], fov: 46 }, { t: dur, pos: [0, 3.2, 10.4], look: [0, 3.0, 0], fov: 46 }], t => { D(t); const o = t > 1.14; s.scale.setScalar(popIn(t, 1.14)); a.set(o ? 'b' : 'a'); a.bob(t, .08, 11); g.userData.mood(o ? 'worry' : 'shout'); U.rotation.z = .08 * Math.sin(t * 9); });
+}

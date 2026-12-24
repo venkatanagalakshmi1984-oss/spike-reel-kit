@@ -1,0 +1,7 @@
+// Printer lo cement posaadu: he empties a whole cement bag into the terrified printer.
+import { Wd, actor, bag, clamp01, dots, h1, officePrinter, puffs, room, run } from './ninety.js';
+export async function build({ dur = 1.8333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  room(stage); const p = officePrinter(); p.position.set(.75, 1.83, 0); scene.add(p); const b = bag(); scene.add(b); const d = dots(scene, 260, { r: .07, color: '#9ba1a5', glow: .1 }); const a = await actor(stage, 'tata', { a: { eyes: 'happy', brow: 'smug', arms: [[-60, 150, 20, 90, 130, 10], [60, 150, 110, 120, 170, 40]] } }, [-1.15, 0, 1.0], 2.7); const pf = puffs(scene, 12, '#c9cdd0', .7);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.2, 9.6], look: [0, 3.0, 0], fov: 46 }, { t: dur, pos: [.1, 3.1, 8.8], look: [0, 2.95, 0], fov: 46 }], t => { const k = Wd.ease(clamp01((t - 0.57) / .35)); b.position.set(.15 + .25 * k, 4.4 + .3 * k, .9); b.rotation.z = -2.2 * k; const on = t > 0.82; for (let i = 0; i < 260; i++) { const u = (h1(i) + t * 2.2) % 1; d.put(i, .75 + (h1(i + 9) - .5) * (.3 + u * .4), 4.2 - u * 1.3, .3, on ? 1 : .0001); } p.userData.mood(on ? 'shout' : 'worry'); p.position.x = .75 + (on ? .04 * Math.sin(t * 60) : 0); a.bob(t, .05, 9); pf.forEach((s, i) => { const u = (h1(i) + t * 1.2) % 1; s.position.set(.75 + (h1(i + 4) - .5) * 2.4, 2.9 + u * .9, .6); s.material.opacity = on ? (1 - u) * .7 : 0; }); });
+}

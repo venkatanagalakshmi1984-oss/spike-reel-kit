@@ -1,0 +1,7 @@
+// Pump to paipuloki pampistaaru: a red pump pushes lumps through the pipe up to the printer.
+import { M, THREE, Wd, gantry, mesh, pumpBox, run, tube, yard } from './ninety.js';
+export async function build({ dur = 1.8 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const p = pumpBox(); p.position.set(-1.1, 0, .6); scene.add(p); const pts = [[-.6, 1.0, .4], [.2, .75, .4], [1.15, 1.0, .3], [1.6, 2.4, .2], [1.35, 4.2, .1], [.5, 5.1, .1]]; scene.add(tube(pts, .17, '#ffd23c', { metalness: 0, roughness: .5 })); const c = new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3(...q))); const B = Array.from({ length: 6 }, () => { const m = mesh(new THREE.SphereGeometry(.3, 20, 16), M('#ffb703')); scene.add(m); return m; }); const g = gantry(4.6, 6.2); g.position.z = -.5; g.userData.head(-.3, 3.6); scene.add(g); const d = tube([[-.3, 3.6, -.4], [-.3, 2.6, -.4], [-.3, 1.9, -.4]], .11, '#a3a8aa', { metalness: 0 }); scene.add(d);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.4, 10.6], look: [0, 3.1, 0], fov: 46 }, { t: dur, pos: [0, 3.3, 9.9], look: [0, 3.1, 0], fov: 46 }], t => { B.forEach((m, i) => { const u = (t * .85 + i / 6) % 1; m.position.copy(c.getPointAt(u)); m.scale.setScalar(.75 + .25 * Math.sin(u * 3.14)); }); p.scale.set(1 + .05 * Math.sin(t * 18), 1 - .06 * Math.sin(t * 18), 1); p.userData.mood(Math.sin(t * 9) > 0 ? 'happy' : 'shout'); d.visible = t > 0.59; });
+}

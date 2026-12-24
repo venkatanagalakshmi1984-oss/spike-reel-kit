@@ -1,0 +1,7 @@
+// Chekka achchulu akkarledu, vruthaa takkuva: wooden moulds get a red cross and slide away; the waste bin is nearly empty.
+import { M, THREE, Wd, box, bubble, clamp01, cross, cyl, face, h1, mesh, plank, popIn, run, yard } from './ninety.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  yard(stage); const G = new THREE.Group(); scene.add(G); for (let i = 0; i < 6; i++) { const p = plank(3.2); p.position.set((i % 2) * .15, 2.0 + i * .36, 0); p.rotation.y = (h1(i) - .5) * .2; G.add(p); } for (const x of [-1.2, 1.2]) G.add(box(.3, 2, .4, '#8a5a2b', x, 1, 0)); const x = cross(2.5); x.position.set(0, 3.0, 1); scene.add(x); const bn = new THREE.Group(); scene.add(bn); bn.add(mesh(new THREE.CylinderGeometry(1.05, .85, 2, 36), M('#1f9d4d'), 0, 1, 0)); bn.add(cyl(1.12, .12, '#157a3a', 0, 2.02, 0)); const f = face('relief', 1.4); f.position.set(0, 1.6, 1.09); bn.add(f); bn.scale.setScalar(1.3); bn.position.y = 0; const lb = bubble('LESS WASTE', 3.4, .85, { px: 160, bg: '#1f9d4d', fg: '#fff' }); lb.position.set(0, 4.9, .5); scene.add(lb);
+  return run(stage, dur, [{ t: 0, pos: [0, 3.4, 10], look: [0, 2.9, 0], fov: 46 }, { t: dur, pos: [0, 3.3, 9.2], look: [0, 2.9, 0], fov: 46 }], t => { const k = clamp01((t - 1.20) / .3); x.scale.setScalar(popIn(t, 0.69)); G.position.x = x.position.x = -7 * k * k; bn.position.x = 6 * (1 - Wd.ease(clamp01((t - 1.20) / .35))); lb.scale.setScalar(popIn(t, 1.65)); });
+}

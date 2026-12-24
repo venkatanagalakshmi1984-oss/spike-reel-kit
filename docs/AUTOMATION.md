@@ -1,12 +1,14 @@
 # Making the daily video (automatic run, no recording)
 
-**Copy `jobs/06-dubai/`.** The channel owner liked that one. They did not like the island video (`jobs/05`) or the flat
+**Every video is about 90 seconds long (88 to 92 s). The owner asked for this.** Copy the length and pace of
+`jobs/08-3d-printed-house-90s/` (40 scenes) and the style of `jobs/06-dubai/`, which the owner liked. They did not like the island video (`jobs/05`) or the flat
 voice of the cooker video (`jobs/04`). What Dubai does well: a story from start to finish, a new joke in every scene,
-characters with feelings (even the sun and the concrete), 22 short scenes, and Taatayya getting it wrong at the end.
-About 40 s, 90 Telugu words, **at most 700 characters**.
+characters with feelings (even the sun and the concrete), short scenes (about 2.2 s each), and Taatayya getting it wrong at the end.
+About 90 s, 200 to 210 Telugu words, **1,400 to 1,500 characters**, 18 to 20 lines, about 40 scenes.
 
 ## Rules
 - Free voice plan only: 20,000 characters a month, at most 2 requests at a time, one voice take per video. Never pay.
+  A 90 s video uses about 1,450, so the free plan covers about 13 videos a month.
   If the voice tool stops with an error (no credits, no key), stop the run and say so. Never use another voice.
 - YouTube uploads are always **Private**. Only the channel owner makes a video public.
 - Never skip a check, never report a check that did not run. A failed run uploads nothing.
@@ -25,7 +27,7 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
    Check the main facts with a web search. Wrong or doubtful facts stay out of the script.
 2. Make `jobs/<NN>-<name>/` with `02-script-telugu.txt` (one sentence group per line) and `03-script-captions.txt` (the same
    words in English letters, same lines, 1-2 word chunks split by `|`). End with like, subscribe, bell icon as in Dubai.
-3. Voice: `python3 tools/make_voice.py jobs/<job>/02-script-telugu.txt jobs/<job>/audio/vo_raw.wav --max-chars 750`
+3. Voice: `python3 tools/make_voice.py jobs/<job>/02-script-telugu.txt jobs/<job>/audio/vo_raw.wav --max-chars 1550`
    (default: Charan, excited, the owner's choice). Then `ffmpeg -i vo_raw.wav -ac 1 -ar 44100 -c:a pcm_s16le vo.wav`.
 4. Word times: `python3 tools/align_words.py jobs/<job> /tmp/al.onnx`, look at the least certain words,
    then `python3 tools/tighten_voice.py jobs/<job> .34` (shortens silences and updates `words.json`).
