@@ -8,7 +8,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 5. How Do Automatic Doors Know When Someone Is Near? (jobs/11-automatic-doors, 90 s)
 - [x] 6. How Are Underground Parking Buildings Constructed? (jobs/12-underground-parking, 90 s)
 - [x] 7. How Does a Fire Sprinkler System Detect Fire? (jobs/13-fire-sprinkler, 90 s)
-- [ ] 8. How Are Massive Cruise Ships Balanced in Water? (jobs/14-cruise-ship: voice recorded, rendering)
+- [x] 8. How Are Massive Cruise Ships Balanced in Water? (jobs/14-cruise-ship, 90 s)
 - [ ] 9. How Does a Barcode Scanner Read Products Instantly?
 - [ ] 10. How Are Electric Car Batteries Manufactured?
 - [ ] 11. How Do CCTV Cameras See in Complete Darkness?
