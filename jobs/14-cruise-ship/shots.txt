@@ -19,8 +19,8 @@ return show(stage, dur, { set: 'none', cam: [3.3, 9.6, 8.8], items: [{ o: front(
 ### 17.05 dissolve e09_secret1 | Modati secret baruvantaa kinda: secret one; a big weight drops to the bottom.
 return show(stage, dur, { set: ['flat', '#ffe08a', '#ff9d5c'], cam: [3.0, 9.8, 9], items: [say('SECRET 1', 0, 5.6, @17.1, '#e01b1b'), { o: faced(weight(2.6, ''), 'happy', 1.3, 0, -.45), at: [0, 8, .4], mv: [[@18.2, @18.6, [0, 2.6, .4], 'in']] }, say('WEIGHT BELOW', 0, 4.6, @18.75, '#ffffff', { w: 3 })], shake: [[@18.6, .13]] });
 ### 19.51 cut e10_engines | Pedda enginelu indhanam tankulu anni adugunaa pedataaru: cut-open ship; engine and fuel tank sit right at the bottom.
-const w = cutSea(stage, 2.9); const s = front(3.4, 'happy', { cut: true });
-return show(stage, dur, { set: 'none', cam: [3.2, 10, 8.8], items: [{ o: s, at: [0, 3.2, 0], bob: [.04, 3] }, say('ALL AT THE BOTTOM', 0, 6.1, @21.6, '#ffd23c')], shake: [@19.9, @20.9], f: t => { w(t); s.userData.parts.forEach((p, i) => { const u = clamp01((t - [@19.65, @20.7][i]) / .25); p.visible = u > 0; p.position.y = 3.4 * -.43 + (1 - u * u) * 2.5; }); } });
+const w = cutSea(stage, 3.75); const s = front(3.0, 'happy', { cut: true });
+return show(stage, dur, { set: 'none', cam: [3.3, 10, 9], items: [{ o: s, at: [0, 3.9, 0], bob: [.04, 3] }, say('ALL AT THE BOTTOM', 0, 6.1, @21.6, '#ffd23c')], shake: [@19.9, @20.9], f: t => { w(t); s.userData.parts.forEach((p, i) => { const u = clamp01((t - [@19.65, @20.7][i]) / .25); p.visible = u > 0; p.position.y = 3.0 * -.42 + (1 - u * u) * 2.5; }); } });
 ### 23.11 cut e11_light | Pai antastulu maatram veelainanta telikagaa kadataaru: the top floors float like feathers.
 const w = cutSea(stage, 1.9);
 return show(stage, dur, { set: 'none', cam: [3.3, 9.8, 9], items: [{ o: front(3.0, 'calm'), at: [0, 2.2, 0], bob: [.05, 3] }, ...[[-1.4, 4.4], [1.4, 4.9], [-1.1, 5.4]].map(([x, y], i) => ({ o: feather(1.0), at: [x, y, .8], pop: @24.13 + i * .15, bob: [.25, 3 + i], sway: [.3, 3] })), say('TOP = LIGHT', 0, 6.2, @24.75, '#1f9d4d')], f: t => w(t) });
