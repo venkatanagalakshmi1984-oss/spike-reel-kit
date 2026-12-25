@@ -1,14 +1,14 @@
 # Daily video topics (in the user's order)
-Take the first line without a tick, make the video, then tick it. When 3 or fewer are left, ask for the next list.
+Five videos a day. When 5 or fewer topics have no script yet, ask for the next list. Tick a topic only when its video is finished.
 
 - [x] 1. How Are Artificial Islands Built in the Middle of the Sea? (jobs/05-artificial-island, the user did not like it; kept private)
 - [x] 2. How Do 3D Printers Build Real Houses? (jobs/07-3d-printed-house, 42 s; 90 s version in jobs/08-3d-printed-house-90s)
 - [x] 3. How Does a Touchscreen Detect Our Fingers? (jobs/09-touchscreen, 90 s)
-- [ ] 4. How Are Car Tyres Manufactured in Factories?
-- [ ] 5. How Do Automatic Doors Know When Someone Is Near?
-- [ ] 6. How Are Underground Parking Buildings Constructed?
-- [ ] 7. How Does a Fire Sprinkler System Detect Fire?
-- [ ] 8. How Are Massive Cruise Ships Balanced in Water?
+- [ ] 4. How Are Car Tyres Manufactured in Factories? (jobs/10-car-tyres: script ready, waiting for the owner's voice)
+- [ ] 5. How Do Automatic Doors Know When Someone Is Near? (jobs/11-automatic-doors: script ready, waiting for the owner's voice)
+- [ ] 6. How Are Underground Parking Buildings Constructed? (jobs/12-underground-parking: script ready, waiting for the owner's voice)
+- [ ] 7. How Does a Fire Sprinkler System Detect Fire? (jobs/13-fire-sprinkler: script ready, waiting for the owner's voice)
+- [ ] 8. How Are Massive Cruise Ships Balanced in Water? (jobs/14-cruise-ship: script ready, waiting for the owner's voice)
 - [ ] 9. How Does a Barcode Scanner Read Products Instantly?
 - [ ] 10. How Are Electric Car Batteries Manufactured?
 - [ ] 11. How Do CCTV Cameras See in Complete Darkness?

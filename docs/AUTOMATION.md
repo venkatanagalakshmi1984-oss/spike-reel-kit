@@ -1,19 +1,31 @@
-# Making the video (automatic run every day, no recording)
+# Making the videos (5 a day, with the owner's own voice)
+
+**Changed on 25 December 2026 at the owner's request:** the owner records the voice for every video, and we make up to 5 videos a day.
+Two parts:
+- **A. Scripts (daily scheduled run).** Keep 5 scripts ready. If scripts are still waiting for a recording, write no new ones: remind the owner which
+  ones are waiting. When all have a recording, do steps 1 and 2 for the next 5 topics, put them in `scripts-to-record.html` (big letters, one part per video),
+  commit, push and send that file. No voice tool is used.
+- **B. Videos (when recordings arrive in the chat).** For each recording do steps 3 to 13. The owner's recording is `vo_raw`; keep the owner's words:
+  if they said something differently, change the script and captions to match the recording. Never change speech speed. If a recording is unclear or a
+  line is missing, ask for that one again and go on with the others.
+
+Length: the owner speaks about 14 characters a second (earlier recordings), so a 90 s script is **1,280 to 1,340 characters**, not 1,450.
+The Charan voice (`tools/make_voice.py`) is used only if the owner asks for it again.
 
 **Every video is about 90 seconds long (88 to 92 s). The owner asked for this.** Copy the length and pace of
 `jobs/08-3d-printed-house-90s/` (40 scenes) and the style of `jobs/06-dubai/`, which the owner liked. They did not like the island video (`jobs/05`) or the flat
 voice of the cooker video (`jobs/04`). What Dubai does well: a story from start to finish, a new joke in every scene,
 characters with feelings (even the sun and the concrete), short scenes (about 2.2 s each), and Taatayya getting it wrong at the end.
-About 90 s, 200 to 210 Telugu words, **1,400 to 1,500 characters**, 18 to 20 lines, about 40 scenes.
+About 90 s, 15 to 17 lines, about 40 scenes.
 
 ## Rules
-- Free voice plan only: 20,000 characters a month, at most 2 requests at a time, one voice take per video. Never pay.
-  A 90 s video uses about 1,450, so the free plan covers about 13 videos a month. The owner knows this and still wants one every day: when the credits run out, make no video and say so.
-  If the voice tool stops with an error (no credits, no key), stop the run and say so. Never use another voice.
+- Charan voice, only when the owner asks for it: free plan only, 20,000 characters a month, at most 2 requests at a time, one voice take per video. Never pay.
+  A 90 s video uses about 1,450, so the free plan covers about 13 videos a month.
+  Never use a computer voice in place of a missing recording.
 - YouTube uploads are always **Private**. Only the channel owner makes a video public.
 - Never skip a check, never report a check that did not run. A failed run uploads nothing.
 - This repository is public: no keys, no e-mail addresses, no Zapier address in any file.
-- One video per run. Speech speed is never changed.
+- Render one video at a time. Speech speed is never changed.
 
 ## Setup in a fresh session
 ```bash
@@ -27,8 +39,7 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
    Check the main facts with a web search. Wrong or doubtful facts stay out of the script.
 2. Make `jobs/<NN>-<name>/` with `02-script-telugu.txt` (one sentence group per line) and `03-script-captions.txt` (the same
    words in English letters, same lines, 1-2 word chunks split by `|`). End with like, subscribe, bell icon as in Dubai.
-3. Voice: `python3 tools/make_voice.py jobs/<job>/02-script-telugu.txt jobs/<job>/audio/vo_raw.wav --max-chars 1550`
-   (default: Charan, excited, the owner's choice). Then `ffmpeg -i vo_raw.wav -ac 1 -ar 44100 -c:a pcm_s16le vo.wav`.
+3. Voice: save the owner's recording as `jobs/<job>/audio/vo_raw.*`, check its length and loudness. Then `ffmpeg -i vo_raw.wav -ac 1 -ar 44100 -c:a pcm_s16le vo.wav`.
 4. Word times: `python3 tools/align_words.py jobs/<job> /tmp/al.onnx`, look at the least certain words,
    then `python3 tools/tighten_voice.py jobs/<job> .34` (shortens silences and updates `words.json`).
 5. Scenes: copy `props.js`, `village.js`, `kitchen.js`, `sea.js`, `dubai.js` from `jobs/06-dubai/shots/`, add a file for the new
