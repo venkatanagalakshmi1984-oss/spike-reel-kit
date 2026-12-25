@@ -25,6 +25,7 @@ window.renderFrame = async (t) => {
   const gt = Q.get('caps') ? t + offset : t;
   const w = caps.filter(c => gt >= c[0] && gt < c[1]).pop();
   cap.textContent = w ? w[2] : '';
+  cap.style.fontSize = w && w[2].length > 19 ? Math.floor(92 * 19 / w[2].length) + 'px' : '';   // long words shrink to stay on screen
   api.stage.render(); api.stage.renderer.getContext().finish();
   return true;
 };
