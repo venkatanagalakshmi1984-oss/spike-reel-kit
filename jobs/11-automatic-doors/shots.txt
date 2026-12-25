@@ -1,0 +1,97 @@
+### 0.00 - b01_mall | Maa taatayya modatisaari shopping mall ki vellaadu: Taatayya walks up to the shining mall doors.
+const d = mall(stage);
+return show(stage, dur, { set: 'none', cam: [3.2, 11, 10], who: [['tata', -2.4, 2.9, 'happy up - ONE', { mv: [[0, @2.1, -.35]], bob: .1, f: 12, z: 1.8 }]], items: [say('FIRST TIME!', 0, 6.9, @.9, '#ffd23c', { z: 1 })] });
+### 2.38 cut b02_opens | Door daanantata ade teruchukundi: the doors slide open by themselves.
+const d = mall(stage);
+return show(stage, dur, { set: 'none', cam: [3.0, 9.8, 9], who: [['tata', -.5, 2.8, [[0, 'dot up - hips'], [@3.95, 'wide up - shrug']], { z: 1.8 }]], f: t => d.userData.open(Wd.ease(clamp01((t - @3.85) / .7))) });
+### 4.90 cut b03_ghost | Taatayya bhayapaddaadu, Dayyam Dayyam: he screams at the open door; a tiny ghost idea pops up.
+const d = mall(stage); d.userData.open(1); const gh = faced(pic(500, 600, 1.7, g => { poly(g, [[60, 560], [40, 60, 250, 40], [460, 60, 440, 560], [390, 500, 345, 560], [300, 500, 250, 560], [205, 500, 155, 560], [110, 500, 60, 560]], '#ffffff', 17); }), 'shout', .95, 0, .2);
+return show(stage, dur, { set: 'none', cam: [3.1, 9.2, 8.6], who: [['tata', -.75, 3.0, [[0, 'wide worried - HOLD'], [@6.2, 'shock worried - UP +sweat']], { z: 1.6, bob: .16, f: 18, mv: [[@6.2, dur, -1.0]] }]], items: [{ o: gh, at: [.95, 3.6, 1], pop: @6.22, bob: [.2, 7], sway: [.12, 9] }, say('GHOST!', 0, 5.7, @6.25, '#e01b1b')], shake: [[@6.22, .07], [@6.8, .06]] });
+### 7.64 cut b04_sensor | Dayyam kaadu taataa, sensor: the guy points to the small box above the door.
+const d = mall(stage, ''); d.userData.open(1);
+return show(stage, dur, { set: 'none', cam: [3.1, 9.8, 9], who: [['tata', -1.1, 3.0, 'wide worried - HOLD', { z: 1.7 }], ['guy', 1.0, 3.2, 'happy up grin UP', { z: 1.7 }]], items: [{ o: guard(1.3, 'happy'), at: [0, 5.0, .7], pulse: [.05, 8] }, say('SENSOR', 0, 6.2, @8.75, '#1f9d4d')] });
+### 9.90 cut b05_where | Adi ekkada undi annaadu: Taatayya looks for it under his own towel and behind himself.
+const d = mall(stage, ''); d.userData.open(1);
+return show(stage, dur, { set: 'none', cam: [2.9, 9.4, 8.8], who: [['tata', 0, 3.0, [[0, 'half flat - THINK'], [@10.73, 'wide up - shrug'], [@11.4, 'wide worried - hips']], { z: 1.7, mv: [[@10.7, @11.1, -.5], [@11.2, @11.6, .5]] }]], items: [say('WHERE?', 0, 5.4, @10.75, '#ffd23c')] });
+### 12.01 dissolve b06_box | Door paina oka chinna dabbaa untundi: the camera finds the small box above the door.
+const d = mall(stage, '');
+return show(stage, dur, { set: 'none', cam: [4.1, 10, 7.6], items: [{ o: guard(1.7, 'smug'), at: [0, 5.1, .7], sway: [.05, 5] }, { o: arrow2(1.1), at: [-1.15, 4.1, 1.5], pop: @13.75, rot: .75, pulse: [.1, 9] }, say('SMALL BOX', 0, 6.5, @14.15, '#ffd23c')] });
+### 15.17 cut b07_watchman | Ade ee door ki watchman: the box salutes with a cap and name tag.
+return show(stage, dur, { set: ['flat', '#cfe3ff', '#6d93e0'], cam: [3.2, 9.6, 8.8], items: [{ o: guard(3.3, 'happy'), at: [0, 3.2, .4], pop: @15.2, hop: [.1, 8] }, say('WATCHMAN', 0, 5.7, @15.95, '#2f7fd0')] });
+### 16.85 cut b08_salary | Jeetam adagadu, nidrapodu: no salary, no sleep: both signs are crossed out.
+const m = pic(500, 320, 1.7, g => { rr(g, 14, 40, 472, 240, 20, '#8fdc8a', '#1c1612', 16); cir(g, 250, 160, 74, '#dff7da', 12); txt(g, '\u20B9', 250, 166, 110, '#1c1612'); }); const z = pic(500, 500, 1.6, g => { cir(g, 250, 250, 220, '#1d2a55', 18); txt(g, 'Zz', 250, 260, 220, '#ffe14a'); });
+return show(stage, dur, { set: ['flat', '#cfe3ff', '#6d93e0'], cam: [3.2, 9.6, 8.9], items: [{ o: guard(2.1, 'smug'), at: [0, 2.7, .6] }, { o: m, at: [-.95, 4.5, .5], pop: @16.9, sway: [.06, 8] }, { o: cross(1.0), at: [-.35, 4.0, .9], pop: @17.25 }, { o: z, at: [1.0, 4.5, .5], pop: @17.71, sway: [.06, 7] }, { o: cross(1.0), at: [1.5, 4.0, .9], pop: @18.05 }], shake: [@17.25, @18.05] });
+### 18.71 dissolve b09_radar | Chaalaa doorlalo aa dabbaa nunchi kanipinchani radar tarangaalu vastaayi: wave arcs pour out of the box.
+const d = mall(stage, ''); const w = radio(scene, 6);
+return show(stage, dur, { set: 'none', cam: [3.4, 10, 9], items: [{ o: guard(1.7, 'happy'), at: [0, 5.2, .7] }, say('RADAR WAVES', 0, 6.4, @21.35, '#e01b1b'), say('INVISIBLE', 0, 3.2, @20.75, '#ffffff', { z: 1.9 })], f: t => w(t, t > @19.55 ? 1 : 0, [0, 4.7, 1.2], [0, 1.6, 1.8], .6, 3.6, .7) });
+### 22.59 cut b10_bounce | Manalni taaki venakki veltaayi: waves hit Taatayya's head and go back to the box.
+const d = mall(stage, ''); const w = radio(scene, 4), v = radio(scene, 4, '#1f9d4d'); const b = burst(scene, 40, '#ffe14a', .07);
+return show(stage, dur, { set: 'none', cam: [3.2, 9.8, 9], who: [['tata', .8, 2.9, [[0, 'dot up - hips'], [@23.0, 'wide up - HOLD']], { z: 1.7 }]], items: [{ o: guard(1.5, 'happy'), at: [-.9, 5.0, .9], jit: 0 }, say('GO', -1.1, 3.5, @22.7, '#e01b1b', { w: 1.2 }), say('COME BACK', .75, 5.6, @23.42, '#1f9d4d', { w: 2.3 })], f: t => { w(t, t < @23.7 ? 1 : 0, [-.6, 4.5, 1.3], [.6, 2.7, 1.9], .4, 1.3, 1.2); v(t, t > @23.3 ? 1 : 0, [.75, 2.9, 1.9], [-.5, 4.6, 1.3], .5, 1.1, 1.2); b(t, @23.02, [.75, 2.6, 2], 1.3); } });
+### 24.49 cut b11_walk | Manam door vaipu nadiste aa tarangaalu konchem maaripotaayi: walking closer squeezes the waves tight.
+const g1 = pic(900, 300, 3.4, g => { rr(g, 10, 10, 880, 280, 30, '#0b2a4a', '#1c1612', 16); g.beginPath(); for (let x = 40; x < 860; x += 4) g.lineTo(x, 150 + 80 * Math.sin(x / 34)); g.lineWidth = 16; g.strokeStyle = '#7dff9a'; g.stroke(); }), g2 = pic(900, 300, 3.4, g => { rr(g, 10, 10, 880, 280, 30, '#4a0b16', '#1c1612', 16); g.beginPath(); for (let x = 40; x < 860; x += 3) g.lineTo(x, 150 + 100 * Math.sin(x / 13)); g.lineWidth = 14; g.strokeStyle = '#ffd23c'; g.stroke(); }); const d = mall(stage, '');
+return show(stage, dur, { set: 'none', cam: [3.1, 9.8, 9], who: [['tata', -1.5, 2.6, 'happy up - ONE', { z: 1.7, mv: [[0, dur, .7]], bob: .12, f: 13 }]], items: [{ o: g1, at: [0, 5.1, 1.2], hide: @26.65 }, { o: g2, at: [0, 5.1, 1.2], pop: @26.65, jit: .03 }, say('CHANGED!', 0, 3.9, @26.75, '#ffd23c', { w: 2.4 })], shake: [@26.65] });
+### 27.57 cut b12_shout | Watchman arustaadu evaro vastunnaaru talupu tiy: the box shouts through a loudspeaker.
+return show(stage, dur, { set: ['flat', '#ffd9a8', '#ff7a5c'], cam: [3.3, 9.8, 8.6], items: [{ o: guard(3.3, 'shout'), at: [0, 3.0, .4], jit: .03, pulse: [.03, 18] }, say('SOMEONE IS COMING!', 0, 5.7, @29.0, '#e01b1b', { hide: @29.9 }), say('OPEN THE DOOR!', 0, 5.7, @29.91, '#1f9d4d')], shake: [@28, [@29.0, .06], [@29.91, .08]] });
+### 30.77 cut b13_motor | Ventane motor lestundi: the sleepy motor wakes with a jump.
+return show(stage, dur, { set: ['flat', '#d9ffd0', '#6cc46a'], cam: [3.1, 9.6, 8.8], items: [{ o: motorGuy(3.5), at: [0, 3.0, .4], mood: [[0, 'sleepy'], [@31.35, 'shout'], [@31.7, 'happy']], mv: [[@31.35, @31.5, [0, 3.7, .4], 'out'], [@31.5, @31.7, [0, 3.0, .4], 'in']] }, say('WAKE UP!', 0, 5.6, @31.35, '#ffd23c')], shake: [@31.35], f: (t, { I }) => I[0].u.wheel(t > @31.5 ? -t * 14 : 0) });
+### 32.03 cut b14_slide | Door pakkaki jarugutundi: the motor runs and the doors slide apart; Taatayya is still.
+const d = mall(stage, ''); const m = motorGuy(1.6, 'happy');
+return show(stage, dur, { set: 'none', cam: [3.1, 9.8, 9], who: [['tata', 0, 2.8, 'happy up - OPEN', { z: 1.7 }]], items: [{ o: m, at: [.95, 5.1, .8] }, { o: guard(1.2, 'happy'), at: [-.95, 5.15, .8] }], f: t => { m.userData.wheel(-t * 14); d.userData.open(Wd.ease(clamp01((t - @32.1) / .75))); } });
+### 33.52 dissolve b15_movers | Kaani radar ki kadilevaalle baagaa kanipistaaru: radar sees the dancing people brightly.
+const w = radio(scene, 5); inside(stage);
+return show(stage, dur, { set: 'none', cam: [3.2, 9.8, 9], who: [['guy', -1.0, 2.8, [[0, 'happy up grin wave'], [@34.4, 'happy up open UP']], { bob: .25, f: 14 }], ['lady', 1.0, 2.7, [[0, 'happy up grin wave'], [@34.4, 'happy up open UP']], { bob: .25, f: 15 }]], items: [{ o: guard(1.6, 'happy'), at: [0, 5.2, .6] }, say('MOVING = I SEE YOU', 0, 6.4, @34.45, '#1f9d4d')], f: t => w(t, .9, [0, 4.6, 1], [0, 2.4, 1.2], .6, 3, .8) });
+### 36.22 cut b16_statue | Door madhyalo bommalaa nilabadite: a man freezes like a statue between the doors.
+const d = mall(stage, ''); d.userData.open(1); const st = pic(500, 200, 1.5, g => { rr(g, 20, 20, 460, 160, 12, '#aab2b8', '#1c1612', 16); txt(g, 'STATUE', 250, 104, 84, '#1c1612'); });
+return show(stage, dur, { set: 'none', cam: [2.9, 9.6, 8.8], who: [['guy', 0, 2.9, [[0, 'dot up smile wave'], [@36.9, 'dot flat flat ONE shirt:#b9c0c6 hairc:#8b939b']], { z: 1.3, y: .55, bob: 0 }]], items: [{ o: st, at: [0, .55, 1.6], pop: @36.9 }, say('NOT MOVING', 0, 5.5, @37.35)] });
+### 38.22 cut b17_doubt | Watchman ki doubt: the box scratches its head with question marks.
+return show(stage, dur, { set: ['flat', '#cfe3ff', '#6d93e0'], cam: [3.1, 9.4, 8.6], items: [{ o: guard(3.0, 'worry'), at: [0, 3.1, .4], sway: [.1, 8] }, say('MAN OR WALL?', 0, 5.6, @38.75, '#ffd23c')] });
+### 39.50 cut b18_selfie | Maa baabai sariggaa akkade nilabadi selfie teesukunnaadu: Baabai stops in the doorway for a selfie.
+const d = mall(stage, ''); d.userData.open(1); const fl = burst(scene, 50, '#ffffff', .1);
+return show(stage, dur, { set: 'none', cam: [2.9, 9.8, 9], who: [['babai', -1.9, 3.0, [[0, 'happy up grin ONE'], [@40.85, 'smug smug smirk PUSH'], [@41.35, 'happy smug grin PUSH']], { z: 1.4, mv: [[0, @40.3, -.4]] }]], items: [{ o: phoneS(.75), at: [1.0, 2.75, 1.6], pop: @41.0 }, { o: heart(.6), at: [1.0, 4.1, 1.6], pop: @41.7, bob: [.15, 6] }, say('SELFIE!', 0, 5.5, @41.35, '#ffd23c')], f: t => fl(t, @41.6, [.9, 3.1, 1.9], 2.2) });
+### 42.54 cut b19_pappad | Mari baabai appadam ayipotaadaa: the doors close in on him; will he become a pappad?
+const d = mall(stage, ''); 
+return show(stage, dur, { set: 'none', cam: [2.9, 9.4, 8.2], who: [['babai', 0, 3.0, [[0, 'wide worried wavy OPEN +sweat'], [@43.0, 'shock worried shout OPEN +sweat']], { z: .5, jit: .02 }]], items: [{ o: chapati(1.5, false, 'worry'), at: [0, 5.0, 1.5], pop: @43.02, sway: [.2, 8] }], shake: .012, f: t => d.userData.open(1 - .42 * Wd.ease(clamp01(t / (dur - .2)))) });
+### 44.14 cut b20_no | Kaadu, akkada rendo watchman untaadu: STOP; a second box drops in, coloured red.
+return show(stage, dur, { set: ['flat', '#ffe08a', '#ff9d5c'], cam: [3.2, 9.8, 9], items: [say('NO!', 0, 4.0, @44.14, '#e01b1b', { hide: @45.0, w: 3 }), { o: guard(1.9, 'happy'), at: [-1.0, 3.2, .4], pop: @45.0 }, { o: guard(1.9, 'smug', '#b3202c'), at: [1.0, 8, .6], mv: [[@45.6, @45.95, [1.0, 3.2, .6], 'in']] }, say('WATCHMAN No. 2', 0, 5.6, @46.0, '#ffd23c')], shake: [[@44.2, .08], @45.95] });
+### 46.82 cut b21_infrared | Atani peru infrared: name board and red light from the second watchman.
+return show(stage, dur, { set: ['inside', true], cam: [3.2, 9.6, 8.7], items: [{ o: guard(3.2, 'smug', '#b3202c'), at: [0, 3.0, .4], hop: [.08, 7] }, say('INFRARED', 0, 5.6, @47.52, '#e01b1b')], shake: [@47.55] });
+### 48.58 cut b22_beams | Kantiki kanipinchani velugu to kaapalaa kaastaadu: red light lines guard the open doorway.
+const d = mall(stage, ''); d.userData.open(1); const b = beams(scene, -1.6, 1.6, 1.2, 4.2, 8, .5);
+return show(stage, dur, { set: 'none', cam: [3.2, 10, 9], items: [{ o: guard(1.6, 'smug', '#b3202c'), at: [0, 5.1, .7] }, { o: eyes(1.4), at: [-.9, 3.0, 1.5], pop: @48.6, hide: @49.6 }, { o: cross(1.2), at: [-.9, 3.0, 1.8], pop: @49.06, hide: @49.6 }, say('INVISIBLE LIGHT', 0, 6.35, @49.66, '#e01b1b')], f: t => b(t, t > @49.6 ? 1 : .15) });
+### 51.46 cut b23_stop | Aagu, ikkada manishi unnaadu, antaadu: the red watchman blocks the closing doors.
+const d = mall(stage, ''); const b = beams(scene, -1.6, 1.6, 1.2, 4.2, 8, 1.0);
+return show(stage, dur, { set: 'none', cam: [3.1, 9.6, 8.6], who: [['babai', 0, 2.9, 'shock worried wavy HOLD +sweat', { z: .8 }]], items: [{ o: guard(1.9, 'shout', '#b3202c'), at: [0, 4.75, 1.4], jit: .03 }, say('STOP!', 0, 6.1, @51.46, '#e01b1b')], shake: [[@51.5, .08], @52.58], f: t => { b(t, 1); d.userData.open(.55 - .1 * clamp01(t / .3)); } });
+### 53.14 cut b24_safe | Door moosukodu, Baabai safe: the doors go back; Baabai dances; safe sign.
+const d = mall(stage, ''); const b = burst(scene, 70, '#ffe14a', .09);
+return show(stage, dur, { set: 'none', cam: [2.9, 9.8, 9], who: [['babai', 0, 3.0, [[0, 'wide worried wavy HOLD +sweat'], [@54.0, 'dot up smile hips'], [@54.87, 'happy up grin UP']], { z: 1.3, bob: .15, f: 11 }]], items: [say('BAABAI SAFE!', 0, 5.6, @54.87, '#1f9d4d')], f: t => { d.userData.open(.45 + .55 * Wd.ease(clamp01((t - @53.2) / .6))); b(t, @54.9, [0, 4, 1.8], 3); } });
+### 56.29 dissolve b25_dogman | Manishaa kukkaa ani deeniki saadhaaranangaa teleedu: the box looks at a man and a dog and cannot tell.
+return show(stage, dur, { set: ['flat', '#cfe3ff', '#6d93e0'], cam: [3.0, 9.8, 9.2], who: [['guy', -1.15, 2.6, 'happy up grin wave']], items: [{ o: dog(1.8), at: [1.0, 1.85, 1.2], hop: [.1, 9] }, { o: guard(1.9, 'worry'), at: [0, 4.6, .4], sway: [.12, 7] }, say('SAME SAME?', 0, 6.0, @57.9, '#ffd23c')] });
+### 59.21 cut b26_vip | Anduke veedhi kukka koodaa VIP laagaa lopaliki vellagaladu: a street dog walks in on a red carpet, doors open.
+const d = mall(stage, 'WELCOME'); const cp = carpet(2.2, 7); cp.position.z = 2; scene.add(cp); const b = burst(scene, 60, '#ffe14a', .09);
+return show(stage, dur, { set: 'none', cam: [2.9, 9.8, 9], items: [{ o: dog(2.4, false, 'smug'), at: [-3, 1.9, 1.6], mv: [[0, @60.4, [-.2, 1.9, 1.6], 'lin']], hop: [.1, 12], hide: @60.5 }, { o: dog(2.6, true), at: [-.1, 2.1, 1.6], pop: @60.5, hop: [.1, 9] }, say('VIP', 0, 4.4, @60.55, '#1c1612', { w: 1.7 })], f: t => { d.userData.open(Wd.ease(clamp01((t - @60.6) / .7))); b(t, @60.6, [0, 3.4, 2], 2.6); } });
+### 62.69 dissolve b27_years | Daadaapu rendu vela ella kritame: a clock runs back two thousand years; the mall turns into a temple.
+const T = temple(4.0), H = ['TODAY', '1500', '1000', '500', '2000\nYEARS AGO'];
+return show(stage, dur, { set: 'desert', cam: [3.2, 10, 9.2], items: [{ o: T, at: [0, 2.4, 0], pop: @63.9 }, ...H.map((h, i) => Object.assign(say(h, 0, i === 4 ? 5.7 : 4, [@62.7, @62.95, @63.15, @63.35, @63.55][i], '#ffd23c', { w: i === 4 ? 3.2 : 2.8 }), { hide: [@62.95, @63.15, @63.35, @63.55, 99][i] }))] });
+### 64.65 cut b28_heron | Greeku engineer Heron automatic gudi talupulu design chesaadu: Heron shows his temple drawing and the doors open.
+const T = temple(3.3);
+return show(stage, dur, { set: 'desert', cam: [3.0, 10, 9], who: [['guy', -1.2, 3.0, [[0, 'half smug smirk hips hairc:#d9d5ca shirt:#fbfaf4'], [@66.33, 'happy up grin REACH hairc:#d9d5ca shirt:#fbfaf4']], { z: 1.6 }]], items: [{ o: T, at: [.65, 3.1, 0] }, say('HERON, GREEK ENGINEER', 0, 5.9, @65.65), say('AUTO DOORS!', .2, 5.0, @66.99, '#1f9d4d', { w: 2.6 })], f: t => T.userData.open(Wd.ease(clamp01((t - @66.5) / .7))) });
+### 68.67 dissolve b29_fire | Gudi mundu manta pedite neella baruvu: a fire is lit in front; hot air moves water into a bucket.
+const F = fire(1.4), w = flow(scene, 50, '#58b9f5', .07, .3);
+return show(stage, dur, { set: 'desert', cam: [3.1, 10, 9], items: [{ o: temple(3.6), at: [0, 3.9, -1.4] }, { o: F, at: [-1.05, 3.0, .8], pop: @69.17 }, { o: pail(1.4, .2), at: [1.0, 2.6, .8], hide: @70.5 }, { o: pail(1.4, .75), at: [1.0, 2.6, .8], pop: @70.5 }, say('FIRE', -1.05, 4.5, @69.2, '#ff7a1a', { w: 1.5 }), say('WATER WEIGHT', .7, 5.3, @70.3, '#2f7fd0', { w: 2.3 })], f: t => { F.userData.tick(t); w(t, t > @69.9 ? 1 : 0, [-.6, 2.2, 1], [.95, 3.1, 1], .5, .2, 1.4); } });
+### 71.09 cut b30_ropes | Taallu talupulani laagutaayi: the heavy bucket goes down, the ropes pull and the temple doors open.
+const T = temple(3.9), R = [rope(), rope(), rope()]; R.forEach(r => scene.add(r)); const W1 = roll(.6);
+return show(stage, dur, { set: 'desert', cam: [3.1, 10, 9], items: [{ o: T, at: [-.35, 3.3, 0] }, { o: W1, at: [1.35, 5.0, .7], spin: -6 }, { o: pail(1.1, .75), at: [1.35, 3.8, .8], mv: [[@71.7, @72.7, [1.35, 2.2, .8]]] }, say('PULL!', -.4, 5.9, @72.19, '#ffd23c')], f: (t, { I }) => { const u = Wd.ease(clamp01((t - @71.7) / 1)); T.userData.open(u); const y = I[2].g.position.y; R[0].userData.set([1.35, 5.0], [1.35, y + .4], .75); R[1].userData.set([1.3, 5.2], [-.05 + .25 * u, 2.95], .6); R[2].userData.set([1.3, 5.1], [-.65 - .25 * u, 2.95], .6); } });
+### 73.13 cut b31_shock | Current ledu, janam maatram shock: no plug needed, but the people are shocked.
+return show(stage, dur, { set: 'desert', cam: [3.0, 9.8, 9], who: [['farmer', -1.3, 2.5, [[0, 'dot up smile hips'], [@74.15, 'shock worried shout UP +sweat']], { bob: .12, f: 13 }], ['lady', 0, 2.4, [[0, 'dot up smile hips'], [@74.15, 'shock worried open HOLD']], { bob: .12, f: 12 }], ['mama', 1.3, 2.6, [[0, 'dot up smile hips'], [@74.15, 'shock worried shout UP']], { bob: .12, f: 14 }]], items: [{ o: plug(1.4), at: [-.7, 4.6, .6], pop: @73.2 }, { o: cross(1.0), at: [-.2, 4.2, 1], pop: @73.55 }, say('SHOCK!', .4, 5.7, @74.8, '#ffd23c')], shake: [@73.55, [@74.8, .08]] });
+### 75.55 dissolve b32_learn | Idantaa nerchukunna taatayya intiki vachi: proud Taatayya walks home like a professor.
+return show(stage, dur, { set: 'yard', cam: [2.9, 9.8, 9.2], who: [['tata', -2.0, 3.0, 'smug smug - ONE', { mv: [[0, dur, .8]], bob: .12, f: 12 }]], items: [say('SENSOR EXPERT', 0, 5.5, @76.5, '#1f9d4d')] });
+### 77.79 cut b33_waving | Maamoolu talupu mundu chetulu oopaadu: he waves his hands at an ordinary wooden door.
+return show(stage, dur, { set: 'room', cam: [3.0, 9.8, 9], who: [['tata', -1.0, 3.0, [[0, 'happy up - wave'], [@78.5, 'happy up - UP'], [@78.8, 'happy up - OPEN'], [@79.1, 'happy up - UP'], [@79.4, 'happy up - OPEN']], { bob: .16, f: 14, z: 1.6 }]], items: [{ o: homeDoor(2.4), at: [.8, 2.2, 1.0] }, say('OPEN! OPEN!', 0, 5.5, @78.55, '#ffd23c')] });
+### 79.80 cut b34_broken | Sensor paadaindi annaadu: he complains the sensor is broken; the door has a bored face.
+return show(stage, dur, { set: 'room', cam: [3.0, 9.6, 8.9], who: [['tata', -1.05, 3.0, 'wide angry - PUSH', { z: 1.6, bob: .1 }]], items: [{ o: homeDoor(2.4), at: [.8, 2.2, 1.0] }, { o: mug('smug', 1.4), at: [.8, 3.3, 1.1] }, say('SENSOR BROKEN!', 0, 5.6, @80.24, '#e01b1b')] });
+### 81.66 cut b35_granny | Lopala nunchi naayanamma arichindi mundu gadiya tiyyandi: grandmother shouts from behind the bolted door; the bolt slides.
+const B = boltPic(2.1);
+return show(stage, dur, { set: 'room', cam: [3.1, 9.6, 8.6], who: [['amma', -1.05, 2.9, [[0, 'half angry flat hips hairc:#c9ccd1 shirt:#8f5bd6'], [@82.68, 'wide angry shout PUSH hairc:#c9ccd1 shirt:#8f5bd6']], { bob: .12, f: 12, z: 1.6 }]], items: [{ o: B, at: [.72, 3.5, .8], pop: @83.3, jit: .01 }, say('OPEN THE BOLT FIRST!', 0, 5.6, @83.5, '#e01b1b')], shake: [@82.7, [@83.5, .06]], f: t => B.userData.slide(Wd.ease(clamp01((t - @84.0) / .4))) });
+### 84.96 dissolve b36_subscribe | Like, subscribe, bell icon: buttons land on each word in front of the big watchman box.
+const b = guard(4.2, 'happy'); b.userData.tick = t => { b.rotation.z = .06 * Math.sin(t * 5); };
+return ending(stage, dur, [@85.44, @86.2, @86.9, @87.24], b, [0, 3.3, -3.4], ['guy', 'babai', 'tata']);
