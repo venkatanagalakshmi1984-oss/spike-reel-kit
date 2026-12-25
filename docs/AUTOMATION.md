@@ -42,10 +42,11 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
 3. Voice: save the owner's recording as `jobs/<job>/audio/vo_raw.*`, check its length and loudness. Then `ffmpeg -i vo_raw.wav -ac 1 -ar 44100 -c:a pcm_s16le vo.wav`.
 4. Word times: `python3 tools/align_words.py jobs/<job> /tmp/al.onnx`, look at the least certain words,
    then `python3 tools/tighten_voice.py jobs/<job> .34` (shortens silences and updates `words.json`).
-5. Scenes: copy `props.js`, `village.js`, `kitchen.js`, `sea.js`, `dubai.js` from `jobs/06-dubai/shots/`, add a file for the new
-   topic that starts with `export * from './dubai.js'`, then write `shots.txt` and `video.json` (`lib` is the new file).
-   Write one name per `export` line. Then `python3 tools/make_shots.py jobs/<job>` and `python3 tools/build_audio.py jobs/<job>`.
-6. Test pictures: `tools/stills.sh jobs/<job>`, put them in contact sheets with `montage` and look at every one.
+5. Scenes: `shared/new_job.sh jobs/<job>` copies the picture libraries. Add one file for the new topic that starts with
+   `export * from './kit.js'` (one name per `export` line; look at `jobs/11-automatic-doors/shots/doors.js`), then write `shots.txt` with
+   `show(stage, dur, {set, cam, who, items, shake, f})` (explained at the top of `shared/kit.js`; copy the style of jobs 10-14, 33-37 scenes).
+   `python3 shared/autosfx.py jobs/<job> <name>-telugu <lib> <bpm> <transpose>` writes `video.json` with the sound effects.
+6. Test pictures: `shared/check.sh jobs/<job> A <folder> [scene:time,time ...]` builds everything and makes contact sheets. Look at every one.
    Fix: anything cut off at the edges, captions over a face (caption height = camera look y minus 0.2 x visible height),
    things hidden behind water, soil or signs, things poking through each other. Look again after fixing.
 7. Render in the background: `tools/render_all.sh jobs/<job>`, then `node tools/render_job.mjs jobs/<job> --assemble`.
