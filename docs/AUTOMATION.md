@@ -61,7 +61,9 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
 12. Send title, description, tags and that link **once** as JSON (`title`, `description`, `tags`, `video`) to the Zapier address
     given in the scheduled task. Zapier uploads it as Private. An answer with `"status":"success"` means Zapier received it,
     not that YouTube has the video. Never send it twice.
-    Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. Over that, the workflow waits and tries again every hour
-    (up to 30 times): a run that says `started` is waiting, not broken. Say so to the owner instead of sending it again.
+    Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. Refused tries seem to
+    count too, so never retry every hour: the workflow waits 25 hours between tries (3 tries). Never send more than 5 in 24 hours.
+    A run that says `started` is waiting: do not send it again. If the limit is full, offer the owner a page with download
+    links and texts, so they can upload by hand.
 13. Finish with a short, plain message to the owner: topic, title, length, what was checked, credits used, anything that failed,
     and "watch it in YouTube Studio, then make it Public if you like it". When 3 or fewer topics are left, ask for the next list.
