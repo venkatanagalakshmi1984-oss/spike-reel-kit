@@ -1,0 +1,5 @@
+# 18: How chocolate is made in factories (Telugu, 90 s)
+Status: script ready, waiting for the owner's recording.
+
+Facts checked: Cocoa beans ferment for some days (up to about eight), are dried, roasted, cracked and the shells blown away, ground to a paste, mixed (conched) from about 4 up to 72 hours, tempered by controlled cooling and slight reheating for shine and snap, then moulded. Aztecs used cocoa beans as money. The Lindt weekend story was left out: sources call it doubtful.
+Sources: ift.org, curious.science.org.au, icco.org, science.howstuffworks.com, sciencefocus.com, worldhistory.org, bigthink.com
