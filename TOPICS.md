@@ -11,7 +11,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 8. How Are Massive Cruise Ships Balanced in Water? (jobs/14-cruise-ship, 90 s)
 - [ ] 9. How Does a Barcode Scanner Read Products Instantly? (jobs/15-barcode-scanner, script ready, waiting for the recording)
 - [x] 10. How Are Electric Car Batteries Manufactured? (jobs/16-ev-battery, 90 s)
-- [ ] 11. How Do CCTV Cameras See in Complete Darkness? (jobs/17-cctv-darkness, script ready, waiting for the recording)
+- [x] 11. How Do CCTV Cameras See in Complete Darkness? (jobs/17-cctv-darkness, 90 s)
 - [ ] 12. How Is Chocolate Manufactured in Huge Factories? (jobs/18-chocolate-factory, script ready, waiting for the recording)
 - [ ] 13. How Do Automatic Number Plate Recognition Cameras Work? (jobs/19-number-plate-camera, script ready, waiting for the recording)
 - [ ] 14. How Are Massive Stadium Roofs Built Without Pillars?
