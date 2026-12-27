@@ -9,7 +9,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 6. How Are Underground Parking Buildings Constructed? (jobs/12-underground-parking, 90 s)
 - [x] 7. How Does a Fire Sprinkler System Detect Fire? (jobs/13-fire-sprinkler, 90 s)
 - [x] 8. How Are Massive Cruise Ships Balanced in Water? (jobs/14-cruise-ship, 90 s)
-- [ ] 9. How Does a Barcode Scanner Read Products Instantly? (jobs/15-barcode-scanner, script ready, waiting for the recording)
+- [x] 9. How Does a Barcode Scanner Read Products Instantly? (jobs/15-barcode-scanner, 90 s)
 - [x] 10. How Are Electric Car Batteries Manufactured? (jobs/16-ev-battery, 90 s)
 - [x] 11. How Do CCTV Cameras See in Complete Darkness? (jobs/17-cctv-darkness, 90 s)
 - [x] 12. How Is Chocolate Manufactured in Huge Factories? (jobs/18-chocolate-factory, 90 s)
