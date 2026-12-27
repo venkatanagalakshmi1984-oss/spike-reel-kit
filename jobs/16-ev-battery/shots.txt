@@ -26,7 +26,7 @@ const F = foil(3.7, 1.35, '#e08a4a', 'COPPER');
 return show(stage, dur, { set: 'factory', cam: [3.1, 10, 9], items: [{ o: F, at: [0, 2.7, .3] }, { o: slotDie(1.4), at: [-1.6, 4.25, .8] }, say('COPPER FOIL', 0, 6.0, @20.85, '#e07b30')], f: (t, { I }) => { const u = Wd.ease(clamp01((t - @19.7) / 1.8)); F.userData.coat(u * .97); I[1].g.position.x = -1.7 + 3.0 * u; } });
 ### 21.80 cut b12_alu | Aluminium reku meeda poostaaru: the same on a silver aluminium foil.
 const F = foil(3.7, 1.35, '#cdd6de', 'ALUMINIUM');
-return show(stage, dur, { set: 'factory', cam: [3.1, 9.8, 9], items: [{ o: F, at: [0, 2.7, .3] }, { o: slotDie(1.4), at: [-1.6, 4.25, .8] }, say('ALUMINIUM FOIL', 0, 6.0, @21.85, '#59636b')], f: (t, { I }) => { const u = Wd.ease(clamp01((t - @22.3) / 1.2)); F.userData.coat(u * .97); I[1].g.position.x = -1.7 + 3.0 * u; } });
+return show(stage, dur, { set: 'factory', cam: [3.1, 9.8, 9], items: [{ o: F, at: [0, 2.7, .3] }, { o: slotDie(1.4), at: [-1.6, 4.25, .8] }, say('ALUMINIUM FOIL', 0, 6.0, @21.85, '#4a4f57')], f: (t, { I }) => { const u = Wd.ease(clamp01((t - @22.3) / 1.2)); F.userData.coat(u * .97); I[1].g.position.x = -1.7 + 3.0 * u; } });
 ### 23.70 cut b13_hair | Aa rekulu mana ventruka kante sannam: under a lens the hair is far thicker than the foil.
 return show(stage, dur, { set: ['flat', '#fff4d6', '#ffc27a'], cam: [3.2, 9.8, 9], items: [{ o: hairLine(3.5), at: [0, 4.2, .3], pop: @24.5 }, say('YOUR HAIR', 0, 5.5, @24.6, '#ffffff'), { o: thinLine(3.5), at: [0, 2.7, .3], pop: @23.75 }, say('FOIL', 0, 2.05, @23.9, '#e07b30', { w: 1.6, hide: @24.4 }), say('THINNER!', 0, 3.3, @25.2, '#1f9d4d', { w: 2.5 })] });
 ### 26.00 dissolve b14_oven | Tarvaata oven lo aarabedataaru: the coated foil dries in a long oven.
