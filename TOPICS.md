@@ -12,8 +12,8 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [ ] 9. How Does a Barcode Scanner Read Products Instantly? (jobs/15-barcode-scanner, script ready, waiting for the recording)
 - [x] 10. How Are Electric Car Batteries Manufactured? (jobs/16-ev-battery, 90 s)
 - [x] 11. How Do CCTV Cameras See in Complete Darkness? (jobs/17-cctv-darkness, 90 s)
-- [ ] 12. How Is Chocolate Manufactured in Huge Factories? (jobs/18-chocolate-factory, script ready, waiting for the recording)
-- [ ] 13. How Do Automatic Number Plate Recognition Cameras Work? (jobs/19-number-plate-camera, script ready, waiting for the recording)
+- [x] 12. How Is Chocolate Manufactured in Huge Factories? (jobs/18-chocolate-factory, 90 s)
+- [x] 13. How Do Automatic Number Plate Recognition Cameras Work? (jobs/19-number-plate-camera, 90 s)
 - [ ] 14. How Are Massive Stadium Roofs Built Without Pillars?
 
 ## The user's own ideas (made first when they send one)
