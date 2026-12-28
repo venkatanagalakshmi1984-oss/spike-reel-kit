@@ -22,7 +22,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 19. How a petrol pump knows the tank is full (jobs/25-petrol-pump, 90 s)
 - [x] 20. Why there are stones under railway tracks (jobs/26-rail-stones, 92 s)
 - [x] 21. Why chips packets are half empty (dropped: the owner did not like this topic; do not make it)
-- [ ] 22. Why the black box is orange (jobs/28-black-box, script ready, waiting for the recording)
+- [x] 22. Why the black box is orange (jobs/28-black-box, 90 s)
 - [x] 23. Does an open fridge cool the room? (dropped: the owner did not like this topic; do not make it)
 - [x] 24. How bridge pillars are built in water (dropped: the owner did not want this topic; do not make it)
 - [x] 25. How the internet travels under the sea (dropped: the owner did not want this topic; do not make it)
