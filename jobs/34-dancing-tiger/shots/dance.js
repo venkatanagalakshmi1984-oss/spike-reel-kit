@@ -21,7 +21,7 @@ const SW = { hip: [-.09, -.07, 0], hipR: [0, .12, .13], chest: [.04, -.16, -.10]
 for (let i = 0; i < 8; i++) add(12 + i * .5, { ...SW, face: i > 3 ? [1, 0, .9] : SW.face }, i % 2 ? -1 : 1);
 // 4. wind up, spin jump, land, point
 add(16, { hip: [0, -.18, 0], hipR: [.12, .3, 0], chest: [.10, .35, 0], head: [.1, -.3, 0], hl: [-.28, .95, .36], hr: [.46, .85, -.05], yaw: [.35], face: [1, 0, .2] });
-add(17, { hip: [0, .28, 0], head: [-.1, 0, 0], hl: [-.30, 1.12, .34], hr: [.30, 1.12, .34], fl: [-.16, .34, -.10], fr: [.16, .40, .06], yaw: [-3.4], face: [1, 0, 1] });
+add(17, { hip: [0, .28, 0], head: [-.1, 0, 0], hl: [-.30, 1.12, .34], hr: [.30, 1.12, .34], fl: [-.16, .34, -.10], fr: [.16, .40, .06], yaw: [-6.2832], face: [1, 0, 1] });
 add(18, { hip: [0, -.20, 0], hipR: [.2, 0, 0], chest: [.12, 0, 0], head: [.05, 0, 0], hl: [-.68, .98, .12], hr: [.68, .98, .12], fl: [-.29, .10, 0], fr: [.29, .10, 0], yaw: [-6.2832], face: [0, 0, .6] });
 const PT = { hip: [.07, -.07, 0], hipR: [0, 0, -.12], chest: [-.05, -.2, .12], head: [-.08, .1, -.18], hr: [.64, 1.50, .24], hl: [-.36, .78, .16], fl: [-.27, .10, .06], fr: [.21, .10, 0], yaw: [-6.2832], face: [1, 0, 1] };
 add(19, PT); add(19.5, { ...PT, hip: [.07, -.11, 0], head: [.06, .1, -.10] });
@@ -46,7 +46,7 @@ K.sort((a, b) => a[0] - b[0]);
 for (const [b, p] of K) if (b < 16) p.yaw = [p.yaw[0]]; else if (b >= 24) p.yaw = [p.yaw[0] - 6.2832]; // one full turn per loop
 
 // ---------- animation tables at 120 Hz ----------
-const HZ = 120, N = DUR * HZ, OM = { hip: 19, hipR: 17, chest: 17, head: 14, hl: 19, hr: 19, yaw: 13, face: 40 }, ZE = { hip: .62, hipR: .6, chest: .62, head: .55, hl: .66, hr: .66, yaw: .92, face: 1 };
+const HZ = 120, N = DUR * HZ, OM = { hip: 19, hipR: 17, chest: 17, head: 14, hl: 19, hr: 19, yaw: 9.5, face: 40 }, ZE = { hip: .62, hipR: .6, chest: .62, head: .55, hl: .66, hr: .66, yaw: .92, face: 1 };
 const keyAt = t => { const b = t / BEAT, c = Math.floor(b / BEATS), l = b - c * BEATS; let i = K.length - 1; while (i >= 0 && K[i][0] > l) i--; return i < 0 ? [K[K.length - 1], c - 1] : [K[i], c]; };
 export function makeDance(T) {
   const ch = ['hip', 'hipR', 'chest', 'head', 'hl', 'hr', 'yaw', 'face'], tab = {}, st = {};
