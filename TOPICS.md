@@ -14,9 +14,9 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 11. How Do CCTV Cameras See in Complete Darkness? (jobs/17-cctv-darkness, 90 s)
 - [x] 12. How Is Chocolate Manufactured in Huge Factories? (jobs/18-chocolate-factory, 90 s)
 - [x] 13. How Do Automatic Number Plate Recognition Cameras Work? (jobs/19-number-plate-camera, 90 s)
-- [ ] 14. How Are Massive Stadium Roofs Built Without Pillars? (jobs/20-stadium-roof, recording is in, video being made)
-- [ ] 15. How Does an ATM Count Cash? (jobs/21-atm-cash, recording is in, video being made)
-- [ ] 16. Does a Lift Fall If the Rope Breaks? (jobs/22-lift-safety, recording is in, video being made)
+- [x] 14. How Are Massive Stadium Roofs Built Without Pillars? (jobs/20-stadium-roof, 90 s)
+- [x] 15. How Does an ATM Count Cash? (jobs/21-atm-cash, 90 s)
+- [x] 16. Does a Lift Fall If the Rope Breaks? (jobs/22-lift-safety, 90 s)
 - [ ] 17. How Does a Microwave Heat Food Without Fire? (jobs/23-microwave, recording is in, video being made)
 - [ ] 18. How Are Pencils Made? (jobs/24-pencil, recording is in, video being made)
 
