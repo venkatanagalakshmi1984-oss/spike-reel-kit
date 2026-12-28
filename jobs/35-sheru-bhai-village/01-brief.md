@@ -1,5 +1,5 @@
 # 35: Sheru Bhai and Raju the thief, village version with cartoon people (Telugu, 31 s)
-Status: scenes and sound are ready, final render in progress (28 December 2026). Not uploaded.
+Status: finished 28 December 2026, 30.8 s. Not uploaded; the video was sent to the owner in the chat.
 
 Same idea as job 34, told with people: suspicion makes a thief hide; responsibility can turn the same thief into the guard.
 Mangoes vanish every night. Shouting does not help, the watchman falls asleep. The boss makes the thief Raju the security chief.
