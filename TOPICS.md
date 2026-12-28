@@ -27,7 +27,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 24. How bridge pillars are built in water (dropped: the owner did not want this topic; do not make it)
 - [x] 25. How the internet travels under the sea (dropped: the owner did not want this topic; do not make it)
 - [x] 26. How the Burj Khalifa's windows are cleaned (jobs/32-burj-windows, 92 s)
-- [ ] 27. Why plane tyres do not burst on landing (jobs/33-plane-tyre, script ready, waiting for the recording)
+- [x] 27. Why a plane's tyres do not burst (jobs/33-plane-tyre, 90 s)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
