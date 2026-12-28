@@ -19,6 +19,11 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 16. Does a Lift Fall If the Rope Breaks? (jobs/22-lift-safety, 90 s)
 - [x] 17. How Does a Microwave Heat Food Without Fire? (jobs/23-microwave, 90 s)
 - [x] 18. How Are Pencils Made? (jobs/24-pencil, 92 s)
+- [ ] 19. How a petrol pump knows the tank is full (jobs/25-petrol-pump, script ready, waiting for the recording)
+- [ ] 20. Why there are stones under railway tracks (jobs/26-rail-stones, script ready, waiting for the recording)
+- [ ] 21. Why chips packets are half empty (jobs/27-chips-packet, script ready, waiting for the recording)
+- [ ] 22. Why the black box is orange (jobs/28-black-box, script ready, waiting for the recording)
+- [ ] 23. Does an open fridge cool the room? (jobs/29-fridge, script ready, waiting for the recording)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
