@@ -1,0 +1,431 @@
+{
+"name": "free-mangoes-cartoon",
+"fps": 30,
+"phrases": [
+[
+0.15,
+1.25,
+[
+"Mamidi pallu FREE ani"
+]
+],
+[
+1.25,
+2.5,
+[
+"board pedithe..."
+]
+],
+[
+2.6,
+4.6,
+[
+"dongalu paripotharu!"
+]
+],
+[
+4.8,
+6.0,
+[
+"Ee Taatayya ki,"
+]
+],
+[
+6.0,
+7.45,
+[
+"chettu ante praanam."
+]
+],
+[
+7.7,
+8.9,
+[
+"Kaani roju raatri..."
+]
+],
+[
+8.9,
+10.25,
+[
+"dongalu vachevaallu."
+]
+],
+[
+10.45,
+11.45,
+[
+"Podduna choosthe..."
+]
+],
+[
+11.5,
+12.65,
+[
+"chettu khaali!"
+]
+],
+[
+12.8,
+13.75,
+[
+"Plan okati:"
+]
+],
+[
+13.75,
+15.05,
+[
+"pedda godaa!"
+]
+],
+[
+15.2,
+16.2,
+[
+"Dongalaki adi..."
+]
+],
+[
+16.25,
+17.55,
+[
+"exercise!"
+]
+],
+[
+17.8,
+19.5,
+[
+"Malli khaali!"
+]
+],
+[
+19.75,
+20.6,
+[
+"Plan rendu:"
+]
+],
+[
+20.7,
+21.95,
+[
+"Tiger!"
+]
+],
+[
+22.1,
+23.05,
+[
+"Oka biscuit..."
+]
+],
+[
+23.15,
+24.65,
+[
+"Tiger friend aindi!"
+]
+],
+[
+24.8,
+25.85,
+[
+"Ippudu Tiger kooda"
+]
+],
+[
+25.9,
+27.25,
+[
+"team lo undi!"
+]
+],
+[
+27.4,
+28.65,
+[
+"Taatayya ki kopam..."
+]
+],
+[
+28.75,
+29.85,
+[
+"tarvaata IDEA!"
+]
+],
+[
+30.0,
+31.65,
+[
+"Godani koottesaadu."
+]
+],
+[
+31.8,
+33.45,
+[
+"Board pettesaadu."
+]
+],
+[
+33.55,
+35.05,
+[
+"\"Pichchaa meeku?!\""
+]
+],
+[
+35.2,
+36.5,
+[
+"\"Choostoo undu.\""
+]
+],
+[
+36.75,
+37.8,
+[
+"Aa raatri..."
+]
+],
+[
+37.85,
+39.35,
+[
+"dongalu chadivaaru."
+]
+],
+[
+39.5,
+40.6,
+[
+"\"FREE naa?!\""
+]
+],
+[
+40.65,
+42.3,
+[
+"\"Edo teda undi...\""
+]
+],
+[
+42.5,
+43.3,
+[
+"Mango padindi..."
+]
+],
+[
+43.6,
+44.7,
+[
+"\"BOMB! BOMB!\""
+]
+],
+[
+45.45,
+46.35,
+[
+"Okati..."
+]
+],
+[
+46.35,
+47.05,
+[
+"padi..."
+]
+],
+[
+47.05,
+48.25,
+[
+"vanda!"
+]
+],
+[
+48.45,
+49.55,
+[
+"Daachi pedithe,"
+]
+],
+[
+49.6,
+50.75,
+[
+"andarikee kaavaali."
+]
+],
+[
+50.95,
+51.95,
+[
+"FREE ga isthe,"
+]
+],
+[
+52.0,
+53.15,
+[
+"andarikee doubt!"
+]
+],
+[
+53.4,
+54.4,
+[
+"Taatayya happy."
+]
+],
+[
+55.5,
+56.7,
+[
+"Kaani Tiger ki..."
+]
+],
+[
+56.8,
+58.05,
+[
+"chadavadam raadu!"
+]
+]
+],
+"shots": [
+{
+"file": "s01_hook",
+"dur": 2.5
+},
+{
+"file": "s02_run",
+"dur": 2.2667,
+"in": "cut"
+},
+{
+"file": "s03_love",
+"dur": 3.0667,
+"in": "dissolve"
+},
+{
+"file": "s04_night",
+"dur": 2.8,
+"in": "dissolve"
+},
+{
+"file": "s05_empty",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "s06_wall",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "s07_boing",
+"dur": 2.5,
+"in": "cut"
+},
+{
+"file": "s08_again",
+"dur": 2.0,
+"in": "cut"
+},
+{
+"file": "s09_tiger",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "s10_biscuit",
+"dur": 2.7,
+"in": "cut"
+},
+{
+"file": "s11_team",
+"dur": 2.6,
+"in": "cut"
+},
+{
+"file": "s12_idea",
+"dur": 2.6,
+"in": "cut"
+},
+{
+"file": "s13_smash",
+"dur": 1.8,
+"in": "cut"
+},
+{
+"file": "s14_board",
+"dur": 1.8,
+"in": "cut"
+},
+{
+"file": "s15_amma",
+"dur": 1.6,
+"in": "cut"
+},
+{
+"file": "s16_smug",
+"dur": 1.5667,
+"in": "cut"
+},
+{
+"file": "s17_read",
+"dur": 2.9,
+"in": "dissolve"
+},
+{
+"file": "s18_doubt",
+"dur": 3.0,
+"in": "cut"
+},
+{
+"file": "s19_bomb",
+"dur": 2.8667,
+"in": "cut"
+},
+{
+"file": "s20_count",
+"dur": 3.2,
+"in": "dissolve"
+},
+{
+"file": "s21_hide",
+"dur": 2.5,
+"in": "cut"
+},
+{
+"file": "s22_free",
+"dur": 2.4667,
+"in": "cut"
+},
+{
+"file": "s23_cot",
+"dur": 2.3,
+"in": "dissolve"
+},
+{
+"file": "s24_fat",
+"dur": 2.7,
+"in": "cut"
+},
+{
+"file": "s25_burp",
+"dur": 1.9,
+"in": "cut"
+}
+],
+"music": {
+"bpm": 124,
+"transpose": 0
+},
+"sfx": {}
+}

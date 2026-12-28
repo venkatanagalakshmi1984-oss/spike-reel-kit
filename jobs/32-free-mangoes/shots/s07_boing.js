@@ -1,0 +1,11 @@
+// Dongalaki adi exercise: the thieves bounce over the wall one after the other.
+import { THREE, Wd, clamp01, cyl, flat, hopA, jumpY, mk, orchard, play, say, sm, squash, tree, wall } from './mango.js';
+export async function build({ dur = 2.5 } = {}) {
+  const stage = Wd.makeStage({ night: true }); const { scene } = stage;
+  /* night: true */ const tr = tree(scene, { x: 0, s: .9, z: -2.6, night: true, mood: 'shout' }), w = wall(8, 6); w.g.position.z = -.2; scene.add(w.g); const tp = new THREE.Group(); const R1 = cyl(1.0, .12, '#2f7fd0', 0, .5, 0), R2 = cyl(.85, .14, '#14181c', 0, .52, 0); tp.add(R1, R2, ...[-.8, .8].map(x => cyl(.06, .5, '#c9d2da', x, .25, .3))); tp.position.set(0, 0, 1.3); scene.add(tp);
+  const J = (t, a) => { const u = (t - a) / .95; if (u < 0) return null; return [0, .55 + 4 * 4.6 * Math.min(1, u) * (1 - Math.min(1, u)) * 1.0, 1.3 - u * 3.6, u]; };
+  return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.4, 3.4, 11.6], [0, 3.05, 0]], [dur, [.3, 3.2, 10.8], [0, 2.95, 0]]],
+    toons: [{ who: 'pedda', h: 2.6, z: 1.3, looks: { a: ['- - grin UP', mk('joy')], b: ['- - smirk SNEAK', mk('calm')] }, seq: [[0, 'b'], [0.35, 'a']], pos: t => [0, 0] }, { who: 'chinna', h: 2.5, z: 1.3, looks: { a: ['- - open UP', mk('wide')], b: ['- - flat down', mk('up')], j: ['- - grin UP', mk('joy')] }, seq: [[0, 'b'], [0.90, 'a'], [2.00, 'j']], pos: t => [0, 0] }],
+    items: [say('BOING!', 0, 6.35, 0.40, '#ffd23c', { hide: 0.88, rot: .08 }), say('BOING!', 0, 6.35, 0.95, '#ff8fc0', { rot: -.08 })],
+    f: (t, { P }) => { tr.sway(t); [[0.35, -1.5], [0.90, 1.5]].forEach(([a, x0], i) => { const c = P[i].a.card, q = J(t, a), u0 = clamp01((t - (a - .3)) / .3); if (!q) { c.position.set(x0 * (1 - u0), .02 + (u0 > 0 ? jumpY(t, a - .3, a, 1.3) + .5 * u0 : 0), 1.3); c.rotation.z = 0; } else { c.position.set(0, q[1], q[2]); c.rotation.z = (i ? 1 : -1) * Math.min(1, q[3]) * 6.283; const e = Math.max(a + 1.0, 1.85); if (q[3] >= 1.03) { c.position.set(x0 * .62, sm(t, e, e + .2, -.3, 1.5) + (t > e + .2 ? hopA(t + i * .1, 11, .16) : 0), -.6); c.rotation.z = 0; } } const s = squash(t, a, -.35, .4); c.scale.set(s[0], s[1], 1); }); const k = Math.max(squash(t, 0.35, .5)[0], squash(t, 0.90, .5)[0]) - 1; R2.position.y = .52 - k * .8; } });
+}

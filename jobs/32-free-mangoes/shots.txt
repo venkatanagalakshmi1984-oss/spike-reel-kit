@@ -1,0 +1,146 @@
+### 0.00 - s01_hook | Mamidi pallu FREE ani board pedithe: two thieves read a FREE MANGOES board under a full mango tree and jump in fright.
+const tr = tree(scene, { x: -.2, s: .92 }), b = freeBoard(2.1, 2.75);
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.3, 3.6, 11.8], [0, 3.1, 0]], [dur, [0, 3.2, 10.3], [0, 2.95, 0]]],
+  items: [{ o: b, at: [0, 0, .9], sway: [.02, 6] }],
+  toons: [{ who: 'pedda', h: 2.9, z: 1.5, legs: t => t > @1.75 ? 'run' : '', looks: { a: ['- - flat SNEAK', mk('calm')], b: ['- - open HEAD', mk('wide')] }, seq: [[0, 'a'], [@.9, 'b']], pos: t => [-1.35, jumpY(t, @.9, @1.3, .9) + jumpY(t, @1.75, @2.1, .5), 0, ... squash(t, @1.3)] },
+    { who: 'chinna', h: 2.6, z: 1.6, legs: t => t > @1.85 ? 'run' : '', looks: { a: ['- - flat SNEAK', mk('left')], b: ['- - open HEAD', mk('wide')] }, seq: [[0, 'a'], [@1.05, 'b']], pos: t => { const [x, y] = squash(t, @1.45); return [1.4, jumpY(t, @1.05, @1.45, .9) + jumpY(t, @1.85, @2.2, .5), 0, -x, y]; } }],
+  shake: [[@1.3, .05]], f: t => { tr.sway(t); } });
+### 2.50 cut s02_run | dongalu paaripotharu: the thieves run for their lives, arms in the air.
+const sl = slider(scene), du = dust(scene), d2 = dust(scene);
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.4, 3.0, 9.4], [.2, 2.55, 0]], [dur, [-.2, 2.8, 8.7], [0, 2.45, 0]]],
+  toons: [{ who: 'pedda', h: 3.1, z: 1.3, ph: ['R0', 'R1'], legs: () => 'run', looks: { a: ['- - open FLAIL1 +sweat', mk('wide')], b: ['- - shout FLAIL2 +sweat', mk('wide')] }, seq: [[0, 'a/b']], pos: t => [.85 + .12 * Math.sin(t * 5), hopA(t, 14, .22), -.16] },
+    { who: 'chinna', h: 2.6, z: 1.5, ph: ['R0', 'R1'], legs: () => 'run', looks: { a: ['- - shout FLAIL2 +sweat', mk('wide')], b: ['- - open FLAIL1 +sweat', mk('wide')] }, seq: [[0, 'a/b']], pos: t => [-1.0 + .16 * Math.sin(t * 6 + 1), hopA(t + .1, 15, .26), -.2] }],
+  items: [say('AAAAAH!', 0, 5.3, @2.6, '#ffd23c', { pulse: [.05, 22] })],
+  f: t => { sl(t, 9); du(t, .7, 0, 1.3); d2(t + .3, -1.2, 0, 1.5); } });
+### 4.70 dissolve s03_love | Ee Taatayya ki ee chettu ante praanam: Taatayya hugs his mango tree, the mangoes smile.
+const tr = tree(scene, { x: .55, s: .9 }); const H = [0, 1, 2].map(() => { const h = heart(.6); scene.add(h); return h; });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [1.0, 3.2, 10.8], [.2, 3.0, 0]], [dur, [0, 2.8, 9.0], [.05, 2.65, 0]]],
+  toons: [{ who: 'tata', h: 3.0, z: .5, looks: { a: 'happy up smile HUG', b: 'happy up grin HUG' }, seq: [[0, 'a'], [@6.0, 'b']], pos: t => [-.75 + .05 * Math.sin(t * 5), 0, -.06 + .05 * Math.sin(t * 5), 1, breathe(t, .02, 10)] }],
+  f: t => { tr.sway(t, 1.6); H.forEach((h, i) => { const u = (t * .7 + i / 3) % 1; h.position.set(-1.1 + .3 * Math.sin(u * 7 + i * 2) + i * .15, 2.9 + u * 2.3, 1.6); h.scale.setScalar(.3 + u * .8); h.material.opacity = 1 - u * u; }); } });
+### 7.60 dissolve s04_night | Kaani roju raatri dongalu vachevaallu: every night the two thieves tiptoe in with a sack, the mangoes shiver.
+/* night: true */ const tr = tree(scene, { x: .1, s: .9, night: true, mood: 'worry' });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.6, 3.1, 10.8], [-.3, 2.75, 0]], [dur, [.2, 2.9, 9.8], [0, 2.6, 0]]],
+  toons: [{ who: 'pedda', h: 2.9, z: 1.5, legs: t => Math.floor(t * 2.5) % 3 === 2 ? '' : 'walk', looks: { a: ['- - smirk SNEAK', mk('calm')], b: ['- - smirk SNEAK', mk('left')] }, seq: [[0, 'a'], [@8.8, 'b'], [@9.3, 'a']], pos: t => [sm(t, 0, dur, -1.9, 1.3), hopA(t, 7.5, .12), .1 + .05 * Math.sin(t * 7)] },
+    { who: 'chinna', h: 2.6, z: 1.7, legs: () => 'walk', looks: { a: ['- - grin CARRY', mk('joy')] }, pos: t => [sm(t, 0, dur, -3.5, -.3), hopA(t + .2, 7.5, .14), .08] }],
+  items: [{ o: bigSack(1.1), at: [-9, 0, 1.75] }],
+  f: (t, { I, P }) => { tr.sway(t); tr.fruit.forEach((m, i) => m.position.x = SPOTS[i][0] + .025 * Math.sin(t * 50 + i)); const c = P[1].a.card.position; I[0].g.position.set(c.x - .78, c.y + 2.0, 1.62); } });
+### 10.30 cut s05_empty | Podduna choosthe chettu khaali: in the morning the tree is empty, Taatayya's jaw drops, one leaf falls.
+const tr = tree(scene, { x: .35, s: .9, n: 0 }); const lf = pic(300, 160, .5, g => { poly(g, [[14, 80], [140, -20, 286, 80], [140, 180, 14, 80]], '#6cc04f', 12); line(g, [[40, 80], [260, 80]], '#2c7a22', 8); }); scene.add(lf);
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.2, 3.1, 11.0], [.1, 2.9, 0]], [@11.5, [.1, 3.0, 10.6], [0, 2.8, 0]], [@11.75, [-.4, 2.6, 7.4], [-.5, 2.35, 0], 46], [dur, [-.4, 2.6, 7.2], [-.5, 2.35, 0], 46]],
+  toons: [{ who: 'tata', h: 3.0, z: 1.4, legs: t => t < @11.1 ? 'walk' : '', looks: { a: 'happy up smile', b: 'shock up open HEAD' }, seq: [[0, 'a'], [@11.45, 'b']], pos: t => [sm(t, 0, @11.1, -3.2, -.75), t < @11.1 ? hopA(t, 8, .1) : jumpY(t, @11.45, @11.75, .5), 0, ... squash(t, @11.75)] }],
+  items: [say('NO MANGOES!', -.5, 4.2, @11.75, '#e01b1b', { w: 2.4 })],
+  shake: [[@11.75, .07]], f: t => { tr.sway(t, .6); const u = clamp01(t / dur); lf.position.set(1.1 + .5 * Math.sin(u * 14), 4.3 - u * 4, 1.4); lf.rotation.z = Math.sin(u * 14) * .8; } });
+### 12.70 cut s06_wall | Plan okati pedda godaa: plan one, a big wall grows brick by brick in front of the tree.
+const tr = tree(scene, { x: 0, s: .9, z: -1.8 }), w = wall(7, 6); w.g.position.z = .1; scene.add(w.g); w.back.visible = false;
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.3, 3.3, 10.8], [0, 2.85, 0]], [dur, [.2, 3.0, 9.8], [0, 2.7, 0]]],
+  toons: [{ who: 'tata', h: 3.0, z: 1.5, looks: { a: 'happy angry grin SWING1', b: 'dot angry flat SWING2', c: 'happy up grin hips' }, seq: [[0, 'a/b'], [@14.35, 'c']], pos: t => [-1.0, t < @14.35 ? hopA(t, 12, .1) : jumpY(t, @14.35, @14.6, .3), 0, ... squash(t, @14.6)] }],
+  items: [{ o: hammer(1.0), at: [-.1, 2.6, 1.6], hide: @14.35 }, say('PLAN 1', 0, 5.75, @12.9, '#2f7fd0')],
+  shake: [[@14.4, .06]], f: (t, { I }) => { tr.sway(t); for (const { b, r, i, p } of w.B) { const at = .08 + r * .22 + (i % 4) * .05, u = clamp01((t - at) / .16); b.visible = u > 0; b.position.y = p.y + (1 - u * u) * 1.6; } w.back.visible = t > @14.3; const k = Math.floor(t * 8) % 2; I[0].g.rotation.z = k ? -1.2 : .3; I[0].g.position.set(k ? .25 : -.2, k ? 1.95 : 3.0, 1.6); } });
+### 15.10 cut s07_boing | Dongalaki adi exercise: the thieves bounce over the wall one after the other.
+/* night: true */ const tr = tree(scene, { x: 0, s: .9, z: -2.6, night: true, mood: 'shout' }), w = wall(8, 6); w.g.position.z = -.2; scene.add(w.g); const tp = new THREE.Group(); const R1 = cyl(1.0, .12, '#2f7fd0', 0, .5, 0), R2 = cyl(.85, .14, '#14181c', 0, .52, 0); tp.add(R1, R2, ...[-.8, .8].map(x => cyl(.06, .5, '#c9d2da', x, .25, .3))); tp.position.set(0, 0, 1.3); scene.add(tp);
+const J = (t, a) => { const u = (t - a) / .95; if (u < 0) return null; return [0, .55 + 4 * 4.6 * Math.min(1, u) * (1 - Math.min(1, u)) * 1.0, 1.3 - u * 3.6, u]; };
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.4, 3.4, 11.6], [0, 3.05, 0]], [dur, [.3, 3.2, 10.8], [0, 2.95, 0]]],
+  toons: [{ who: 'pedda', h: 2.6, z: 1.3, looks: { a: ['- - grin UP', mk('joy')], b: ['- - smirk SNEAK', mk('calm')] }, seq: [[0, 'b'], [@15.45, 'a']], pos: t => [0, 0] }, { who: 'chinna', h: 2.5, z: 1.3, looks: { a: ['- - open UP', mk('wide')], b: ['- - flat down', mk('up')], j: ['- - grin UP', mk('joy')] }, seq: [[0, 'b'], [@16.0, 'a'], [@17.1, 'j']], pos: t => [0, 0] }],
+  items: [say('BOING!', 0, 6.35, @15.5, '#ffd23c', { hide: @15.98, rot: .08 }), say('BOING!', 0, 6.35, @16.05, '#ff8fc0', { rot: -.08 })],
+  f: (t, { P }) => { tr.sway(t); [[@15.45, -1.5], [@16.0, 1.5]].forEach(([a, x0], i) => { const c = P[i].a.card, q = J(t, a), u0 = clamp01((t - (a - .3)) / .3); if (!q) { c.position.set(x0 * (1 - u0), .02 + (u0 > 0 ? jumpY(t, a - .3, a, 1.3) + .5 * u0 : 0), 1.3); c.rotation.z = 0; } else { c.position.set(0, q[1], q[2]); c.rotation.z = (i ? 1 : -1) * Math.min(1, q[3]) * 6.283; const e = Math.max(a + 1.0, @16.95); if (q[3] >= 1.03) { c.position.set(x0 * .62, sm(t, e, e + .2, -.3, 1.5) + (t > e + .2 ? hopA(t + i * .1, 11, .16) : 0), -.6); c.rotation.z = 0; } } const s = squash(t, a, -.35, .4); c.scale.set(s[0], s[1], 1); }); const k = Math.max(squash(t, @15.45, .5)[0], squash(t, @16.0, .5)[0]) - 1; R2.position.y = .52 - k * .8; } });
+### 17.60 cut s08_again | Malli khaali: the counter board says 0 again, Taatayya cries two fountains.
+const c = counterBoard(3.1); c.userData.set(0); const fl = flow(scene, 34, '#5ab8ff', .07, .6), f2 = flow(scene, 34, '#5ab8ff', .07, .6), tr = tree(scene, { x: .9, z: -3.4, s: .9, n: 0 });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [0, 3.0, 9.8], [0, 2.8, 0]], [dur, [0, 2.9, 9.2], [0, 2.7, 0]]],
+  toons: [{ who: 'tata', h: 2.9, z: 1.5, base: TATA0, looks: { a: 'half worried open HEAD', b: 'half worried wavy HEAD' }, seq: [[0, 'a/b']], pos: t => [0, hopA(t, 13, .08), .05 * Math.sin(t * 20)] }],
+  items: [{ o: c, at: [0, 4.7, .6], pop: @17.7, sway: [.02, 7] }],
+  f: t => { fl(t, 1, [-.2, 2.2, 1.7], [-1.9, .1, 1.8], .7, .12, 1.6); f2(t, 1, [.2, 2.2, 1.7], [1.9, .1, 1.8], .7, .12, 1.6); } });
+### 19.60 cut s09_tiger | Plan rendu Tiger: plan two, Tiger the fierce dog, with a spiked collar and lightning rays.
+const d = tiger(3.7, 'fierce');
+return play(stage, dur, { set: ['flat', '#ffb37a', '#b3231c'], keys: [[0, [0, 3.2, 10.0], [0, 3.1, 0]], [@20.5, [0, 3.2, 9.6], [0, 3.1, 0]], [@20.75, [.5, 3.2, 7.6], [.5, 3.0, 0]], [dur, [.5, 3.2, 7.2], [.5, 3.0, 0]]],
+  items: [{ o: d, at: [0, 7.6, .6], mv: [[@19.75, @20.05, [0, 3.0, .6], 'in']], jit: .02 }, say('PLAN 2', 0, 5.7, @19.8, '#2f7fd0', { hide: @20.6 }), say('GRRRR!', .5, 5.1, @20.75, '#ffd23c', { w: 2.2, pulse: [.04, 30] })],
+  shake: [[@20.05, .12], [@20.75, .06], [@21.1, .05], [@21.45, .05]], f: (t, { I }) => { d.userData.wag(t, 4); const [a, b] = squash(t, @20.05, .35); I[0].g.scale.set(a, b, 1); } });
+### 22.00 cut s10_biscuit | Oka biscuit Tiger friend ayipoyindi: one biscuit, and Tiger falls in love.
+/* night: true */ const d = tiger(2.9, 'fierce'), H = [0, 1, 2, 3].map(() => { const h = heart(.6); h.visible = false; scene.add(h); return h; }), tr = tree(scene, { x: 1.6, z: -3.6, s: .85, night: true });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.1, 2.7, 9.6], [0, 2.15, 0]], [@23.1, [0, 2.6, 9.2], [0, 2.1, 0]], [dur, [.15, 2.5, 8.3], [.05, 1.95, 0]]],
+  toons: [{ who: 'pedda', h: 3.0, z: 1.3, looks: { a: ['- - wavy GIVE +sweat', mk('wide')], b: ['- - grin GIVE', mk('joy')] }, seq: [[0, 'a'], [@23.2, 'b']], pos: t => [-1.25, t > @23.2 ? hopA(t, 8, .08) : 0, 0, 1, breathe(t, .015, 14)] }],
+  items: [{ o: d, at: [.8, 1.12, 1.2] }, { o: biscuit(.62), at: [-.42, 1.62, 1.5], bob: [.03, 9], mv: [[@22.85, @23.1, [.3, 1.45, 1.6]]], hide: @23.1 }],
+  f: (t, { I }) => { tr.sway(t); d.userData.mood(t < @23.1 ? 'fierce' : t < @23.35 ? 'happy' : 'love'); d.userData.wag(t, t < @23.1 ? 3 : 12); const g = I[0].g; const [a, b] = squash(t, @23.1, .3, .5); g.scale.set(-a, b, 1); if (t > @23.35) g.position.y = 1.12 + hopA(t, 10, .16); H.forEach((h, i) => { const u = (t * .9 + i / 4) % 1; h.visible = t > @23.35; h.position.set(.45 + .4 * Math.sin(i * 2.3 + u * 4), 2.3 + u * 2.2, 1.7); h.scale.setScalar(.35 + u * .9); h.material.opacity = 1 - u * u; }); } });
+### 24.70 cut s11_team | Ippudu Tiger kooda team lo undi: the thieves carry Tiger over their heads like a champion, he wears a bandit mask.
+/* night: true */ const sl = slider(scene, 7, 3.2, -2.6), d = tiger(2.7, 'bandit');
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.5, 3.1, 10.2], [.1, 2.85, 0]], [dur, [-.3, 3.0, 9.3], [0, 2.75, 0]]],
+  toons: [{ who: 'pedda', h: 2.75, z: 1.1, legs: () => 'walk', ph: ['W0', 'W1'], looks: { a: ['- - grin UP', mk('joy')], b: ['- - smirk UP', mk('left')] }, seq: [[0, 'a'], [@25.9, 'b'], [@26.5, 'a']], pos: t => [.95, hopA(t, 9, .14), .05 * Math.sin(t * 9)] },
+    { who: 'chinna', h: 2.7, z: 1.2, legs: () => 'walk', ph: ['W0', 'W1'], looks: { a: ['- - grin UP', mk('joy')] }, pos: t => [-.95, hopA(t + .12, 9, .14), .05 * Math.sin(t * 9 + 1)] }],
+  items: [{ o: d, at: [0, 3.6, 1.0] }, say('NEW MEMBER!', 0, 5.7, @25.95, '#ffd23c')],
+  f: (t, { I }) => { sl(t, 2.6); d.userData.wag(t, 9); I[0].g.position.y = 3.62 + hopA(t + .06, 9, .22); I[0].g.rotation.z = .07 * Math.sin(t * 9); } });
+### 27.30 cut s12_idea | Taatayya ki kopam tarvaata idea: steam from Taatayya's ears, then a light bulb.
+const s1 = steam(scene, 16, '#ffffff', .5), s2 = steam(scene, 16, '#ffffff', .5);
+return play(stage, dur, { set: ['flat', '#ffd6a0', '#e8603a'], keys: [[0, [0, 3.0, 8.8], [0, 2.75, 0]], [@28.6, [0, 2.95, 7.6], [0, 2.75, 0]], [@28.8, [0, 3.2, 8.8], [0, 3.05, 0]], [dur, [0, 3.2, 8.2], [0, 3.05, 0]]],
+  toons: [{ who: 'tata', h: 3.6, z: .9, looks: { a: 'wide angry shout hips', b: 'dot angry frown hips', c: 'wide up open ONE' }, seq: [[0, 'b'], [@27.7, 'a/b'], [@28.75, 'c']], pos: t => [t > @27.5 && t < @28.6 ? .04 * Math.sin(t * 70) : 0, jumpY(t, @28.75, @29.05, .4), 0, ... squash(t, @29.05)] }],
+  items: [{ o: bulb2(1.35), at: [0, 4.75, 1.0], pop: @28.8, pulse: [.05, 10] }],
+  shake: [[@27.75, .05], [@28.1, .06], [@28.4, .06]], f: (t, { P }) => { const k = t > @27.5 && t < @28.7 ? 1 : 0; s1(t * 2, k, -.95, 2.8, .8, .9, .3); s2(t * 2 + .3, k, .95, 2.8, .8, .9, .3); } });
+### 29.90 cut s13_smash | Godani koolchesaadu: Taatayya smashes his own wall, bricks fly.
+const tr = tree(scene, { x: 0, s: .9, z: -2.4, n: 7 }), w = wall(7, 6); w.g.position.z = -.1; scene.add(w.g);
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [0, 3.0, 9.8], [0, 2.7, 0]], [dur, [0, 3.1, 10.3], [0, 2.8, 0]]],
+  toons: [{ who: 'tata', h: 3.0, z: 1.7, looks: { a: 'wide angry shout SWING1', b: 'happy angry grin SWING2' }, seq: [[0, 'a'], [@30.35, 'b']], pos: t => [-1.1, jumpY(t, @30.0, @30.38, .7), t < @30.35 ? .15 : -.1, ... squash(t, @30.38)] }],
+  items: [{ o: hammer(1.6), at: [-.3, 3.5, 1.8] }, { o: boom('DHAM!', 3.0), at: [.5, 3.7, 1.5], pop: @30.38, hide: @31.3 }],
+  shake: [[@30.38, .16], [@30.68, .06]], f: (t, { I }) => { tr.sway(t, 2); const k = t > @30.35; I[0].g.position.set(k ? .15 : -.35, k ? 2.1 : 3.7 + jumpY(t, @30.0, @30.38, .7), 1.8); I[0].g.rotation.z = k ? -1.35 : .35; const q = Math.max(0, t - @30.38); w.back.visible = q <= 0; w.B.forEach(({ b, p }, i) => { const a = h1(i) * 6.28, v = 2.5 + h1(i + 40) * 5; b.position.set(p.x + Math.cos(a) * v * q * 1.3, Math.max(.2, p.y + (2 + h1(i + 80) * 6) * q - 11 * q * q), p.z + (h1(i + 20) - .35) * 5 * q); b.rotation.set(q * 7 * h1(i), q * 6 * h1(i + 3), q * 8 * h1(i + 6)); }); } });
+### 31.70 cut s14_board | Board pettesaadu: the board drops from the sky, FREE MANGOES.
+const tr = tree(scene, { x: 0, s: .9, z: -2.2, mood: 'shout' });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [0, 3.2, 10.8], [0, 2.9, 0]], [@32.2, [0, 3.2, 10.5], [0, 2.9, 0]], [dur, [0, 3.1, 9.8], [0, 2.8, 0]]],
+  toons: [{ who: 'tata', h: 2.8, z: 1.6, looks: { a: 'happy up smile hips', b: 'happy up grin OPEN' }, seq: [[0, 'a'], [@32.2, 'b']], pos: t => [-1.45, t > @32.2 ? hopA(t, 9, .1) : 0] }],
+  items: [{ o: freeBoard(2.7, 2.9), at: [.55, 7, .9], mv: [[@31.8, @32.15, [.55, 0, .9], 'in']] }],
+  shake: [[@32.15, .13]], f: (t, { I }) => { tr.sway(t, 1.5); const [a, b] = squash(t, @32.15, .25); I[0].g.scale.set(a, b, 1); } });
+### 33.50 cut s15_amma | Meekemaina pichchaa: Ammamma shouts, are you mad.
+const tr = tree(scene, { x: 2.2, z: -4, s: .8 });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.2, 2.8, 7.8], [.2, 2.3, 0]], [dur, [.3, 2.8, 7.2], [.3, 2.25, 0]]],
+  toons: [{ who: 'amma', h: 3.1, z: 1.0, looks: { a: 'wide angry shout HEAD', b: 'wide angry open point' }, seq: [[0, 'a/b']], pos: t => [-.55 + .03 * Math.sin(t * 40), hopA(t, 14, .08), -.05] }, { who: 'tata', h: 2.8, z: .3, looks: { a: 'dot up flat' }, pos: t => [1.15 , 0, .12, 1, breathe(t)] }],
+  items: [say('ARE YOU MAD?!', .1, 4.25, @33.6, '#e01b1b', { w: 2.6, pulse: [.03, 26] })], f: t => tr.sway(t) });
+### 35.10 cut s16_smug | Choostoo undu: Taatayya, very calm, slides on his sunglasses.
+const sh = pic(700, 240, 1.35, g => { line(g, [[20, 70], [680, 70]], '#14100d', 24); poly(g, [[70, 60], [330, 60], [320, 200, 200, 206], [80, 200, 70, 60]], '#14100d', 12); poly(g, [[370, 60], [630, 60], [620, 200, 500, 206], [380, 200, 370, 60]], '#14100d', 12); line(g, [[120, 100], [190, 96]], '#fff', 16); line(g, [[420, 100], [490, 96]], '#fff', 16); });
+return play(stage, dur, { set: ['flat', '#bff0e4', '#1fa58c'], keys: [[0, [0, 3.5, 7.8], [0, 3.25, 0]], [dur, [0, 3.45, 6.6], [0, 3.25, 0]]],
+  toons: [{ who: 'tata', h: 4.6, z: .3, base: TATA0, looks: { a: 'half smug smirk FOLD' }, pos: t => [0, 0, .02 * Math.sin(t * 4), 1, breathe(t, .01, 4)] }],
+  items: [{ o: sh, at: [0, 6.2, .5], mv: [[@35.3, @35.75, [0, 3.52, .5], 'in']] }], shake: [[@35.76, .03]] });
+### 36.60 dissolve s17_read | Aa raatri dongalu board chadivaaru: that night the thieves shine a torch on the board and freeze.
+/* night: true */ const tr = tree(scene, { x: 0, s: .9, z: -2.2, night: true }), beam = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), new THREE.MeshBasicMaterial({ color: '#ffe89a', transparent: true, opacity: .85, depthWrite: false })); beam.userData.billboard = true; scene.add(beam);
+const tch = pic(500, 240, .85, g => { rr(g, 20, 80, 300, 84, 20, '#e01b1b', '#1c1612', 16); poly(g, [[310, 70], [440, 20], [440, 224], [310, 174]], '#c9d2da', 16); });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [-.5, 3.1, 10.8], [-.2, 2.75, 0]], [dur, [.1, 3.0, 9.9], [0, 2.65, 0]]],
+  toons: [{ who: 'pedda', h: 2.7, z: 1.7, legs: t => t < @37.7 ? 'walk' : '', looks: { a: ['- - smirk SNEAK', mk('calm')], b: ['- - open GIVE', mk('wide')] }, seq: [[0, 'a'], [@38.2, 'b']], pos: t => [sm(t, 0, @37.7, -3.2, -.72), t < @37.7 ? hopA(t, 8, .1) : jumpY(t, @38.2, @38.45, .3), 0, ... squash(t, @38.45)] },
+    { who: 'chinna', h: 2.55, z: 1.55, legs: t => t < @37.7 ? 'walk' : '', looks: { a: ['- - grin CARRY', mk('joy')], b: ['- - open HEAD', mk('wide')] }, seq: [[0, 'a'], [@38.35, 'b']], pos: t => [sm(t, 0, @37.7, -4.6, -1.62), t < @37.7 ? hopA(t + .2, 8, .1) : jumpY(t, @38.35, @38.6, .3)] }],
+  items: [{ o: freeBoard(2.4, 2.75), at: [.85, 0, .7] }, { o: tch, at: [-9, 0, 1.8] }],
+  f: (t, { I, P }) => { tr.sway(t); const c = P[0].a.card.position; I[1].g.position.set(c.x + .75, c.y + 1.58, 1.85); I[1].g.rotation.z = .35; const k = t > @37.9; beam.visible = k; beam.position.set(.85, 2.75, .5); } });
+### 39.40 cut s18_doubt | FREE naa, edo teda undi: poison, camera, police, the thieves imagine every danger.
+return play(stage, dur, { set: ['flat', '#8a78e0', '#2a1c5a'], keys: [[0, [0, 2.9, 9.8], [0, 2.55, 0]], [dur, [0, 2.8, 9.2], [0, 2.5, 0]]],
+  toons: [{ who: 'pedda', h: 3.0, z: 1.2, lit: .4, looks: { a: ['- - flat THINK', mk('sus')], b: ['- - wavy THINK +sweat', mk('up')] }, seq: [[0, 'a'], [@40.6, 'b'], [@41.4, 'a']], pos: t => [-.85, 0, .04 * Math.sin(t * 5), 1, breathe(t, .015, 8)] }, { who: 'chinna', h: 2.7, z: 1.4, lit: .4, looks: { a: ['- - wavy PRAY +sweat', mk('wide')], b: ['- - open HEAD +sweat', mk('wide')] }, seq: [[0, 'a'], [@41.3, 'a/b']], pos: t => [.95 + .03 * Math.sin(t * 55), 0] }],
+  items: [{ o: cloudy('POISON?', 2.15), at: [-1.0, 4.75, .8], pop: @40.0, bob: [.05, 5] }, { o: cloudy('CAMERA?', 2.15), at: [1.0, 5.25, .7], pop: @40.7, bob: [.05, 6] }, { o: cloudy('POLICE?', 2.15), at: [.15, 3.85, .6], pop: @41.4, bob: [.05, 7] }] });
+### 42.40 cut s19_bomb | Mango padindi, BOMB BOMB: a mango falls on the small thief's head, both run away screaming.
+/* night: true */ const tr = tree(scene, { x: .5, s: .9, z: -1.9, night: true }), du = dust(scene, 14, '#aab4d8'); const m = mango(.78, 'happy');
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.2, 3.1, 10.0], [.1, 2.65, 0]], [dur, [-.1, 2.9, 9.4], [0, 2.5, 0]]],
+  toons: [{ who: 'pedda', h: 2.9, z: 1.4, legs: t => t > @43.9 ? 'run' : '', looks: { a: ['- - flat SNEAK', mk('left')], b: ['- - shout FLAIL1 +sweat', mk('wide')], c: ['- - open FLAIL2 +sweat', mk('wide')] }, seq: [[0, 'a'], [@43.65, 'b/c']], pos: t => [t > @43.9 ? -1.1 - 3.6 * (t - @43.9) : -1.1, t > @43.9 ? hopA(t, 14, .2) : jumpY(t, @43.65, @43.9, .5), t > @43.9 ? .18 : 0, t > @43.9 ? -1 : 1, 1] },
+    { who: 'chinna', h: 2.5, z: 1.6, legs: t => t > @44.05 ? 'run' : '', looks: { a: ['- - wavy PRAY', mk('up')], b: ['- - shout FLAIL2 +sweat', mk('wide')], c: ['- - open FLAIL1 +sweat', mk('wide')] }, seq: [[0, 'a'], [@43.3, 'b/c']], pos: t => { const r = t > @44.05, [a, b] = squash(t, @43.25, .45, .4); return [r ? .7 - 4.6 * (t - @44.05) : .7, r ? hopA(t, 15, .22) : 0, r ? .2 : 0, r ? -1 : a, r ? 1 : b]; } }],
+  items: [{ o: m, at: [.7, 4.9, 1.7] }, { o: boom('TOK!', 1.5), at: [1.35, 3.1, 1.9], pop: @43.25, hide: @43.8 }, say('HA HA!', .95, 1.75, @44.7, '#ffd23c', { w: 1.5 })],
+  shake: [[@43.25, .05], [@43.7, .05]], f: (t, { I, P }) => { tr.sway(t); tr.fruit[2].visible = false; const g = I[0].g; const a = @42.95, b = @43.25; if (t < a) g.position.set(.7 + .03 * Math.sin(t * 40), 4.6, 1.75); else if (t < b) g.position.y = 4.6 - 2.5 * ((t - a) / (b - a)) ** 2; else { const q = t - b; g.position.set(.7 + Math.min(.55, q * .9), Math.max(.46 + (t > @44.7 ? hopA(t, 13, .2) : 0), 2.1 + 2.4 * q - 9 * q * q), 1.75); g.rotation.z = -Math.min(q, .6) * 10.47; } const r = t > @43.9; du(t, P[1].a.card.position.x, 0, 1.6, 1, r); } });
+### 45.20 dissolve s20_count | Okati padi vanda: the counter climbs, 1, 10, 100, mangoes pop out on the tree.
+const c = counterBoard(2.7), tr = tree(scene, { x: 0, s: .92, z: -2.0, size: .85, mood: 'happy' }); const bu = burst(scene, 40, '#ffd23c', .08);
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [0, 3.4, 11.0], [0, 3.05, 0]], [dur, [0, 3.2, 10.2], [0, 2.9, 0]]],
+  toons: [{ who: 'tata', h: 2.8, z: 1.7, looks: { a: 'happy up smile UP', b: 'happy up grin wave' }, seq: [[0, 'a'], [@47.1, 'a/b']], pos: t => [-1.4, t > @47.1 ? hopA(t, 11, .3) : hopA(t, 7, .06)] }, { who: 'amma', h: 2.6, z: 1.7, looks: { a: 'wide up open THINK', b: 'happy up grin UP' }, seq: [[0, 'a'], [@47.1, 'b']], pos: t => [1.45, t > @47.1 ? hopA(t + .2, 11, .3) : 0] }],
+  items: [{ o: c, at: [0, 3.45, .9] }],
+  shake: [[@47.1, .07]], f: (t, { I }) => { tr.sway(t, 1.5); const n = t < @45.5 ? 0 : t < @46.4 ? 1 : t < @47.1 ? 10 : 100; c.userData.set(n, n ? '#8dff6a' : '#ff3b3b'); const T = [@45.5, @46.4, @47.1], l = T.filter(a => t >= a).pop(); const [a, b] = l !== undefined ? squash(t, l, -.2, .3) : [1, 1]; I[0].g.scale.set(a, b, 1); tr.fruit.forEach((m, i) => m.scale.setScalar(popIn(t, i === 0 ? T[0] : i < 5 ? T[1] + i * .04 : T[2] + i * .04))); bu(t, @47.1, [0, 3.2, 1.9], 3, .9); } });
+### 48.30 cut s21_hide | Daachi pedithe andarikee kaavaali: a locked box, everyone reaches for it.
+return play(stage, dur, { set: ['flat', '#ffe08a', '#ff8a3c'], keys: [[0, [0, 2.9, 9.4], [0, 2.55, 0]], [dur, [0, 2.8, 8.7], [0, 2.45, 0]]],
+  toons: [{ who: 'pedda', h: 2.9, z: .7, looks: { a: ['- - grin PUSH', mk('joy')] }, pos: t => [sm(t, @49.2, @49.7, -3.4, -1.25), hopA(t, 11, .12), -.12] }, { who: 'pinni', h: 2.8, z: .6, looks: { a: 'wide up grin PUSH' }, pos: t => [sm(t, @49.3, @49.8, 3.4, 1.3), hopA(t + .1, 11, .12), .12, -1, 1] }, { who: 'chinna', h: 2.4, z: .3, looks: { a: ['- - open UP', mk('wide')] }, pos: t => [-.42, sm(t, @49.5, @49.75, .1, 1.25) + hopA(t, 12, .15), 0, 1, t > @49.45 ? 1 : 0] }, { who: 'guy', h: 2.6, z: .25, looks: { a: 'happy up grin UP' }, pos: t => [.5, sm(t, @49.6, @49.85, .1, 1.2) + hopA(t + .2, 12, .15), 0, 1, t > @49.55 ? 1 : 0] }],
+  items: [{ o: lockBox(2.1), at: [0, 1.75, 1.3], pop: @48.35, jit: .02 }, say('LOCKED =', 0, 5.3, @48.5, '#1c1612', { hide: @49.65 }), say('I WANT IT!', 0, 5.3, @49.7, '#e01b1b', { pulse: [.04, 14] })], shake: [[@49.75, .06]] });
+### 50.80 cut s22_free | FREE ga isthe andarikee anumaanam: the same box open and free, everyone backs away.
+return play(stage, dur, { set: ['flat', '#cfe0ea', '#5f7f9c'], keys: [[0, [0, 2.8, 8.9], [0, 2.45, 0]], [dur, [0, 2.9, 9.6], [0, 2.5, 0]]],
+  toons: [{ who: 'pedda', h: 2.9, z: .7, legs: t => t > @51.9 ? 'walk' : '', looks: { a: ['- - flat THINK', mk('sus')] }, pos: t => [sm(t, @51.9, @53.0, -1.15, -1.38), 0, .1] }, { who: 'pinni', h: 2.8, z: .6, legs: t => t > @51.9 ? 'walk' : '', looks: { a: 'half worried flat THINK' }, pos: t => [sm(t, @51.9, @53.0, 1.15, 1.38), 0, -.1, -1, 1] }],
+  items: [{ o: lockBox(2.1, true), at: [0, 1.75, 1.2], pop: @50.85 }, { o: mango(.8, 'happy'), at: [-.35, 2.62, 1.25], pop: @50.95, hop: [.12, 8] }, { o: mango(.8, 'happy'), at: [.4, 2.6, 1.3], pop: @51.05, hop: [.12, 9] }, say('FREE =', 0, 5.3, @51.0, '#1f9d4d', { hide: @52.0 }), say('SOMETHING FISHY!', 0, 5.3, @52.05, '#8338ec')] });
+### 53.20 dissolve s23_cot | Taatayya happy: Taatayya sleeps like a king on his cot, then CRUNCH CRUNCH.
+const ct = cot(); ct.position.set(0, 0, .9); scene.add(ct); const Z = zzz(.9); const tr = tree(scene, { x: 1.9, z: -4.2, s: .8 });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.4, 2.8, 9.0], [0, 2.1, 0]], [dur, [0, 2.6, 8.0], [0, 2.0, 0]]],
+  toons: [{ who: 'tata', h: 3.5, z: 1.0, base: TATA0, looks: { a: 'shades up smile BELLY', b: 'wide up flat BELLY' }, seq: [[0, 'a'], [@54.6, 'b']], pos: t => [1.45, 1.22 + .015 * Math.sin(t * 4), 1.5, 1, 1] }],
+  items: [{ o: Z, at: [-1.2, 2.9, 1.2], hide: @54.4, sway: [.1, 4], bob: [.12, 3] }, say('CRUNCH', .6, 3.6, @54.4, '#ffd23c', { rot: .12, w: 1.8 }), say('CRUNCH', -.5, 4.5, @54.85, '#ff8fc0', { rot: -.1, w: 1.8 })], shake: [[@54.4, .04], [@54.85, .04]], f: t => tr.sway(t) });
+### 55.40 cut s24_fat | Kaani Tiger ki chadavadam raadu: but Tiger cannot read, he ate every mango.
+const tr = tree(scene, { x: .1, s: .9, z: -2.4, n: 0 }), d = fatTiger(3.5); const S = Array.from({ length: 16 }, (_, i) => ({ o: seed(.42), at: [-1.9 + (i % 8) * .54 + h1(i) * .2, .16 + (i > 7 ? .22 : 0), 2.0 + h1(i + 5) * .5], rot: h1(i + 9) * 3 }));
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [.4, 2.6, 6.2], [.45, 2.1, 0]], [@55.9, [.4, 2.7, 6.6], [.4, 2.2, 0]], [@56.7, [0, 3.3, 10.4], [0, 3.0, 0]], [dur, [0, 3.2, 9.9], [0, 2.9, 0]]],
+  items: [{ o: freeBoard(2.1, 3.6), at: [-.85, 0, -.2] }, { o: d, at: [.1, 1.42, 1.4] }, ...S, { ... say("CAN'T READ!", .1, 5.55, @57.0, '#e01b1b'), fit: 0 }],
+  f: (t, { I }) => { tr.sway(t); d.userData.wag(t); const k = .035 * Math.sin(t * 6); I[1].g.scale.set(1 + k * .4, 1 + k, 1); I[1].g.position.y = 1.42 + k * 1.2; } });
+### 58.10 cut s25_burp | BURP: Taatayya stares, Tiger burps, the last leaf flies off. Loops back to the board.
+const tr = tree(scene, { x: .2, s: .92, z: -1.8, n: 0 }), d = fatTiger(2.6); const L = [0, 1, 2, 3, 4, 5].map(i => { const l = pic(300, 160, .42, g => { poly(g, [[14, 80], [140, -20, 286, 80], [140, 180, 14, 80]], '#6cc04f', 12); }); scene.add(l); return l; });
+return play(stage, dur, { set: st => orchard(st), keys: [[0, [0, 3.1, 9.8], [0, 2.75, 0]], [dur, [0, 3.3, 10.3], [0, 2.9, 0]]],
+  toons: [{ who: 'tata', h: 2.9, z: 1.2, looks: { a: 'shock worried flat', b: 'shock worried wavy HEAD' }, seq: [[0, 'a'], [@58.75, 'b']], pos: t => [-1.25, 0, t > @58.75 ? .14 : 0, 1, breathe(t)] }],
+  items: [{ o: d, at: [.72, 1.06, 1.5] }, { o: boom('BURP!', 2.4, '#b6f06a'), at: [.6, 4.0, 1.8], pop: @58.75 }],
+  shake: [[@58.75, .09], [@59.05, .05]], f: (t, { I }) => { tr.sway(t, t > @58.75 ? 5 : 1); d.userData.wag(t); const [a, b] = squash(t, @58.75, -.3, .7); I[0].g.scale.set(a, b, 1); L.forEach((l, i) => { const u = clamp01((t - @58.75) / 1.1); l.visible = u > 0; l.position.set(-.5 + i * .3 + (i - 2.5) * u * 1.6, 4.4 + Math.sin(u * 3) * 1.4 + h1(i) - u, 1.6); l.rotation.z = u * 9 + i; }); } });
