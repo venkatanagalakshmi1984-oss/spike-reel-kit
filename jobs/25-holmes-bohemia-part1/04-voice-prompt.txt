@@ -1,0 +1,8 @@
+The channel owner records this episode (one recording, about 90 seconds). Speech speed is never changed.
+
+If a computer voice is used instead:
+- Cartesia: model Sonic 3, language Telugu, a male storyteller voice, speed normal.
+- Google AI Studio (Gemini TTS), paste above the script:
+  Read this in natural, conversational Telugu like a friendly storyteller explaining something surprising.
+  Medium-fast pace, playful and clear. Short pause at '...'.
+- Lines in quotes can use a second voice.

@@ -22,3 +22,30 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
+
+## Series: Sherlock Holmes in Telugu (24 episodes: 12 stories, 2 parts each, 90 s a part)
+Part 1 stops at the biggest question, part 2 gives the answer. Read the whole story in the book before writing. Tick a part only when its video is finished.
+- [ ] 1. A Scandal in Bohemia, part 1 (jobs/25-holmes-bohemia-part1 and jobs/26-holmes-bohemia-part2, scripts ready to record)
+- [ ] 1. A Scandal in Bohemia, part 2
+- [ ] 2. The Red-Headed League, part 1
+- [ ] 2. The Red-Headed League, part 2
+- [ ] 3. A Case of Identity, part 1
+- [ ] 3. A Case of Identity, part 2
+- [ ] 4. The Boscombe Valley Mystery, part 1
+- [ ] 4. The Boscombe Valley Mystery, part 2
+- [ ] 5. The Five Orange Pips, part 1
+- [ ] 5. The Five Orange Pips, part 2
+- [ ] 6. The Man with the Twisted Lip, part 1
+- [ ] 6. The Man with the Twisted Lip, part 2
+- [ ] 7. The Blue Carbuncle, part 1
+- [ ] 7. The Blue Carbuncle, part 2
+- [ ] 8. The Speckled Band, part 1
+- [ ] 8. The Speckled Band, part 2
+- [ ] 9. The Engineer's Thumb, part 1
+- [ ] 9. The Engineer's Thumb, part 2
+- [ ] 10. The Noble Bachelor, part 1
+- [ ] 10. The Noble Bachelor, part 2
+- [ ] 11. The Beryl Coronet, part 1
+- [ ] 11. The Beryl Coronet, part 2
+- [ ] 12. The Copper Beeches, part 1
+- [ ] 12. The Copper Beeches, part 2
