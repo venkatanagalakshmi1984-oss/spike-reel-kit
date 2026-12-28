@@ -18,7 +18,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 15. How Does an ATM Count Cash? (jobs/21-atm-cash, 90 s)
 - [x] 16. Does a Lift Fall If the Rope Breaks? (jobs/22-lift-safety, 90 s)
 - [x] 17. How Does a Microwave Heat Food Without Fire? (jobs/23-microwave, 90 s)
-- [ ] 18. How Are Pencils Made? (jobs/24-pencil, recording is in, video being made)
+- [x] 18. How Are Pencils Made? (jobs/24-pencil, 92 s)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
