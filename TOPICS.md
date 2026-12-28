@@ -19,7 +19,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 16. Does a Lift Fall If the Rope Breaks? (jobs/22-lift-safety, 90 s)
 - [x] 17. How Does a Microwave Heat Food Without Fire? (jobs/23-microwave, 90 s)
 - [x] 18. How Are Pencils Made? (jobs/24-pencil, 92 s)
-- [ ] 19. How a petrol pump knows the tank is full (jobs/25-petrol-pump, script ready, waiting for the recording)
+- [x] 19. How a petrol pump knows the tank is full (jobs/25-petrol-pump, 90 s)
 - [ ] 20. Why there are stones under railway tracks (jobs/26-rail-stones, script ready, waiting for the recording)
 - [x] 21. Why chips packets are half empty (dropped: the owner did not like this topic; do not make it)
 - [ ] 22. Why the black box is orange (jobs/28-black-box, script ready, waiting for the recording)
