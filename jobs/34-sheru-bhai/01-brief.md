@@ -1,5 +1,5 @@
 # 34: Sheru Bhai and the thief monkey, "The Responsibility Effect" (Telugu, 33 s)
-Status: scenes and sound are ready, final render in progress (28 December 2026). Not uploaded.
+Status: finished 28 December 2026, 33.2 s. Not uploaded; the video was sent to the owner in the chat.
 
 Idea: suspicion makes a thief hide; responsibility can turn the same thief into the guard.
 Story: mangoes vanish every night. Roaring does not help, the elephant guard falls asleep. The lion boss makes the thief monkey the security chief.
