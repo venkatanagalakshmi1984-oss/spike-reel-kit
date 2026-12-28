@@ -3,7 +3,7 @@ Status: script ready, waiting for the recording.
 
 Story: a staged street fight, red paint, a smoke rocket and a false fire alarm make Irene run to the hiding place. She sees through it,
 follows Holmes dressed as a young man, and is gone by morning. Holmes asks only for her picture.
-The Oscar joke and the grandfather ending are ours, not from the book.
+Our own jokes: phone charger, biryani, mosquitoes, "tomorrow", the stairs, and the grandfather ending.
 
 Source: "A Scandal in Bohemia", The Adventures of Sherlock Holmes (Arthur Conan Doyle), read in full for this script.
 

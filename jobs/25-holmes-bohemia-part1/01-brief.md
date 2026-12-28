@@ -3,7 +3,8 @@ Status: script ready, waiting for the recording.
 
 Story: a masked king asks Holmes to get back a photo; five attempts failed. Holmes, disguised as a groom, follows Irene and ends up
 as the witness at her wedding. Ends on the question: how will Irene herself show him the photo?
-Simplified from the book: "Count" became "zamindar"; the unpaid wedding meal and the wasted mask money are our jokes.
+Simplified from the book: "Count" became "zamindar"; "send it to your in-laws" stands for the bride's family.
+Our own jokes: Aadhaar photo, out of breath on the stairs, the bumped head, delete button, socks, the horse, pulihora.
 
 Source: "A Scandal in Bohemia", The Adventures of Sherlock Holmes (Arthur Conan Doyle), read in full for this script.
 
