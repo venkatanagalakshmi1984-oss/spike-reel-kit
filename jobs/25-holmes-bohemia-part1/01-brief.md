@@ -1,5 +1,5 @@
 # 25: Sherlock Holmes, story 1, part 1: The King's Photo (Telugu, 90 s)
-Status: script ready, waiting for the recording.
+Status: voice is in (generated audio sent by the owner, 28 December 2026); video made, waiting for the owner to approve the look.
 
 Story: a masked king asks Holmes to get back a photo; five attempts failed. Holmes, disguised as a groom, follows Irene and ends up
 as the witness at her wedding. Ends on the question: how will Irene herself show him the photo?
