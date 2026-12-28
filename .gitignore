@@ -7,3 +7,4 @@ jobs/*/audio/music.wav
 jobs/*/audio/sfx.wav
 *.zip
 __pycache__/
+jobs/*/audio/raw.wav
