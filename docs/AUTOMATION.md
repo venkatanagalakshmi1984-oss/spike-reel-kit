@@ -54,6 +54,8 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
    and a contact sheet of the whole video.
 9. Write `01-brief.md`, `07-prompts-used.md` and `upload.json` (Telugu title with `#shorts`, description with the real facts, tags).
 10. Tick the topic in `TOPICS.md`, commit the job to `main` and push.
+    **Since 28 December 2026 the owner uploads by hand: send the finished mp4 with its title, description and tags in the chat, and skip
+    steps 11 and 12 (Zapier) unless the owner asks for direct uploads again.**
 11. Make a small upload copy: `ffmpeg -i <final>.mp4 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart up.mp4`
     (about 25 MB, looks the same). Put it on the branch `latest-video` as one fresh commit (force push). **Keep every mp4 there that is not
     on YouTube yet** (Zapier may still be waiting to upload it); drop only those that are. Check that
