@@ -21,9 +21,11 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 18. How Are Pencils Made? (jobs/24-pencil, 92 s)
 - [ ] 19. How a petrol pump knows the tank is full (jobs/25-petrol-pump, script ready, waiting for the recording)
 - [ ] 20. Why there are stones under railway tracks (jobs/26-rail-stones, script ready, waiting for the recording)
-- [ ] 21. Why chips packets are half empty (jobs/27-chips-packet, script ready, waiting for the recording)
+- [x] 21. Why chips packets are half empty (dropped: the owner did not like this topic; do not make it)
 - [ ] 22. Why the black box is orange (jobs/28-black-box, script ready, waiting for the recording)
-- [ ] 23. Does an open fridge cool the room? (jobs/29-fridge, script ready, waiting for the recording)
+- [x] 23. Does an open fridge cool the room? (dropped: the owner did not like this topic; do not make it)
+- [ ] 24. How bridge pillars are built in water (jobs/30-bridge-pillars, script ready, waiting for the recording)
+- [ ] 25. How the internet travels under the sea (jobs/31-undersea-internet, script ready, waiting for the recording)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
