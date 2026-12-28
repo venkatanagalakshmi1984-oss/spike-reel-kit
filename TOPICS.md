@@ -27,7 +27,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 Part 1 stops at the biggest question, part 2 gives the answer. Read the whole story in the book before writing. Tick a part only when its video is finished.
 Cast, old London sets and props for every episode: `shared/holmes.js` (copy it into the job after `shared/new_job.sh`; scenes in the style of jobs/25).
 - [x] 1. A Scandal in Bohemia, part 1 (jobs/25-holmes-bohemia-part1)
-- [ ] 1. A Scandal in Bohemia, part 2 (jobs/26-holmes-bohemia-part2, voice ready, scenes next)
+- [x] 1. A Scandal in Bohemia, part 2 (jobs/26-holmes-bohemia-part2)
 - [ ] 2. The Red-Headed League, part 1
 - [ ] 2. The Red-Headed League, part 2
 - [ ] 3. A Case of Identity, part 1
