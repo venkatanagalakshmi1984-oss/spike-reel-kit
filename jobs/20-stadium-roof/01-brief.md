@@ -1,5 +1,5 @@
 # 20: How stadium roofs are built without pillars (Telugu, 90 s)
-Status: script ready, waiting for the owner's recording.
+Status: the owner's recording is in; video being made (28 December 2026).
 
 Facts checked: Many modern stadium roofs are cable roofs that work like a bicycle wheel: an outer ring that is pressed, an inner ring that is pulled, and steel cables between them. The outer ring stands on columns behind or outside the seats, so no pillar blocks the view (the roof does have columns, only not in front of the seats). Some roofs use a light coated fabric. Wind can lift a light roof, so cables also hold it down. In some stadiums (for example Volgograd Arena) the cable roof is put together low down and lifted by pulling the cables with jacks. Narendra Modi Stadium, Ahmedabad: the largest cricket stadium; its light fabric roof stands apart from the seating because of earthquakes. Wembley: the arch is 133 m high and carries all of the north roof and 60 per cent of the south roof.
 Sources: walterpmoore.com, worldsteel.org, help.wembleystadium.com, guinnessworldrecords.com, structurae.net, freyssinet.com, emerald.com, aisc.org
