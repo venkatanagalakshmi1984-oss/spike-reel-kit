@@ -5,6 +5,7 @@
 4. "Make them funnier"
 5. "Good, I will record"
 6. (sent two voice WAV files: 3:31 PM = part 1, 3:35 PM = part 2)
+7. "Good, make Part 2" (part 1 look approved; part 2 with every line kept, about 99 s)
 
 # What was used
 - Voice: the files the owner sent. Only silent gaps were shortened; speech speed unchanged.
