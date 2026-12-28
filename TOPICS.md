@@ -24,8 +24,10 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 21. Why chips packets are half empty (dropped: the owner did not like this topic; do not make it)
 - [ ] 22. Why the black box is orange (jobs/28-black-box, script ready, waiting for the recording)
 - [x] 23. Does an open fridge cool the room? (dropped: the owner did not like this topic; do not make it)
-- [ ] 24. How bridge pillars are built in water (jobs/30-bridge-pillars, script ready, waiting for the recording)
-- [ ] 25. How the internet travels under the sea (jobs/31-undersea-internet, script ready, waiting for the recording)
+- [x] 24. How bridge pillars are built in water (dropped: the owner did not want this topic; do not make it)
+- [x] 25. How the internet travels under the sea (dropped: the owner did not want this topic; do not make it)
+- [ ] 26. How the Burj Khalifa's windows are cleaned (jobs/32-burj-windows, script ready, waiting for the recording)
+- [ ] 27. Why plane tyres do not burst on landing (jobs/33-plane-tyre, script ready, waiting for the recording)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
