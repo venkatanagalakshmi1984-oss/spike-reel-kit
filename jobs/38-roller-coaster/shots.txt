@@ -1,0 +1,92 @@
+### 0.00 - a01_upside | Roller coaster talakindulugaa veltundi: a roller coaster goes upside down.
+const G = trackG(loopPts(), { cw: .72 }), a = G.userData.find(-.7);
+return show(stage, dur, { set: st => parkS(st), cam: [3.0, 9.9, 8.8], items: [{ o: G, at: [0, 2.2, .4] }, say('ROLLER COASTER', 0, 5.85, @.15, '#2f7fd0', { hide: @1.0 }), say('UPSIDE DOWN!', 0, 5.85, @1.1, '#e01b1b')], f: t => G.userData.set(a - 1.0 + t * 2.75), shake: [@1.2] });
+### 2.40 cut a02_nofall | Kaani manushulu kinda padaru: but people do not fall.
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.4, 8.3], items: [{ o: bigCar(3.2, [['guy', 'h', 1], ['pinni', 'h', 1]]), at: [0, 3.5, .5], rot: Math.PI, sway: [.05, 7], bob: [.05, 6] }, say('BUT NO ONE FALLS!', 0, 5.75, @2.75, '#1f9d4d')] });
+### 3.84 cut a03_early | Maa baabai maatram ekkakamunde arichaadu: but our Baabai screamed even before getting on.
+return show(stage, dur, { set: st => parkS(st), cam: [2.9, 9.7, 8.5], who: [['babai', -1.1, 3.0, [[0, 'dot worried sad hips'], [@5.6, 'shock worried open UP +sweat']], { z: 1.0 }]], items: [{ o: bigCar(2.2, [[null], [null]]), at: [.75, 2.7, .5] }, { o: boom('AAAA!', 1.6), at: [.75, 4.45, .9], pop: @5.7 }, say('NOT EVEN ON IT YET!', 0, 5.8, @5.08, '#e01b1b')], shake: [@5.75] });
+### 6.54 dissolve a04_shock | Inko shock: another shock.
+return show(stage, dur, { set: ['flat', '#ffd23c', '#ff7a1a'], cam: [3.0, 9.0, 8.2], items: [{ o: boom('SHOCK!', 3.2), at: [0, 3.3, .5], pop: @6.7, jit: .02 }], shake: [@6.95] });
+### 7.44 cut a05_noengine | Maamoolugaa aa bandiki engine koodaa undadu: usually the car has no engine.
+return show(stage, dur, { set: st => parkS(st, { plain: 1 }), cam: [3.0, 9.6, 8.4], items: [{ o: bigCar(2.5, [['guy', 'w'], ['pinni', 'w']]), at: [0, 2.45, .4] }, { o: engP(1.3), at: [0, 4.25, .8], pop: @8.7 }, { o: redX(1.2), at: [0, 4.25, 1.0], pop: @9.45 }, say('USUALLY...', 0, 5.8, @7.56, '#2f7fd0', { hide: @8.8 }), say('NO ENGINE!', 0, 5.8, @8.84, '#e01b1b', { z: 1.2 })], shake: [@9.5] });
+### 9.90 cut a06_how | Mari elaa veltundi: then how does it go.
+return show(stage, dur, { set: st => skyS(st, '#8fd6a0', '#eaffdf'), cam: [3.0, 9.4, 8.3], items: [{ o: bigCar(2.7, [['guy', 'w'], ['pinni', 'w']]), at: [0, 2.8, .4] }, { o: markQ(), at: [-.9, 4.6, .9], pop: @10.1, bob: [.1, 6] }, { o: markQ('#2f7fd0'), at: [.9, 4.6, .9], pop: @10.3, bob: [.1, 7] }, say('THEN HOW DOES IT GO?', 0, 5.75, @10.3, '#e01b1b')] });
+### 11.44 dissolve a07_chain | Modata oka golusu daanni mellagaa konda paiki laagutundi: first a chain pulls it slowly up the hill.
+const G = climbG();
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.8, 8.6], items: [{ o: G, at: [0, 3.2, .3] }, { o: arrow2(1.0, '#1f9d4d'), at: [-1.0, 4.75, .9], rot: .42, pop: @13.9, bob: [.08, 7] }, say('FIRST, A CHAIN', 0, 5.8, @12.0, '#2f7fd0', { hide: @13.1 }), say('PULLS IT UP SLOWLY', 0, 5.8, @13.16, '#1f9d4d')], f: t => G.userData.set(t * .5) });
+### 14.92 cut a08_tak | Tak tak tak: the clicking sound.
+const G = climbG([['babai', 'o', 0], ['guy', 'w', 0]], { w: 2.7 });
+return show(stage, dur, { set: st => skyS(st, '#b48ce8', '#f0e4ff'), cam: [3.0, 9.3, 8.2], items: [{ o: G, at: [0, 3.0, .3], jit: .012 }, { o: boom('TAK!', 1.3), at: [-1.1, 4.6, .9], pop: @15.04 }, { o: boom('TAK!', 1.3), at: [-.05, 5.1, 1.0], pop: @15.58 }, { o: boom('TAK!', 1.3), at: [.95, 5.5, 1.1], pop: @16.06 }], f: t => G.userData.set(t * .5), shake: [@15.1, @15.62, @16.1] });
+### 16.62 cut a09_god | Devudu gurtoche sabdam: the sound that makes you remember God.
+return show(stage, dur, { set: ['flat', '#ffe9b0', '#ffb35c'], cam: [3.0, 9.4, 8.2], items: [{ o: bigCar(3.0, [['babai', 'c', 0], ['tata', 'c', 0]]), at: [0, 3.0, .5], jit: .012 }, say('OH GOD... OH GOD...', 0, 5.65, @16.76, '#8338ec')] });
+### 18.48 dissolve a10_notscare | Aa sabdam bhayapettadaaniki kaadu: that sound is not to scare you.
+return show(stage, dur, { set: ['flat', '#d8c8f5', '#8a6bd0'], cam: [3.0, 9.4, 8.3], items: [{ o: ghostP(2.2), at: [0, 3.3, .5], bob: [.1, 5] }, { o: redX(2.0), at: [0, 3.3, 1.0], pop: @20.06 }, say('THAT SOUND IS...', 0, 5.75, @18.7, '#2f7fd0', { hide: @19.38 }), say('NOT TO SCARE YOU!', 0, 5.75, @19.42, '#e01b1b')], shake: [@20.1] });
+### 20.54 cut a11_break | Golusu teginaa bandi venakki jaarakundaa pattukune: even if the chain breaks, it holds the car from sliding back.
+const G = climbG([['babai', 'o', 0], ['guy', 'o', 0]]);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.8, 8.6], items: [{ o: G, at: [0, 3.2, .3] }, { o: boom('SNAP!', 1.5), at: [-.95, 4.65, 1.0], pop: @21.1, hide: @22.2 }, { o: tick(1.3), at: [-1.0, 4.55, 1.0], pop: @23.1 }, say('CHAIN BREAKS?', 0, 5.85, @20.8, '#e01b1b', { hide: @22.22 }), say('NO SLIDING BACK!', 0, 5.85, @22.26, '#1f9d4d')], f: t => G.userData.set(Math.min(t, @21.1) * .5, clamp01((t - @21.1) / .35)), shake: [@21.15] });
+### 23.60 cut a12_hook | Kokkem sabdam adi: it is the sound of a safety hook.
+const H = hookG();
+return show(stage, dur, { set: ['flat', '#cfe6ff', '#6fa6e0'], cam: [3.0, 9.4, 8.2], items: [{ o: H, at: [0, 3.1, .5] }, say('A SAFETY HOOK!', 0, 5.65, @23.72, '#1f9d4d')], f: t => H.userData.set(t * 1.5) });
+### 25.10 dissolve a13_letgo | Paiki vellaaka golusu vadilestundi: at the top the chain lets go.
+const G = trackG(hillPts(), { cw: .72 }), a = G.userData.find(-1.05);
+return show(stage, dur, { set: st => parkS(st), cam: [3.0, 9.8, 8.5], items: [{ o: G, at: [.6, 2.1, .4] }, { o: chainP(1.7), at: [-1.15, 3.6, .8], rot: 1.2, mv: [[@26.3, @27.0, [-1.4, 1.4, .8], 'in']] }, say('AT THE TOP...', 0, 5.95, @25.3, '#2f7fd0', { hide: @26.05 }), say('THE CHAIN LETS GO!', 0, 5.95, @26.1, '#e01b1b')], f: t => G.userData.set(a - .7 + .95 * clamp01(t / 1.5)) });
+### 27.06 cut a14_gravity | Ika antaa bhoomi laage balame: from now on it is only the pull of the earth.
+return show(stage, dur, { set: ['flat', '#2b2f6b', '#151838'], cam: [3.0, 9.6, 8.4], items: [{ o: earthP(3.2), at: [0, 1.75, .3] }, { o: handUp(.6), at: [-.75, 3.55, .5], bob: [.12, 8] }, { o: handUp(.6), at: [.75, 3.55, .5], bob: [.12, 7] }, { o: bigCar(1.7, [['babai', 'o', 1], ['guy', 'o', 1]]), at: [0, 4.75, .6], mv: [[@28.5, @29.2, [0, 4.3, .6]]], jit: .02 }, say('NOW, ONLY GRAVITY', 0, 5.9, @27.5, '#e01b1b', { z: 1.4 })] });
+### 29.32 cut a15_juyy | Juyy: whoosh.
+return show(stage, dur, { set: st => skyS(st), cam: [2.8, 9.4, 8.3], items: [{ o: speedL(5, 4), at: [.8, 3.4, .3], rot: -.75, mv: [[@29.3, @30.8, [-1.0, 5.0, .3], 'lin']] }, { o: bigCar(2.9, [['babai', 'o', 1], ['pinni', 'h', 1]]), at: [-.5, 3.8, .6], rot: -.6, mv: [[@29.4, @30.7, [.25, 3.1, .6]]], jit: .025 }, say('JUYYYY!', 0, 5.75, @29.44, '#e01b1b')], shake: [@29.5, @30.0] });
+### 30.68 dissolve a16_first | Anduke modati konda annitikante ettu: so the first hill is the tallest of all.
+const G = trackG(hillPts(), { cw: .5 });
+return show(stage, dur, { set: st => parkS(st), cam: [2.8, 10.3, 9.0], items: [{ o: G, at: [.1, 2.1, .4] }, { o: arrow2(1.0, '#1f9d4d'), at: [-1.45, 4.0, .9], rot: Math.PI / 2, pop: @33.5, bob: [.12, 8] }, { o: numB('1', .6, '#ffd23c'), at: [-.95, 3.4, .8], pop: @31.5 }, { o: numB('2', .6), at: [.65, 2.9, .8], pop: @32.4 }, { o: numB('3', .6), at: [1.8, 2.45, .8], pop: @32.8 }, say('THE FIRST HILL', 0, 5.95, @31.48, '#2f7fd0', { hide: @33.0 }), say('IS THE TALLEST!', 0, 5.95, @33.05, '#e01b1b')], f: t => G.userData.set(.2 + t * .75) });
+### 34.00 cut a17_energy | Tarvaata bandi sakti mellagaa taggutundi: after that the car's energy slowly drops.
+const G = trackG(hillPts(), { cw: .5 }), B = barG('ENERGY', 2.4), a = G.userData.find(-.9), b = G.userData.find(1.75);
+return show(stage, dur, { set: st => parkS(st), cam: [2.8, 10.1, 8.9], items: [{ o: G, at: [-.2, 2.1, .4] }, { o: B, at: [.6, 4.5, .8], pop: @34.8 }, say('ENERGY SLOWLY DROPS', 0, 5.95, @35.16, '#e01b1b')], f: t => { const u = clamp01((t - .2) / 2.4); G.userData.set(a + (b - a) * u); B.userData.set(1 - .8 * u); } });
+### 36.86 cut a18_salary | Nelaakharulo maa baabai jeetam laagaa: like Baabai's salary at the month end.
+const B = barG('SALARY', 1.8);
+return show(stage, dur, { set: st => homeS(st, '#ffe0b0'), cam: [2.9, 9.5, 8.3], who: [['babai', -1.05, 2.9, 'dot worried sad hips +sweat', { z: 1.0 }]], items: [{ o: walletP(1.6, 'sad'), at: [.8, 2.6, .7], sway: [.04, 6] }, { o: B, at: [.65, 3.75, .8] }, say('LIKE BABAI\'S SALARY!', 0, 5.7, @37.7, '#8338ec')], f: t => B.userData.set(.5 - .48 * clamp01((t - .4) / 1.0)) });
+### 38.96 dissolve a19_why | Mari talakindulainappudu enduku padam: so why do we not fall when upside down.
+return show(stage, dur, { set: st => skyS(st, '#8fd6a0', '#eaffdf'), cam: [3.0, 9.5, 8.3], items: [{ o: bigCar(2.8, [['guy', 'w', 0], ['pinni', 'w', 0]]), at: [0, 3.9, .5], rot: Math.PI, sway: [.05, 5] }, { o: markQ(), at: [-1.2, 2.55, .9], pop: @40.2, bob: [.1, 6] }, { o: markQ('#2f7fd0'), at: [1.2, 2.55, .9], pop: @40.4, bob: [.1, 7] }, say('WHY DON\'T WE FALL?', 0, 5.75, @40.1, '#e01b1b')] });
+### 41.02 cut a20_fast | Vegangaa gundrangaa tirigite: if you go round fast.
+const G = trackG(loopPts(), { cw: .72 }), a = G.userData.find(-.7);
+return show(stage, dur, { set: st => parkS(st), cam: [3.0, 9.6, 8.5], items: [{ o: G, at: [0, 2.2, .4] }, say('FAST, IN A CIRCLE', 0, 5.85, @41.12, '#2f7fd0')], f: t => G.userData.set(a - .3 + t * 5.6) });
+### 42.44 cut a21_press | Manam seetuke nokkukuntaam: we are pressed into the seat.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [3.0, 9.4, 8.2], items: [{ o: bigCar(2.8, [['guy', 'h', 0], ['pinni', 'h', 0]]), at: [0, 3.9, .5], rot: Math.PI }, { o: arrow2(1.0, '#1f9d4d'), at: [-.5, 2.5, .9], rot: Math.PI / 2, pop: @43.6, bob: [.12, 9] }, { o: arrow2(1.0, '#1f9d4d'), at: [.5, 2.5, .9], rot: Math.PI / 2, pop: @43.75, bob: [.12, 9] }, say('PRESSED INTO THE SEAT', 0, 5.7, @43.62, '#1f9d4d')], shake: [@44.15] });
+### 44.90 dissolve a22_believe | Nammakam ledaa: don't you believe it.
+return show(stage, dur, { set: ['flat', '#ffd6ea', '#e86aa8'], cam: [2.9, 9.0, 8.2], who: [['pinni', 0, 3.4, 'dot worried smug THINK', { z: .8 }]], items: [say('DON\'T BELIEVE IT?', 0, 5.6, @45.0, '#8338ec')] });
+### 46.00 cut a23_bucket | Sagam neella bucket vegangaa gundrangaa tippite neellu padavu: spin a half full bucket fast in a circle and the water does not fall.
+const B = bucketP(.95), R = pic(60, 400, .12, g => line(g, [[30, 0], [30, 400]], '#1c1612', 40)); R.scale.y = 2.05;
+return show(stage, dur, { set: st => parkS(st, { plain: 1 }), cam: [2.9, 9.9, 8.8], who: [['guy', 0, 2.5, [[0, 'happy smug - hips'], [@47.3, 'happy up grin UP']], { z: .6, bob: .03 }]], items: [{ o: R, at: [0, 3.0, .75] }, { o: B, at: [0, 2.0, .9] }, say('HALF A BUCKET OF WATER', 0, 5.9, @46.3, '#2f7fd0', { hide: @47.36 }), say('SPIN IT FAST...', 0, 5.9, @47.4, '#8338ec', { hide: @49.2 }), say('NO WATER FALLS!', 0, 5.9, @49.26, '#1f9d4d')], f: (t, { I }) => { const s = Math.max(0, t - @47.3), a = -Math.PI / 2 + Math.min(s, .6) ** 2 / 1.2 * 9 + Math.max(0, s - .6) * 9, cx = 0, cy = 2.95, r = 1.55, k = clamp01(s / .4), x = cx + (1 - k) * 1.1 + r * Math.cos(a), y = cy + r * Math.sin(a) + (1 - k) * .9; I[1].g.position.set(x, y, .4); I[1].g.rotation.z = a + Math.PI / 2; I[0].g.visible = k >= .5; I[0].g.position.set(cx + .48 * r * Math.cos(a), cy + .48 * r * Math.sin(a), .35); I[0].g.rotation.z = a + Math.PI / 2; } });
+### 50.20 cut a24_bath | Mellagaa tippite maatram snaaname: but spin it slowly and it is a bath.
+return show(stage, dur, { set: st => parkS(st, { plain: 1 }), cam: [2.9, 9.6, 8.5], who: [['guy', 0, 2.7, [[0, 'dot up smug UP'], [@51.5, 'shock worried open UP']], { z: .6, bob: .02 }]], items: [{ o: bucketP(1.2), at: [1.3, 3.0, .9], mv: [[@50.3, @51.3, [0, 4.65, .9]]], rot: 0 }, { o: splashP(1.9), at: [0, 3.2, .4], pop: @51.55, jit: .02 }, say('SPIN IT SLOWLY...', 0, 5.8, @50.4, '#2f7fd0', { hide: @51.5 }), say('IT\'S A BATH!', 0, 5.8, @51.6, '#e01b1b')], f: (t, { I }) => { I[0].g.rotation.z = Math.PI * clamp01((t - @50.6) / .9); }, shake: [@51.65] });
+### 52.76 dissolve a25_notround | Inko rahasyam, aa ringu poorti gundrangaa undadu: another secret, the ring is not a perfect circle.
+const G = trackG(loopPts(1.3, .02), { cw: .6 }); G.userData.set(.6);
+return show(stage, dur, { set: st => parkS(st), cam: [3.0, 9.8, 8.7], items: [{ o: G, at: [0, 2.2, .4] }, { o: redX(1.9), at: [0, 3.5, 1.0], pop: @55.84 }, say('ONE MORE SECRET', 0, 5.95, @52.9, '#8338ec', { hide: @54.0 }), say('NOT A PERFECT CIRCLE', 0, 5.95, @54.05, '#e01b1b')], f: t => G.userData.set(1.2 + t * 3.6), shake: [@55.9] });
+### 56.34 cut a26_drop | Neeti bottu aakaaram: the shape of a water drop.
+const G = trackG(loopPts(1.25, .5), { cw: .6 });
+return show(stage, dur, { set: st => parkS(st), cam: [3.0, 9.6, 8.6], items: [{ o: G, at: [0, 2.2, .4] }, { o: dropB(1.05), at: [0, 3.65, .3], pop: @56.6 }, say('A WATER-DROP SHAPE!', 0, 5.95, @56.42, '#1f9d4d')], f: t => G.userData.set(1.6 + t * 3.0) });
+### 57.80 cut a27_heavy | Lekapote mana meeda baruvu ekkuva padutundi: otherwise too much weight falls on us.
+return show(stage, dur, { set: ['flat', '#ffcf9a', '#f07a3a'], cam: [3.0, 9.4, 8.3], items: [{ o: bigCar(2.6, [['guy', 'o', 0], ['babai', 'o', 0]]), at: [0, 2.7, .5], jit: .015 }, { o: weightP('HEAVY', 2.2), at: [0, 6.8, .8], mv: [[@58.9, @59.3, [0, 4.2, .8], 'in']] }, say('OTHERWISE...', 0, 5.8, @57.9, '#2f7fd0', { hide: @59.0 }), say('TOO HEAVY ON US!', 0, 5.8, @59.44, '#e01b1b', { z: 1.2 })], shake: [@59.3] });
+### 60.56 dissolve a28_lock | Paigaa gatti seat lock: and also a strong seat lock.
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.3, 8.2], items: [{ o: bigCar(3.2, [['guy', 'h', 0], ['pinni', 'h', 0]]), at: [0, 2.95, .5] }, { o: ring(.95, '#e01b1b'), at: [-.56, 3.05, .9], pop: @61.4, pulse: [.08, 9] }, { o: ring(.95, '#e01b1b'), at: [.6, 3.05, .9], pop: @61.6, pulse: [.08, 9] }, say('AND A STRONG LOCK', 0, 5.65, @61.34, '#1f9d4d')] });
+### 62.54 cut a29_staff | Anduke chetulu lopala pettukuni, sibbandi cheppinattu koorchondi: keep your hands inside and sit as the staff tell you.
+return show(stage, dur, { set: st => parkS(st, { plain: 1 }), cam: [2.9, 9.7, 8.5], who: [['guy', -1.25, 2.9, 'happy up o ONE shirt:#ff7a1a', { z: 1.0 }]], items: [{ o: bigCar(2.3, [['babai', 'h', 0], ['pinni', 'h', 0]]), at: [.65, 2.75, .5] }, { o: tagB('STAFF', 1.3, '#ffd23c'), at: [-.95, 3.95, 1.0], pop: @64.4 }, say('HANDS INSIDE', 0, 5.8, @63.2, '#2f7fd0', { hide: @64.42 }), say('LISTEN TO THE STAFF', 0, 5.8, @64.48, '#1f9d4d')] });
+### 65.90 cut a30_noplay | Lock to aatalu vaddu: do not play with the lock.
+return show(stage, dur, { set: ['flat', '#ffd0c8', '#e8503a'], cam: [3.0, 9.4, 8.2], items: [{ o: lockP(1.9), at: [0, 3.2, .5], sway: [.08, 9] }, { o: redX(1.7), at: [0, 3.0, 1.0], pop: @67.3 }, say('NEVER PLAY WITH THE LOCK', 0, 5.65, @66.1, '#e01b1b')], shake: [@67.35] });
+### 68.20 dissolve a31_grandpa | Deeni taata evaro telusaa: do you know who its grandfather is.
+return show(stage, dur, { set: ['flat', '#fff0c2', '#d9a55c'], cam: [3.0, 9.3, 8.2], items: [{ o: oldCar(3.0), at: [0, 3.0, .5], hop: [.06, 7] }, say('WHO IS ITS GRANDPA?', 0, 5.65, @68.6, '#8338ec')] });
+### 69.70 cut a32_russia | Russia lo manchu meeda jaare chekka kondalu: wooden hills in Russia to slide on ice.
+const S = sledP(1.1);
+return show(stage, dur, { set: st => snowS(st), cam: [3.0, 9.8, 8.6], items: [{ o: slideP(4.6), at: [.2, 3.1, .4] }, { o: S, at: [0, 3, .7] }, say('IN RUSSIA', 0, 5.8, @69.78, '#2f7fd0', { hide: @70.6 }), say('WOODEN ICE SLIDES', 0, 5.8, @70.7, '#e01b1b')], f: (t, { I }) => { const [x, y, a] = slideAt(clamp01((t - @70.6) / 2.15), 4.6); I[1].g.position.set(.2 + x - Math.sin(a) * .38, 3.1 + y + Math.cos(a) * .38, .7); I[1].g.rotation.z = a; } });
+### 72.80 cut a33_forfun | Appatlo koodaa janaaniki kaavaalani bhayapadatam saradaa: even then people loved to be scared on purpose.
+return show(stage, dur, { set: st => snowS(st), cam: [2.9, 9.6, 8.4], items: [{ o: speedL(5, 4), at: [.6, 3.4, .3], mv: [[@72.8, @76.6, [-1.2, 3.4, .3], 'lin']] }, { o: sledP(2.9, [['tata', 'o'], ['pinni', 'o']]), at: [0, 3.0, .6], jit: .02, bob: [.06, 9] }, say('EVEN THEN...', 0, 5.8, @73.0, '#2f7fd0', { hide: @74.3 }), say('SCARED JUST FOR FUN!', 0, 5.8, @74.38, '#e01b1b')] });
+### 76.60 dissolve a34_dontfear | Pakka seat aayana maa baabai cheyyi pattukuni, bhayapadakandi annaadu: the man in the next seat held Baabai's hand and said, don't be afraid.
+return show(stage, dur, { set: st => parkS(st), cam: [2.9, 9.5, 8.3], items: [{ o: bigCar(3.3, [['babai', 'w', 0], ['man', 'h', 0]]), at: [0, 2.85, .5] }, { o: heart(.6), at: [.05, 3.35, .9], pop: @78.3, pulse: [.1, 8] }, say('THE MAN BESIDE HIM', 0, 5.75, @76.9, '#2f7fd0', { hide: @78.95 }), say('"DON\'T BE AFRAID!"', 0, 5.75, @79.04, '#1f9d4d')] });
+### 80.30 cut a35_him | Arichindi aayane: he was the one who screamed.
+return show(stage, dur, { set: ['flat', '#ffd23c', '#ff7a1a'], cam: [2.9, 9.4, 8.2], items: [{ o: bigCar(3.3, [['babai', 'h', 0], ['man', 'o', 1]]), at: [0, 2.85, .5], jit: .025 }, { o: boom('AAAA!', 1.2), at: [-.75, 4.38, .9], pop: @80.45 }, say('HE SCREAMED!', 0, 5.75, @80.9, '#e01b1b')], shake: [@80.5, @81.1] });
+### 81.82 dissolve a36_nofear | Digaaka taatayya annaadu, naakem bhayam ledu: after getting off, Grandpa said, I am not scared.
+return show(stage, dur, { set: st => parkS(st), cam: [2.9, 9.3, 8.2], who: [['tata', 0, 3.2, [[0, 'happy smug - hips'], [@83.3, 'dot angry - hips']], { z: .8 }]], items: [say('GRANDPA GETS OFF', 0, 5.65, @82.0, '#2f7fd0', { hide: @83.3 }), say('"I\'M NOT AFRAID!"', 0, 5.65, @83.36, '#1f9d4d')] });
+### 84.88 cut a37_teeth | Kaani aayana palla settu inkaa paine tirugutondi: but his set of teeth is still going round up there.
+const G = trackG(loopPts(), { obj: teethP(1.0), cw: .7, lift: .42 }), a = G.userData.find(-.7);
+return show(stage, dur, { set: st => parkS(st), cam: [2.9, 9.7, 8.6], items: [{ o: G, at: [0, 2.2, .4] }, say('BUT HIS TEETH...', 0, 5.95, @85.3, '#2f7fd0', { hide: @86.35 }), say('STILL GOING ROUND!', 0, 5.95, @86.38, '#e01b1b')], f: t => G.userData.set(a + .2 + (t * 3.4) % 7.4) });
+### 88.00 dissolve a38_subscribe | Like, subscribe, bell icon: buttons in front of the happy coaster car.
+const b = bigCar(3.6, [['guy', 'h', 1], ['pinni', 'h', 1]]); b.userData.tick = t => { b.rotation.z = .04 * Math.sin(t * 4); };
+return ending(stage, dur, [@88.62, @89.34, @89.7, @90.28], b, [0, 3.2, -3.4], ['babai', 'pinni', 'tata']);
