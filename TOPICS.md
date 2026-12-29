@@ -41,4 +41,4 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
-- [ ] How to make an ebook, 120 s (jobs/44-ebook, script ready, waiting for the recording)
+- [x] How to make an ebook (jobs/44-ebook, 120.6 s)
