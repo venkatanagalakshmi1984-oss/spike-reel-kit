@@ -32,7 +32,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 29. How a metro tunnel is dug under a city (jobs/35-metro-tunnel, 91 s)
 - [x] 30. How our currency notes are made (jobs/36-currency-note, 92 s)
 - [x] 31. How ships climb steps in the Panama Canal (jobs/37-panama-canal, 91 s)
-- [ ] 32. Why people do not fall from a roller coaster (jobs/38-roller-coaster, script ready, waiting for the recording)
+- [x] 32. Why people do not fall from a roller coaster (jobs/38-roller-coaster, 92 s)
 - [ ] 33. How a train turns without a steering wheel (jobs/39-train-turn, script ready, waiting for the recording)
 - [ ] 34. Where the steps of an escalator go (jobs/40-escalator, script ready, waiting for the recording)
 - [ ] 35. How a submarine sinks and comes up again (jobs/41-submarine, script ready, waiting for the recording)
