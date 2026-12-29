@@ -1,0 +1,93 @@
+### 0.00 - a01_top | Muppai antastula paina anta pedda crane: a huge crane on top of 30 floors.
+const C = craneG(2, 3.4, 'smug', .5); C.userData.set(2);
+return show(stage, dur, { set: st => skyS(st), cam: [3.1, 10.2, 8.9], items: [{ o: bldP(1.9, 3.6), at: [0, 1.6, .3] }, { o: C, at: [0, 3.25, .5] }, say('30 FLOORS UP!', 0, 5.95, @.62, '#e01b1b')], shake: [@1.9] });
+### 2.82 cut a02_doubt | Maa baabai doubt, daanni paiki ettina crane edi: Baabai's doubt, which crane lifted this crane.
+const C = craneG(5, 2.6, 'smug', .5);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.7], who: [['babai', -1.05, 2.9, [[0, 'dot up flat hips'], [@4.2, 'dot worried flat THINK']], { z: 1.2 }]], items: [{ o: C, at: [.75, 1.3, .4] }, say('MY DOUBT IS...', 0, 5.75, @3.5, '#2f7fd0', { hide: @4.4 }), say('WHO LIFTED THIS CRANE?', 0, 5.75, @4.44, '#e01b1b')] });
+### 6.70 cut a03_none | Edee ledu: none.
+return show(stage, dur, { set: ['flat', '#ffd23c', '#ff7a1a'], cam: [3.0, 9.6, 8.6], items: [{ o: mobC(3.2, 'worry'), at: [0, 2.9, .5] }, { o: redX(2.2), at: [0, 2.9, 1.0], pop: @6.85 }, say('NO ONE!', 0, 5.7, @6.85, '#e01b1b')], shake: [@6.9] });
+### 7.70 cut a04_self | Adi tanani taane paiki ettukuntundi: it lifts itself up.
+const C = craneG(3, 3.2, 'happy', .55);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.6], items: [{ o: C, at: [0, 1.0, .5] }, { o: arrow2(1.0, '#1f9d4d'), at: [-1.35, 2.5, .9], rot: Math.PI / 2, pop: @8.98, bob: [.14, 8] }, say('IT LIFTS ITSELF!', 0, 5.8, @8.54, '#1f9d4d')], f: t => { const k = 3 + 2.6 * clamp01((t - @8.9) / .9); C.userData.set(Math.floor(k), (k % 1) * .53); } });
+### 9.92 cut a05_magic | Acham magic laagaa: just like magic.
+return show(stage, dur, { set: ['flat', '#8a4fd0', '#2a0f4a'], cam: [3.0, 9.6, 8.5], items: [{ o: topP(3.4, 'smug'), at: [0, 3.0, .5], hop: [.08, 8] }, { o: toph(1.0), at: [0, 3.78, .8], pop: @10.2, hop: [.08, 8] }, ...[[-1.5, 4.6], [1.5, 4.5], [-1.4, 2.0], [1.4, 2.1]].map(([x, y], i) => ({ o: starP(.6), at: [x, y, .8], pop: @10.3 + i * .1, spin: 1.6 })), say('LIKE MAGIC!', 0, 5.7, @10.46, '#ffd23c')], shake: [@10.5] });
+### 11.60 dissolve a06_base | Modata nela meeda gatti concrete punaadi: first a strong concrete base on the ground.
+return show(stage, dur, { set: st => soilS(st), cam: [3.0, 9.8, 8.6], items: [{ o: padP(3.2), at: [0, 6.6, .5], mv: [[@12.4, @13.15, [0, 2.75, .5], 'in']] }, { o: secP(.7), at: [0, 3.55, .4], pop: @13.7 }, say('FIRST, A STRONG BASE', 0, 5.75, @13.16, '#e01b1b')], shake: [@13.15] });
+### 14.22 cut a07_helper | Inko crane vachi deenni chinnagaa nilabetti vellipotundi: another crane comes, stands this one up small and leaves.
+const C = craneG(1, 2.3, 'happy', .55);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.6], items: [{ o: mobC(2.7, 'smug'), at: [-3.6, 2.45, .8], mv: [[@14.3, @15.1, [-.75, 2.45, .8], 'out'], [@16.6, @17.4, [-4.2, 2.45, .8], 'in']] }, { o: C, at: [.85, 2.0, .5], pop: @15.75 }, say('A HELPER COMES', 0, 5.75, @14.65, '#2f7fd0', { hide: @16.6 }), say('BYE BYE!', 0, 5.75, @16.64, '#e01b1b')], shake: [@15.8] });
+### 17.42 cut a08_alone | Ika nee batuku neede: now you are on your own.
+const C = craneG(1, 3.0, 'worry', .7);
+return show(stage, dur, { set: st => siteS(st), cam: [2.9, 9.5, 8.2], items: [{ o: C, at: [0, 2.1, .5], jit: .012 }, { o: drop(.35), at: [.75, 3.9, .9], pop: @18.0, bob: [.1, 6] }, say('YOU\'RE ON YOUR OWN!', 0, 5.6, @17.9, '#8338ec')] });
+### 19.42 dissolve a09_grow | Building perige koddee crane koodaa peragaali: as the building grows the crane must grow too.
+const C = craneG(2, 2.4, 'worry', .5), B = bldP(1.5, 3.8);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.7], items: [{ o: B, at: [-1.0, 0, .4], mv: [[@19.6, @20.9, [-1.0, 2.0, .4]]] }, { o: C, at: [.8, 1.2, .6] }, say('THE BUILDING GROWS', 0, 5.8, @19.95, '#2f7fd0', { hide: @20.8 }), say('SO MUST THE CRANE!', 0, 5.8, @20.84, '#e01b1b')], f: t => { const k = 2 + 3 * clamp01((t - @21.0) / .9); C.userData.set(Math.floor(k), (k % 1) * .48); if (t > @21.9) C.userData.mood('happy'); } });
+### 22.12 cut a10_shirt | Anduke daani onti chuttoo oka inupa chokkaa todugutaaru: so they put an iron shirt around it.
+const C = craneG(5, 3.3, 'happy', .72);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.7, 8.5], who: [['worker', -1.3, 2.2, 'happy up smile UP', { z: 1.2 }]], items: [{ o: C, at: [.25, .0, .4] }, { o: cageP(1.25, 1.9, true), at: [3.4, 2.5, .8], mv: [[@23.0, @24.1, [.25, 2.5, .8], 'out']] }, say('AN IRON SHIRT!', 0, 5.75, @24.32, '#e01b1b')], shake: [@24.1] });
+### 25.48 dissolve a11_jack | Aa chokkaalo unna jaakee crane talani mellagaa paiki nedutundi: the jack in the shirt slowly pushes the head up.
+const C = climbG(3.6, 'happy', .95);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.7, 8.5], items: [{ o: C, at: [.35, 2.1, .4] }, { o: jack(1.15, 'smug'), at: [-1.3, 2.4, 1.0], pop: @26.4, pulse: [.05, 8] }, { o: arrow2(.9, '#1f9d4d'), at: [1.55, 2.6, 1.0], rot: Math.PI / 2, pop: @27.9, bob: [.12, 8] }, say('THE JACK', 0, 5.85, @26.5, '#ff7a1a', { hide: @27.85 }), say('PUSHES SLOWLY UP', 0, 5.85, @27.9, '#1f9d4d')], f: t => C.userData.set(clamp01((t - @27.6) / 1.7), 0) });
+### 29.56 cut a12_gap | Madhyalo khaalee: a gap in the middle.
+const C = climbG(4.0, 'worry', 1.15); C.userData.set(1, 0); 
+return show(stage, dur, { set: st => skyS(st, '#ffb86b', '#fff0d0'), cam: [3.0, 9.0, 7.9], items: [{ o: C, at: [0, 1.7, .4] }, { o: ring(1.5, '#e01b1b'), at: [0, 2.82, .9], pop: @29.75, pulse: [.06, 9] }, say('A GAP INSIDE!', 0, 5.6, @30.44, '#e01b1b')], shake: [@30.5] });
+### 31.34 dissolve a13_lift | Crane tana chettone oka kotta inupa mukka etti: with its own hand it lifts a new iron piece.
+const C = craneG(4, 3.9, 'happy', .6);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.6], items: [{ o: C, at: [.35, 1.35, .4] }, { o: hookP(.34), at: [-1.15, 1.9, .8], mv: [[@33.0, @34.4, [-1.15, 3.95, .8]]] }, { o: secP(.72, '#8dff6a'), at: [-1.15, 1.38, .7], mv: [[@33.0, @34.4, [-1.15, 3.43, .7]]] }, say('WITH ITS OWN HAND', 0, 5.85, @31.84, '#2f7fd0', { hide: @33.05 }), say('A NEW PIECE!', 0, 5.85, @33.1, '#1f9d4d')] });
+### 34.58 cut a14_put | Aa khaaleelo pettukuntundi: and puts it in the gap.
+const C = climbG(4.0, 'happy', 1.15); C.userData.set(1, .01);
+return show(stage, dur, { set: st => skyS(st, '#ffb86b', '#fff0d0'), cam: [3.0, 9.3, 8.1], items: [{ o: C, at: [0, 1.7, .4] }, say('INTO THE GAP!', 0, 5.75, @34.82, '#e01b1b')], f: t => C.userData.set(1, Math.max(.01, clamp01((t - @34.7) / .65))), shake: [@35.36] });
+### 36.08 cut a15_bolts | Boltulu bigiste ettu perigindi: tighten the bolts and it is taller.
+const C = craneG(4, 3.0, 'happy', .6);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.5], items: [...[[-1.35, 4.3], [1.4, 4.4], [-1.35, 2.5], [1.4, 2.5]].map(([x, y], i) => ({ o: boltP(.8), at: [x, y, .9], pop: @36.2 + i * .1, spin: 5, hide: @37.35 })), { o: C, at: [0, 1.1, .4] }, say('BOLTS TIGHT!', 0, 5.8, @36.3, '#2f7fd0', { hide: @37.36 }), say('IT GREW TALLER!', 0, 5.8, @37.4, '#1f9d4d')], f: t => C.userData.set(t > @37.38 ? 5 : 4), shake: [@37.42] });
+### 38.64 dissolve a16_bro | Maa tammudu koodaa ilaage peragaalani: my little brother also wants to grow like this.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.4, 8.4], who: [['guy', 0, 2.6, [[0, 'happy up smile hips'], [@39.9, 'happy up grin UP']], { z: 1.1, bob: .16 }]], items: [{ o: arrow2(1.0, '#1f9d4d'), at: [1.35, 3.0, .9], rot: Math.PI / 2, pop: @39.96, bob: [.14, 8] }, say('ME TOO!', 0, 5.6, @39.2, '#2f7fd0', { hide: @39.96 }), say('I WANT TO GROW!', 0, 5.6, @40.0, '#e01b1b')] });
+### 40.62 cut a17_line | Rojoo goda meeda geeta geesukuntunnaadu: he draws a line on the wall every day.
+return show(stage, dur, { set: ['flat', '#ffe9c4', '#f4b469'], cam: [2.9, 9.4, 8.3], who: [['guy', -.85, 2.8, 'happy up smile REACH', { z: 1.1 }]], items: [{ o: marksP(1.7), at: [.8, 2.6, .5], pop: @41.7 }, say('EVERY DAY, A LINE', 0, 5.6, @41.76, '#2f7fd0')] });
+### 42.84 cut a18_same | Geeta maatram akkade undi: but the line stays in the same place.
+return show(stage, dur, { set: ['flat', '#ffe9c4', '#f4b469'], cam: [2.9, 9.2, 8.2], who: [['guy', -.85, 2.8, 'dot worried sad hips', { z: 1.1 }]], items: [{ o: marksP(1.7, true), at: [.8, 2.6, .5] }, say('STILL THE SAME LINE...', 0, 5.6, @43.3, '#e01b1b')], shake: [@43.9] });
+### 45.42 dissolve a19_fall | Mari padipodaa: won't it fall.
+const C = craneG(6, 3.0, 'worry', .55);
+return show(stage, dur, { set: st => skyS(st, '#ff9f6b', '#ffe6c9'), cam: [3.0, 9.7, 8.6], items: [{ o: C, at: [0, .7, .5], sway: [.09, 6] }, say('WON\'T IT FALL?', 0, 5.85, @45.9, '#e01b1b')], shake: [@46.0] });
+### 46.68 cut a20_tie | Baagaa ettu perigaaka building ke gattigaa kattestaaru: when it is very tall they tie it to the building.
+const C = craneG(6, 2.5, 'happy', .55);
+const tie = () => pic(700, 160, 1.3, g => { line(g, [[30, 80], [670, 80]], '#1c1612', 80); line(g, [[30, 80], [670, 80]], '#e01b1b', 44); });
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.6], items: [{ o: bldP(1.7, 4.0), at: [-1.05, 2.3, .4] }, { o: C, at: [.85, .7, .5] }, { o: tie(), at: [.25, 2.25, .9], pop: @49.0 }, { o: tie(), at: [.25, 3.35, .9], pop: @49.3 }, say('VERY TALL NOW...', 0, 5.8, @47.42, '#2f7fd0', { hide: @48.96 }), say('TIED TO THE BUILDING!', 0, 5.8, @49.0, '#1f9d4d')], shake: [@49.35] });
+### 50.60 dissolve a21_arm | Oka vaipu podugu cheyyi baruvulu ettutundi: a long arm on one side lifts the loads.
+const C = craneG(4, 4.0, 'happy', .6);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.5], items: [{ o: C, at: [.35, 1.35, .4] }, { o: cable(1.2, .06), at: [-1.2, 3.85, .6] }, { o: brickP(1.1), at: [-1.2, 3.0, .8], pop: @52.5, bob: [.12, 3] }, { o: arrow2(1.4, '#e01b1b'), at: [-1.0, 5.25, .9], rot: Math.PI, pop: @51.2, hide: @52.5 }, say('A LONG ARM', 0, 5.95, @51.25, '#e01b1b', { hide: @52.5, z: 1.5 }), say('LIFTS THE LOAD', 0, 5.95, @52.54, '#2f7fd0', { z: 1.5 })] });
+### 53.76 cut a22_blocks | Inko vaipu pedda concrete dimmelu: big concrete blocks on the other side.
+const C = craneG(1, 5.4, 'smug', .8);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.3, 8.1], items: [{ o: C, at: [-.75, 1.4, .4] }, { o: ring(1.5, '#e01b1b'), at: [.92, 3.0, .9], pop: @55.35, pulse: [.06, 8] }, say('ON THE OTHER SIDE', 0, 5.65, @54.3, '#2f7fd0', { hide: @55.26 }), say('BIG CONCRETE BLOCKS', 0, 5.65, @55.3, '#e01b1b')], shake: [@55.4] });
+### 56.54 cut a23_balance | Ade balance, oori takkeda laagaa: that is balance, like a village weighing scale.
+return show(stage, dur, { set: ['flat', '#d9ffe6', '#4fc07a'], cam: [3.0, 9.6, 8.4], items: [{ o: takP(3.5), at: [0, 3.1, .5], pop: @56.7, sway: [.07, 4] }, say('THAT IS BALANCE!', 0, 5.75, @57.1, '#1f9d4d')] });
+### 59.10 dissolve a24_cab | Driver paina chinna gadilo untaadu: the driver sits in a small room on top.
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.6, 8.4], who: [['engineer', 0, 2.2, 'happy up grin wave', { z: .4, y: 1.95, bob: .04 }]], items: [{ o: cabP(3.3), at: [0, 3.1, .8] }, say('THE DRIVER\'S ROOM', 0, 5.75, @60.34, '#e01b1b')] });
+### 61.72 cut a25_tea | Kinda tea vachindi ante: if tea has come down below.
+return show(stage, dur, { set: st => siteS(st), cam: [2.9, 9.5, 8.4], who: [['worker', -.8, 2.9, 'happy up shout wave', { z: 1.1 }]], items: [{ o: teaP(1.3), at: [.95, 2.4, 1.0], pop: @62.1, bob: [.06, 6] }, say('TEA IS HERE!', 0, 5.65, @62.2, '#1f9d4d')] });
+### 63.34 cut a26_cold | Digelopu challaaripotundi: by the time he gets down it is cold.
+return show(stage, dur, { set: st => skyS(st, '#8fc4e8', '#eaf6ff'), cam: [3.0, 9.6, 8.4], who: [['engineer', -.8, 1.9, 'shock worried open UP +sweat', { z: 1.1, y: 3.2, bob: .05 }]], items: [{ o: ladP(1.0, 6), at: [-.8, 3.0, .5] }, { o: teaP(1.2, true), at: [1.0, 2.3, 1.0], jit: .02 }, say('ALREADY COLD!', 0, 5.75, @63.94, '#2f7fd0')], f: (t, { A }) => { A[0].a.card.position.y = 3.4 - .75 * clamp01((t - @63.4) / 1.8) + .05 * Math.sin(t * 14); } });
+### 65.32 dissolve a27_how | Pani aipoyaaka digadam elaa: after the work, how does it come down.
+const C = craneG(6, 2.5, 'worry', .55);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.6], who: [['babai', -1.05, 2.8, 'dot worried flat THINK', { z: 1.2 }]], items: [{ o: C, at: [.8, .7, .5] }, say('WORK IS OVER', 0, 5.8, @65.68, '#2f7fd0', { hide: @66.44 }), say('HOW TO GET DOWN?', 0, 5.8, @66.48, '#e01b1b')] });
+### 67.52 cut a28_down | Ekkinatte, okko mukka teesestoo kindaki digutundi: the same way it went up, one piece at a time.
+const C = craneG(6, 3.2, 'happy', .6);
+return show(stage, dur, { set: st => siteS(st), cam: [3.0, 9.8, 8.5], items: [{ o: C, at: [0, .75, .5] }, { o: arrow2(1.0, '#e01b1b'), at: [-1.45, 2.4, .9], rot: -Math.PI / 2, pop: @70.0, bob: [.14, 8] }, say('SAME WAY IT CAME UP', 0, 5.85, @67.66, '#2f7fd0', { hide: @68.8 }), say('ONE PIECE AT A TIME', 0, 5.85, @68.84, '#e01b1b')], f: t => { const k = 6 - 4 * clamp01((t - @68.9) / 2); C.userData.set(Math.floor(k), (k % 1) * .58); } });
+### 71.20 dissolve a29_small | Kudarakapote paina oka chinna crane petti: if that is not possible, they put a small crane on top.
+const B = craneG(5, 2.5, 'worry', .55), C = craneG(1, 1.7, 'smug', .4);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.8, 8.6], items: [{ o: bldP(2.1, 3.2), at: [-.9, 1.2, .4] }, { o: B, at: [.95, 1.0, .5] }, { o: C, at: [-1.0, 2.8, .8], pop: @72.7 }, say('NOT POSSIBLE?', 0, 5.85, @71.4, '#2f7fd0', { hide: @72.6 }), say('A SMALL CRANE!', 0, 5.85, @72.68, '#e01b1b')], shake: [@72.75] });
+### 73.56 cut a30_pieces | Peddadaanni mukkalu chestaaru: and take the big one to pieces.
+const P = [[-1.2, 3.9, .3], [0, 4.2, -.2], [1.2, 3.8, .25], [-.75, 2.7, -.3], [.75, 2.6, .2]];
+return show(stage, dur, { set: ['flat', '#ffc9b0', '#e0523a'], cam: [3.0, 9.6, 8.4], items: [{ o: topP(3.6, 'shout'), at: [0, 3.3, .5], jit: .02, hide: @74.26 }, ...P.map(([x, y, r], i) => ({ o: i === 1 ? faced(secP(1.1), 'sad', .6) : secP(1.05), at: [x, y, .6], rot: r, pop: @74.26, hop: [.08, 7 + i] })), say('BIG ONE IN PIECES!', 0, 5.75, @74.3, '#e01b1b')], shake: [@74.3] });
+### 75.36 cut a31_lift | Chivariki aa chinnadaanni lift lo dinchestaaru: at last the small one goes down in the lift.
+const C = topP(1.7, 'happy');
+return show(stage, dur, { set: ['flat', '#d8d2f0', '#8f86c9'], cam: [3.0, 9.7, 8.5], items: [{ o: liftDoor(2.9, '30', 'none'), at: [0, 3.0, .3] }, { o: C, at: [0, 2.7, .9], pop: @76.3, hop: [.05, 8] }, { o: arrow2(.8, '#e01b1b'), at: [1.52, 3.0, .9], rot: -Math.PI / 2, pop: @77.4, bob: [.14, 8] }, say('THE SMALL ONE?', 0, 5.8, @76.28, '#2f7fd0', { hide: @76.94 }), say('BY LIFT!', 0, 5.8, @76.98, '#1f9d4d')] });
+### 78.74 dissolve a32_stool | Idi vinna taatayya stool meeda nilabadi: Taatayya heard this and stands on a stool.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.5, 8.4], who: [['tata', 0, 2.5, 'happy smug - hips', { z: 1.1, y: 1.5, bob: .03 }]], items: [{ o: stoolP(1.3), at: [0, .8, 1.0] }, say('GRANDPA HEARD THIS', 0, 5.65, @79.35, '#8338ec')] });
+### 80.88 cut a33_pull | Tana chokkaa pattukuni paiki laagutunnaadu: he holds his own shirt and pulls it up.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.0, 7.9], who: [['tata', 0, 2.5, 'wide angry - HOLD +sweat', { z: 1.1, y: 1.5, bob: .12, jit: .015 }]], items: [{ o: stoolP(1.3), at: [0, .8, 1.0] }, ...[-1, 1].map(s => ({ o: arrow2(.9, '#1f9d4d'), at: [s * 1.25, 2.9, .9], rot: Math.PI / 2, pop: @82.0, bob: [.16, 9] })), say('PULLING HIS SHIRT UP', 0, 5.5, @81.3, '#e01b1b')] });
+### 83.22 cut a34_me | Nannu nene ettukuntaa: I will lift myself.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [2.9, 9.4, 8.2], who: [['tata', 0, 3.2, 'happy smug - UP', { z: 1.0, bob: .16 }]], items: [say('I LIFT MYSELF!', 0, 5.6, @83.6, '#e01b1b')], shake: [@83.65] });
+### 84.94 dissolve a35_subscribe | Like, subscribe, bell icon: buttons in front of the happy crane.
+const b = topP(4.4, 'happy'); b.userData.tick = t => { b.rotation.z = .04 * Math.sin(t * 5); };
+return ending(stage, dur, [@85.52, @86.22, @86.66, @87.18], b, [0, 3.2, -3.4], ['babai', 'guy', 'tata']);

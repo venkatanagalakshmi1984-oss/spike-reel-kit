@@ -1,0 +1,94 @@
+### 0.00 - a01_traffic | Paina traffic, buildingulu: traffic and buildings above.
+return show(stage, dur, { set: st => cutS(st, 860), cam: [3.0, 9.8, 8.7], items: [...['#e63946', '#2f7fd0', '#ffb703'].map((c, i) => ({ o: carPic(1.45, c, ['angry', 'shout', 'angry'][i]), at: [-1.45 + i * 1.45, 2.95, .5 + i * .05], jit: .02, hop: [.04, 8 + i] })), { o: arrow2(.8, '#e01b1b'), at: [-1.2, 4.55, .8], rot: Math.PI / 2, pop: @.9, bob: [.1, 8] }, say('TRAFFIC ABOVE!', 0, 5.75, @.4, '#e01b1b')], shake: [@1.1] });
+### 1.72 cut a02_snore | Maa baabai guraka: my Baabai is snoring.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.5, 8.4], items: [{ o: sleepB(3.4), at: [0, 2.6, .6], pulse: [.025, 5] }, { o: zzz(1.3), at: [.9, 4.4, .9], pop: @2.0, bob: [.1, 5] }, say('BABAI SNORES...', 0, 5.65, @2.3, '#8338ec')] });
+### 3.02 cut a03_below | Kinda metro sorangam tavvutunnaaru: below, a metro tunnel is being dug.
+const M = tbmS(3.2, 'happy');
+return show(stage, dur, { set: st => cutS(st, 560), cam: [3.0, 9.8, 8.7], items: [{ o: sleepB(1.5), at: [-1.1, 5.0, .6], pulse: [.03, 5] }, { o: holeP(5, 1.35), at: [-3.6, 2.85, .3], mv: [[@3.0, @4.9, [-2.1, 2.85, .3]]] }, { o: M, at: [-1.6, 2.85, .5], mv: [[@3.0, @4.9, [-.1, 2.85, .5]]], jit: .015 }, say('METRO TUNNEL BELOW!', 0, 5.85, @3.54, '#e01b1b', { z: 1.6 })], f: t => M.userData.turn(t * 4), shake: [@3.6] });
+### 4.90 cut a04_noidea | Baabai ki teliyane teliyadu: Baabai has no idea.
+return show(stage, dur, { set: st => homeS(st), cam: [2.8, 8.9, 7.8], items: [{ o: sleepB(3.6), at: [0, 2.7, .6], jit: .03 }, { o: zzz(1.2), at: [1.0, 4.4, .9], bob: [.1, 6] }, say('HE HAS NO IDEA!', 0, 5.4, @5.44, '#e01b1b')] });
+### 6.48 dissolve a05_worm | Tavvedi evaru, oka pedda inupa vaanapaamu: who digs, a big iron earthworm.
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.6, 8.5], items: [{ o: wormP(3.6, 'smug', '#aab6c1', { iron: 1 }), at: [-4.2, 2.9, .5], mv: [[@7.9, @8.8, [0, 2.9, .5], 'out']], hop: [.06, 7] }, say('WHO IS DIGGING?', 0, 5.7, @6.7, '#2f7fd0', { hide: @8.0 }), say('AN IRON EARTHWORM!', 0, 5.7, @8.52, '#e01b1b')], shake: [@8.85] });
+### 9.46 cut a06_name | Peru tunnel boring machine: its name is the tunnel boring machine.
+const M = tbmS(3.5, 'happy');
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.7, 8.5], items: [{ o: M, at: [0, 2.8, .5], jit: .012 }, say('TUNNEL BORING MACHINE', 0, 5.75, @10.08, '#1f9d4d')], f: t => M.userData.turn(t * 4), shake: [@10.1] });
+### 11.56 cut a07_long | Sumaaru enabhai meeterla podugu: about 80 metres long.
+const C = counter(1.9, .85, '#14181c', '#8dff6a');
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.7, 8.5], items: [{ o: tbmS(3.5, 'smug'), at: [0, 3.05, .5] }, { o: rulerH(3.5), at: [-4.5, 2.05, .7], mv: [[@11.6, @12.2, [0, 2.05, .7], 'out']] }, { o: C, at: [0, 4.6, .8], pop: @12.2 }, say('80 METRES LONG!', 0, 5.75, @12.4, '#e01b1b')], f: t => C.userData.set(Math.round(80 * clamp01((t - @12.2) / .7)) + ' m') });
+### 13.42 cut a08_heavy | Vandala tannula baruvu: hundreds of tonnes.
+return show(stage, dur, { set: ['flat', '#ffc9b0', '#e0523a'], cam: [3.0, 9.6, 8.4], items: [{ o: tbmF(2.7, 'smug'), at: [0, 6.8, .5], mv: [[@13.4, @13.95, [0, 3.35, .5], 'in']] }, { o: soilP(2.6), at: [0, 1.9, .3], pop: @13.95 }, say('HUNDREDS OF TONNES!', 0, 5.75, @14.0, '#1c1612')], shake: [@13.97, @14.2] });
+### 14.88 dissolve a09_grandpa | Idi vaanapaamu kaadu, vaanapaamula taata: not an earthworm but the grandfather of earthworms.
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.6, 8.5], items: [{ o: wormP(1.6, 'happy'), at: [-1.0, 2.2, .8], pop: @15.1, hop: [.1, 8] }, { o: redX(1.2), at: [-1.0, 2.2, 1.0], pop: @15.6, hide: @16.1 }, { o: wormP(3.6, 'smug', '#aab6c1', { iron: 1 }), at: [.15, 3.55, .5], pop: @16.1 }, { o: beardP(.75), at: [1.42, 2.78, .9], pop: @16.8 }, say('NOT AN EARTHWORM', 0, 5.75, @15.2, '#2f7fd0', { hide: @16.1 }), say('WORMS\' GRANDPA!', 0, 5.75, @16.14, '#e01b1b')], shake: [@16.85] });
+### 17.50 cut a10_wheel | Mundu oka pedda gundrati chakram: at the front, a big round wheel.
+const M = tbmF(3.5, 'happy');
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.7, 8.4], items: [{ o: M, at: [0, 3.2, .5], pop: @17.7 }, say('A BIG ROUND WHEEL', 0, 5.8, @18.11, '#1f9d4d')], f: t => M.userData.turn(-t * 1.2) });
+### 19.54 cut a11_teeth | Daaniki gatti pallu: with strong teeth.
+return show(stage, dur, { set: ['flat', '#d8f3ff', '#58b4e6'], cam: [3.0, 9.4, 8.3], items: [-1.15, 0, 1.15].map((x, i) => ({ o: toothP(1.25, ['smug', 'angry', 'happy'][i]), at: [x, 3.0, .5 + i * .02], pop: @19.65 + i * .15, hop: [.08, 8 + i] })).concat([say('STRONG TEETH!', 0, 5.65, @20.03, '#e01b1b')]) });
+### 21.06 cut a12_bite | Tirugutoo mattini raayini korikestundi: it turns and bites soil and rock.
+const M = tbmS(3.6, 'angry');
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.6, 8.3], items: [{ o: holeP(5, 1.5), at: [-2.6, 2.95, .3], mv: [[@21.0, @23.4, [-2.1, 2.95, .3]]] }, { o: M, at: [-.95, 2.95, .5], mv: [[@21.0, @23.4, [-.45, 2.95, .5]]], jit: .025 }, ...Array.from({ length: 7 }, (_, i) => ({ o: rockP(.34 + .12 * h1(i), i, i % 2 ? '#8a5a34' : '#8b98a5'), at: [1.45, 2.4 + i * .18, .8], spin: 4 + i, mv: [[@21.3 + i * .25, @21.8 + i * .25, [.9 + h1(i) * .9, 4.2 + h1(i + 3) * .8, .9], 'out']] })), say('IT TURNS...', 0, 5.7, @21.19, '#2f7fd0', { hide: @22.35 }), say('AND BITES ROCK!', 0, 5.7, @22.39, '#e01b1b')], f: t => M.userData.turn(t * 7), shake: [@22.8] });
+### 23.42 cut a13_kara | Kara kara kara: crunch crunch crunch.
+const M = tbmF(4.2, 'angry');
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [3.0, 8.9, 7.9], items: [{ o: M, at: [0, 2.9, .5], jit: .05 }, say('KARA KARA KARA!', 0, 5.6, @23.49, '#e01b1b')], f: t => M.userData.turn(-t * 6), shake: [@23.5, @23.66, @23.8] });
+### 24.34 dissolve a14_belt | Aa matti machine lopala nunchi venakki velli bayatiki vachestundi: the soil goes back through the machine and out.
+const M = tbmS(3.2, 'happy');
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.7, 8.5], items: [{ o: M, at: [.0, 3.6, .5], jit: .012 }, { o: beltP(4.6), at: [-.1, 2.15, .6] }, ...Array.from({ length: 6 }, (_, i) => ({ o: soilP(.75), at: [1.9, 2.62, .8 + i * .01], mv: [[@24.6 + i * .5, @26.8 + i * .5, [-3.2, 2.62, .8 + i * .01], 'lin']], pop: @24.6 + i * .5 })), { o: arrow2(1.2, '#e01b1b'), at: [-1.0, 4.75, .9], rot: Math.PI, pop: @26.2, bob: [.08, 8] }, say('SOIL COMES IN...', 0, 5.8, @24.6, '#8a6a44', { hide: @26.15 }), say('AND GOES OUT BEHIND', 0, 5.8, @26.22, '#e01b1b')], f: t => M.userData.turn(t * 5) });
+### 28.14 cut a15_full | Enta tinnaa kadupu nindadu: however much it eats it is never full.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.5, 8.3], who: [['amma', -1.15, 2.9, 'wide worried open HOLD', { z: 1.0 }]], items: [{ o: tbmF(2.4, 'sad'), at: [.6, 3.2, .5], hop: [.05, 7] }, ...[0, 1, 2].map(i => ({ o: plateD(1.0), at: [.6, 1.35 + i * .16, 1.0 + i * .02], pop: @28.2 + i * .12 })), say('NEVER FULL!', 0, 5.65, @28.74, '#e01b1b')] });
+### 29.64 dissolve a16_fall | Mari paina nela kooladaa: won't the ground above fall down.
+return show(stage, dur, { set: st => cutS(st, 760, true), cam: [3.0, 9.7, 8.5], items: [{ o: holeP(6, 1.4), at: [0, 1.75, .3] }, { o: carPic(1.3, '#e63946', 'worry'), at: [-1.1, 3.65, .6], jit: .03 }, { o: carPic(1.3, '#2f7fd0', 'worry'), at: [.9, 3.65, .6], jit: .03 }, { o: rockP(.4, 1, '#8a5a34'), at: [-.4, 2.5, .7], mv: [[@30.4, @30.9, [-.4, 1.3, .7], 'in']] }, { o: rockP(.5, 2, '#8a5a34'), at: [.7, 2.5, .7], mv: [[@30.7, @31.2, [.7, 1.3, .7], 'in']] }, say('WON\'T THE GROUND FALL?', 0, 5.8, @30.39, '#e01b1b')], shake: [@30.45, @30.95] });
+### 31.56 cut a17_ring | Tavvagaane venake concrete mukkalato gundrati goda kattestundi: right behind it builds a round wall with concrete pieces.
+const R = ringG(3.4, 'happy'); R.userData.set(0);
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.7, 8.4], items: [{ o: R, at: [0, 3.4, .5] }, say('AS SOON AS IT DIGS...', 0, 5.8, @31.68, '#2f7fd0', { hide: @33.0 }), say('CONCRETE PIECES', 0, 5.8, @33.06, '#ff7a1a', { hide: @34.2 }), say('A ROUND WALL!', 0, 5.8, @34.24, '#1f9d4d')], f: t => R.userData.set(clamp01((t - @32.4) / 2.0) * 7), shake: [@34.45] });
+### 35.74 cut a18_bangles | Acham gaajulu todiginattu: just like putting on bangles.
+return show(stage, dur, { set: ['flat', '#ffd6ea', '#e86aa8'], cam: [3.0, 9.4, 8.2], items: [{ o: armB(3.8), at: [-.1, 3.0, .5], bob: [.06, 6] }, say('LIKE BANGLES!', 0, 5.6, @36.24, '#8338ec')] });
+### 36.90 cut a19_seg | Okko mukka rendu moodu tannulu: each piece is two or three tonnes.
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.6, 8.4], items: [{ o: segP(3.1), at: [0, 6.5, .5], mv: [[@37.0, @37.8, [0, 3.0, .5], 'in']] }, say('EACH PIECE...', 0, 5.7, @37.05, '#2f7fd0', { hide: @38.15 }), say('2 TO 3 TONNES!', 0, 5.7, @38.2, '#e01b1b')], shake: [@37.82] });
+### 39.42 cut a20_amma | Maa amma gaajulu anta unte cheyyi lechede kaadu: if Amma's bangles were that heavy she could not lift her hand.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.5, 8.4], who: [['amma', -.2, 3.1, [[0, 'happy up smile REACH'], [@40.95, 'shock worried wavy hips +sweat']], { z: .9, jit: .01 }]], items: [{ o: bangP(1.5), at: [1.05, 4.2, 1.2], mv: [[@40.2, @40.95, [1.05, 1.6, 1.2], 'in']] }, { o: bangP(1.5, '#c9d2da'), at: [1.1, 4.9, 1.1], mv: [[@40.4, @41.1, [1.15, 2.05, 1.1], 'in']] }, say('MOM\'S BANGLES?', 0, 5.65, @39.74, '#8338ec', { hide: @41.0 }), say('HAND WON\'T LIFT!', 0, 5.65, @41.06, '#e01b1b')], shake: [@40.96, @41.12] });
+### 42.44 dissolve a21_how | Munduki elaa veltundi: how does it go forward.
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.6, 8.4], items: [{ o: tbmS(3.45, 'worry'), at: [0, 2.9, .5] }, { o: mark2('?'), at: [-1.1, 4.4, .9], pop: @42.7, bob: [.1, 6] }, { o: mark2('?', '#2f7fd0'), at: [1.1, 4.4, .9], pop: @42.9, bob: [.1, 7] }, say('HOW DOES IT MOVE?', 0, 5.7, @42.84, '#e01b1b')] });
+### 43.86 cut a22_push | Tanu kattina godane tanni munduki jarugutundi: it kicks the wall it built and moves ahead.
+const P = pushG(3.8, 'happy');
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.6, 8.4], items: [{ o: P, at: [-.12, 2.95, .5] }, { o: arrow2(1.3, '#1f9d4d'), at: [.6, 4.6, .9], pop: @45.59, bob: [.08, 8] }, say('THE WALL IT BUILT...', 0, 5.75, @43.97, '#2f7fd0', { hide: @45.08 }), say('KICK! AND GO AHEAD', 0, 5.75, @45.13, '#e01b1b')], f: t => P.userData.set(clamp01((t - @45.1) / 1.2)), shake: [@45.2] });
+### 46.60 cut a23_poor | Paapam goda, kattindi nuvve tannedi nuvve: poor wall, you built me and you kick me.
+const R = ringG(3.3, 'sad');
+return show(stage, dur, { set: ['flat', '#b9d6f2', '#4f7fb8'], cam: [3.0, 9.5, 8.3], items: [{ o: R, at: [0, 3.15, .5], jit: .015 }, { o: drop(.4), at: [-.75, 2.75, .9], pop: @47.0, bob: [.2, 5] }, { o: drop(.4), at: [.75, 2.7, .9], pop: @47.2, bob: [.2, 6] }, say('POOR WALL...', 0, 5.7, @46.75, '#8338ec', { hide: @47.56 }), say('YOU BUILT ME...', 0, 5.7, @47.61, '#2f7fd0', { hide: @48.4 }), say('AND YOU KICK ME?!', 0, 5.7, @48.45, '#e01b1b')], shake: [@48.5] });
+### 49.64 dissolve a24_ten | Rojuki sumaaru padi meeterlu: about ten metres a day.
+const C = counter(2.0, .9, '#14181c', '#ffd23c'), M = tbmS(3.0, 'happy');
+return show(stage, dur, { set: st => cutS(st, 560), cam: [3.0, 9.7, 8.5], items: [{ o: holeP(5, 1.3), at: [-3.4, 2.75, .3], mv: [[@50.0, @52.6, [-2.7, 2.75, .3]]] }, { o: M, at: [-1.6, 2.75, .5], mv: [[@50.0, @52.6, [-.9, 2.75, .5]]], jit: .012 }, { o: C, at: [.75, 4.35, .9], pop: @50.84 }, say('ONE DAY', 0, 5.8, @49.7, '#2f7fd0', { hide: @51.4 }), say('ABOUT 10 METRES', 0, 5.8, @51.5, '#e01b1b')], f: t => { M.userData.turn(t * 4); C.userData.set(Math.round(10 * clamp01((t - @50.9) / 1.0)) + ' m'); } });
+### 52.76 cut a25_snail | Natta koodaa navvutundi: even a snail laughs.
+return show(stage, dur, { set: st => skyS(st, '#8fd6a0', '#eaffdf'), cam: [2.9, 9.4, 8.2], items: [{ o: snailP(3.2, 'happy'), at: [0, 2.8, .5], hop: [.14, 10] }, say('HA HA HA!', 0, 5.6, @53.52, '#e01b1b')], shake: [@53.6] });
+### 54.30 dissolve a26_daynight | Kaani idi pagaloo raatree pani chestundi: but it works day and night.
+const M = tbmS(3.5, 'happy');
+return show(stage, dur, { set: st => { wallD(st, (g, W, H) => { grad(g, W, 1000, '#5cb8f5', '#fff0d2'); g.fillStyle = '#1a2350'; g.fillRect(450, 0, 450, H); g.fillStyle = '#a87a4c'; g.fillRect(0, 960, 450, 700); g.fillStyle = '#54402f'; g.fillRect(450, 960, 450, 700); g.fillStyle = '#1c1612'; g.fillRect(443, 0, 14, 960); }); }, cam: [3.0, 9.6, 8.5], items: [{ o: sunP(1.3), at: [-1.0, 4.45, .5], pop: @55.4, sway: [.15, 4] }, { o: moonP(1.2), at: [1.0, 4.45, .5], pop: @56.1 }, { o: M, at: [0, 2.75, .7], jit: .02 }, say('BUT IT WORKS...', 0, 5.8, @54.6, '#2f7fd0', { hide: @55.48 }), say('DAY AND NIGHT!', 0, 5.8, @55.53, '#e01b1b')], f: t => M.userData.turn(t * 5) });
+### 57.54 cut a27_lost | Mari daari tappadaa: won't it lose the way.
+const M = tbmS(3.4, 'worry');
+return show(stage, dur, { set: st => earthS(st), cam: [3.0, 9.6, 8.4], items: [{ o: M, at: [0, 2.85, .5], sway: [.12, 5] }, { o: mark2('?'), at: [0, 4.5, .9], pop: @57.8, bob: [.1, 6] }, say('WON\'T IT GET LOST?', 0, 5.75, @58.01, '#e01b1b')] });
+### 59.04 cut a28_laser | Laser computer daari choopistaayi: a laser and a computer show the way.
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.6, 8.4], items: [{ o: laserB(1.9), at: [-.95, 3.9, .6], pop: @59.18 }, { o: pcP(1.7, 'happy'), at: [.95, 2.6, .6], pop: @59.84 }, { o: arrow2(1.1, '#1f9d4d'), at: [-.9, 2.5, .8], pop: @60.4, bob: [.1, 8] }, say('LASER + COMPUTER', 0, 5.75, @59.3, '#2f7fd0', { hide: @60.42 }), say('SHOW THE WAY!', 0, 5.75, @60.48, '#1f9d4d')] });
+### 61.62 dissolve a29_map | Maa baabai maatram map choosi koodaa tappipotaadu: but my Baabai gets lost even with a map.
+return show(stage, dur, { set: ['road'], cam: [2.9, 9.5, 8.4], who: [['babai', -.95, 3.0, [[0, 'dot up flat REACH'], [@63.8, 'shock worried wavy HOLD +sweat']], { z: 1.1 }]], items: [{ o: mapP(1.9), at: [.72, 3.0, .8], pop: @62.4, sway: [.06, 6] }, say('BUT MY BABAI...', 0, 5.65, @61.75, '#2f7fd0', { hide: @63.0 }), say('LOST WITH A MAP!', 0, 5.65, @63.05, '#e01b1b')], shake: [@63.9] });
+### 64.90 cut a30_ladies | Inko saradaa, chaalaa chotla ee machinelaki aadavaalla perlu pedataaru: in many places these machines get women's names.
+const M = tbmF(3.0, 'happy');
+return show(stage, dur, { set: ['flat', '#ffd6ea', '#e86aa8'], cam: [3.0, 9.7, 8.5], items: [{ o: M, at: [0, 3.2, .5] }, { o: bowP(1.3), at: [0, 4.75, .9], pop: @68.2, sway: [.08, 6] }, say('ONE MORE FUN THING', 0, 5.8, @65.0, '#2f7fd0', { hide: @66.2 }), say('THESE MACHINES GET...', 0, 5.8, @66.3, '#8338ec', { hide: @68.15 }), say('WOMEN\'S NAMES!', 0, 5.8, @68.2, '#e01b1b')], f: t => { M.userData.turn(-t); if (t > @68.2) M.userData.mood('smug'); }, shake: [@68.25] });
+### 69.66 cut a31_custom | Adi paata aanavaayitee: that is an old custom.
+return show(stage, dur, { set: ['flat', '#fff0c2', '#ffb35c'], cam: [3.0, 9.6, 8.4], items: [{ o: tbmF(2.5, 'happy'), at: [0, 3.35, .5] }, { o: flowerG(2.9), at: [0, 2.75, .9], pop: @69.9 }, say('AN OLD CUSTOM', 0, 5.7, @70.0, '#8338ec')] });
+### 71.36 cut a32_saroja | Sarojaa, pani modalupettu: Saroja, start the work.
+const M = tbmS(3.35, 'happy', { name: 'SAROJA' });
+return show(stage, dur, { set: st => tubeS(st), cam: [2.9, 9.6, 8.4], who: [['engineer', -1.2, 2.4, 'happy up shout UP', { z: 1.2 }]], items: [{ o: M, at: [0, 3.5, .5], jit: .02 }, say('SAROJA, START WORK!', 0, 5.65, @71.44, '#e01b1b')], f: t => M.userData.turn(t > @72.2 ? t * 6 : 0), shake: [@72.4] });
+### 73.32 dissolve a33_wall | Chivariki avatali goda pagalagottukuni bayatiki vastundi: at last it breaks the wall on the other side and comes out.
+const M = tbmF(2.9, 'happy');
+return show(stage, dur, { set: st => tubeS(st), cam: [3.0, 9.6, 8.3], items: [{ o: M, at: [0, 3.05, -.6], mv: [[@75.6, @76.2, [0, 3.05, 1.0], 'out']], pop: @75.5 }, { o: brickW(6, 7), at: [0, 3.2, .3], hide: @75.5 }, { o: brickW(6, 7, true), at: [0, 3.2, .3], pop: @75.5 }, { o: crackP(2.6), at: [0, 3.05, .5], pop: @74.5, hide: @75.5 }, say('AT LAST...', 0, 5.7, @73.4, '#2f7fd0', { hide: @74.8 }), say('IT BREAKS THE WALL!', 0, 5.7, @74.85, '#e01b1b')], f: (t, { I }) => { if (t > @75.5) { I[0].g.scale.setScalar(1); I[2].g.scale.setScalar(1); } M.userData.turn(-t * 5); }, shake: [@74.55, @75.0, @75.5] });
+### 76.40 cut a34_clap | Dhadel, andaroo chappatlu: crash, everyone claps.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [3.0, 9.6, 8.4], who: [['engineer', -1.25, 2.4, 'happy up grin UP', { z: 1.1, bob: .14 }], ['worker', 1.25, 2.4, 'happy up grin UP', { z: 1.1, bob: .16 }]], items: [{ o: tbmF(2.4, 'happy'), at: [0, 3.6, .4], hop: [.06, 8] }, ...[[-1.4, 4.4], [1.4, 4.4], [0, 1.95]].map(([x, y], i) => ({ o: clapH(.8), at: [x, y, 1.3], pop: @77.4 + i * .12, hop: [.12, 11] })), say('DHADEL!', 0, 5.75, @76.47, '#e01b1b', { hide: @77.3 }), say('EVERYONE CLAPS!', 0, 5.75, @77.35, '#1f9d4d')], shake: [@76.5] });
+### 78.88 dissolve a35_grandma | Idi vinna naayanamma taatayyato andi: Grandma heard this and said to Grandpa.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.6, 8.5], who: [['amma', -.95, 3.0, 'happy smug smile hips hairc:#c9ccd1 shirt:#8f5bd6', { z: 1.0 }], ['tata', .95, 3.0, 'dot up - hips', { z: 1.0 }]], items: [say('GRANDMA HEARD THIS', 0, 5.65, @79.59, '#8338ec')] });
+### 81.42 cut a36_tenday | Adi rojuki padi meeterlu: it goes ten metres a day.
+const M = tbmS(2.15, 'smug');
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.5, 8.4], who: [['amma', -1.1, 3.0, 'happy up open REACH hairc:#c9ccd1 shirt:#8f5bd6', { z: 1.0 }]], items: [{ o: M, at: [.62, 3.4, .6], pop: @81.5 }, say('IT GOES 10 m A DAY', 0, 5.65, @81.73, '#2f7fd0')], f: t => M.userData.turn(t * 4) });
+### 83.24 cut a37_sofa | Meeru sofaa nunchi vantinti varaku koodaa raaru: you don't even come from the sofa to the kitchen.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.6, 8.5], who: [['tata', -.75, 2.4, [[0, 'happy smug - hips'], [@85.1, 'shock worried - HOLD +sweat']], { z: .8, y: .35, bob: 0 }], ['amma', 1.08, 2.9, 'wide angry shout UP hairc:#c9ccd1 shirt:#8f5bd6', { z: 1.2 }]], items: [{ o: sofaP(2.6), at: [-.75, 1.05, .95] }, say('SOFA TO KITCHEN?', 0, 5.7, @83.65, '#2f7fd0', { hide: @84.85 }), say('NOT EVEN THAT!', 0, 5.7, @84.89, '#e01b1b')], shake: [@84.95] });
+### 86.10 dissolve a38_subscribe | Like, subscribe, bell icon: buttons in front of the happy machine.
+const b = tbmF(3.6, 'happy'); b.userData.tick = t => b.userData.turn(-t);
+return ending(stage, dur, [@86.69, @87.59, @88.03, @88.75], b, [0, 3.2, -3.4], ['babai', 'pinni', 'tata']);

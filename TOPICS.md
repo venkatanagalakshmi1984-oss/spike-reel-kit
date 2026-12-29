@@ -28,7 +28,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 25. How the internet travels under the sea (dropped: the owner did not want this topic; do not make it)
 - [x] 26. How the Burj Khalifa's windows are cleaned (jobs/32-burj-windows, 92 s)
 - [x] 27. Why a plane's tyres do not burst (jobs/33-plane-tyre, 90 s)
-- [ ] 28. How a tower crane lifts itself (jobs/34-tower-crane, script ready, waiting for the recording)
+- [x] 28. How a tower crane lifts itself (jobs/34-tower-crane, 90 s)
 - [ ] 29. How a metro tunnel is dug under a city (jobs/35-metro-tunnel, script ready, waiting for the recording)
 - [ ] 30. How our currency notes are made (jobs/36-currency-note, script ready, waiting for the recording)
 - [ ] 31. How ships climb steps in the Panama Canal (jobs/37-panama-canal, script ready, waiting for the recording)
