@@ -65,6 +65,8 @@ fc-list | grep -i montserrat   # may be empty: the page loads the font from font
     not that YouTube has the video. Never send it twice.
     Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. Refused tries seem to
     count too, so never retry every hour: the workflow waits 25 hours between tries (3 tries). Never send more than 5 in 24 hours.
+    YouTube has its own daily limit too, shared with the owner's uploads by hand ("exceeded the number of videos they may upload"): that run
+    fails and does not try again. First compare the channel's list with the finished videos, send only those that are missing, and tell the owner the rest.
     A run that says `started` is waiting: do not send it again. If the limit is full, offer the owner a page with download
     links and texts, so they can upload by hand.
 13. Finish with a short, plain message to the owner: topic, title, length, what was checked, credits used, anything that failed,
