@@ -38,6 +38,11 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 35. How a submarine sinks and comes up again (jobs/41-submarine, 90.6 s)
 - [ ] 36. How fireworks get their colours and shapes (jobs/42-fireworks, script ready, waiting for the recording)
 - [x] 37. How astronauts live and sleep in space (jobs/43-space-sleep, 90.8 s)
+- [ ] 38. What happens when rain water gets into a petrol pump tank (jobs/45-petrol-tank-water, script ready, waiting for the recording)
+- [ ] 39. How a borewell is drilled (jobs/46-borewell, script ready, waiting for the recording)
+- [ ] 40. How oil is taken from under the sea (jobs/47-sea-oil, script ready, waiting for the recording)
+- [ ] 41. How the Statue of Unity was built (jobs/48-statue-of-unity, script ready, waiting for the recording)
+- [ ] 42. How gold is taken out of the ground (jobs/49-gold-mine, script ready, waiting for the recording)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)

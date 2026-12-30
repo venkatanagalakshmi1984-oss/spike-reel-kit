@@ -18,6 +18,15 @@ voice of the cooker video (`jobs/04`). What Dubai does well: a story from start 
 characters with feelings (even the sun and the concrete), short scenes (about 2.2 s each), and Taatayya getting it wrong at the end.
 About 90 s, 15 to 17 lines, about 40 scenes.
 
+## Clearer videos (since 30 December 2026, the owner asked for more views, more subscribers and easier explanations)
+- **Topics:** big constructions and hidden things under the ground or the sea do best on this channel. Small machines and gadgets do worst. Pick topics from the first group.
+- **First line:** a strong question about the topic itself, with a surprising fact. Never start with a family story: viewers leave before the question comes.
+- **Explaining:** go step by step ("మొదటి పని, రెండో పని"), and say *why* each step is needed. Compare with something from daily life. Two or three short jokes in the whole video, not one in every scene.
+- **Like, subscribe, bell:** one short line about three quarters in, with a reason, before the last answer. Not at the very end: viewers leave as soon as it starts.
+- **Last line:** a question to answer in the comments.
+- **Signs on the picture:** in Telugu letters (Noto Sans Telugu 800 from Google Fonts works in the renderer), few words, and arrows and labels on the parts being explained.
+These rules replace the older style notes above and the "like, subscribe, bell at the end" note in step 2.
+
 ## Rules
 - Charan voice, only when the owner asks for it: free plan only, 20,000 characters a month, at most 2 requests at a time, one voice take per video. Never pay.
   A 90 s video uses about 1,450, so the free plan covers about 13 videos a month.
