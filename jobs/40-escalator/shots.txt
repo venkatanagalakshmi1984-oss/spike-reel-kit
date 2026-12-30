@@ -1,0 +1,76 @@
+### 0.00 - a01_gone | Escalator metlu paiki velli maayam: the steps go up and vanish.
+const E = escP(3.9, { cover: true, rail: true, riders: [[-.02, 'pinni', 'h', 'hold'], [.12, 'kid', 'h', 'down']] });
+return show(stage, dur, { set: st => mallS(st), cam: [3.0, 9.6, 8.4], items: [{ o: E, at: [0, 3.35, .5] }, say('STEPS GO UP...', 0, 5.8, @.1, '#2f7fd0', { hide: @1.88 }), say('AND VANISH!', 0, 5.8, @1.94, '#e01b1b')], shake: [@2.0], f: t => E.userData.set(t * .05) });
+### 2.64 cut a02_doubt | Maa baabai doubt, inni metlu ekkada daachaaru: Baabai asks where so many steps are hidden.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.3], who: [['babai', -.95, 2.9, 'dot up flat THINK', { z: 1.1 }]], items: [{ o: boxS(1.7), at: [.9, 3.5, .8], pop: @3.94 }, { o: cardQ('?', .85), at: [.2, 4.8, .9], pop: @4.68, sway: [.2, 6] }, say('BABAI HAS A DOUBT', 0, 5.75, @2.9, '#2f7fd0', { hide: @3.9 }), say('WHERE DID THEY HIDE?', 0, 5.75, @3.94, '#8338ec')] });
+### 5.94 cut a03_nothid | Ekkadaa daachaledu: they are not hidden anywhere.
+return show(stage, dur, { set: ['flat', '#ffd6c2', '#d9534a'], cam: [3.0, 9.3, 8.4], items: [{ o: boxS(2.7), at: [0, 3.2, .5] }, { o: redX(2.1), at: [0, 3.1, 1.0], pop: @6.5 }, say('NOT HIDDEN!', 0, 5.65, @6.04, '#e01b1b')], shake: [@6.55] });
+### 7.30 dissolve a04_loop | Ave metlu kindagaa tirigi mallee vastaayi: the same steps turn below and come back.
+const E = escP(3.9, { mark: true });
+return show(stage, dur, { set: ['flat', '#d8f3ff', '#58b4e6'], cam: [3.0, 9.6, 8.3], items: [{ o: E, at: [0, 3.25, .5] }, say('THE SAME STEPS...', 0, 5.75, @7.44, '#2f7fd0', { hide: @8.48 }), say('TURN BELOW...', 0, 5.75, @8.52, '#8338ec', { hide: @9.34 }), say('AND COME BACK!', 0, 5.75, @9.38, '#e01b1b')], shake: [@9.7], f: t => E.userData.set(.22 + (t - @7.3) * .19) });
+### 10.36 cut a05_wheel | Ante idi metla giraka: so this is a pulley of steps.
+const W2 = wheelS(3.4);
+return show(stage, dur, { set: ['flat', '#fff0c2', '#ffb35c'], cam: [3.0, 9.5, 8.2], items: [{ o: W2, at: [0, 3.55, .5] }, say('A WHEEL OF STEPS!', 0, 5.75, @11.14, '#e01b1b')], shake: [@11.6], f: t => W2.userData.set((t - @10.3) * .14) });
+### 12.86 dissolve a06_chain | Lopala oka pedda golusu, cycle chain laagaa: inside is a big chain, like a cycle chain.
+const C = chainP(3.7);
+return show(stage, dur, { set: ['flat', '#e6d9ff', '#8f6fe0'], cam: [3.0, 9.5, 8.3], items: [{ o: C, at: [0, 3.9, .5] }, { o: bikeP(1.7), at: [.1, 2.65, .8], pop: @14.74 }, say('A BIG CHAIN INSIDE', 0, 5.7, @13.0, '#8338ec', { hide: @14.7 }), say('LIKE A CYCLE CHAIN', 0, 5.7, @14.74, '#e01b1b')], f: t => C.userData.set((t - @12.8) * .22) });
+### 15.94 cut a07_motor | Motor daanni tipputundi: a motor turns it.
+const C = chainP(3.6);
+return show(stage, dur, { set: ['flat', '#d9ffe6', '#4fc07a'], cam: [3.0, 9.5, 8.2], items: [{ o: C, at: [0, 4.2, .4] }, { o: motG(1.9, 'happy'), at: [-.2, 2.75, .8], pop: @16.06, jit: .012 }, say('A MOTOR TURNS IT', 0, 5.7, @16.1, '#1f9d4d')], f: t => C.userData.set((t - @15.9) * .3) });
+### 17.56 cut a08_tied | Metlannee aa golusuke katti untaayi: all the steps are tied to that chain.
+const C = chainP(3.7, { steps: true, eq: true });
+return show(stage, dur, { set: ['flat', '#cfe6ff', '#6fa6e0'], cam: [3.0, 9.4, 8.1], items: [{ o: C, at: [0, 3.3, .5] }, say('STEPS TIED TO THE CHAIN', 0, 5.65, @17.7, '#e01b1b')], f: t => C.userData.set((t - @17.5) * .2) });
+### 19.86 dissolve a09_up | Paiki velle mettu manalni mostundi: the step going up carries us.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.2], who: [['guy', -.1, 1.75, 'happy up grin UP', { z: 1.2, y: 3.12 }]], items: [{ o: stepG(2.5, 'happy'), at: [-.05, 2.5, .8], hop: [.05, 7] }, { o: arrow2(1.0, '#1f9d4d'), at: [1.4, 3.6, .9], rot: Math.PI / 2, pop: @20.2, bob: [.12, 7] }, say('GOING UP: CARRIES US', 0, 5.65, @20.26, '#1f9d4d')] });
+### 21.96 cut a10_down | Kindaki vachche mettu talakindulugaa khaaleegaa vastundi: the step coming down is upside down and empty.
+return show(stage, dur, { set: ['flat', '#3a4252', '#1c222c', false], cam: [3.0, 9.4, 8.2], items: [{ o: stepG(2.9, 'happy'), at: [0, 3.3, .6], rot: Math.PI, hop: [.05, 5] }, { o: arrow2(1.0, '#ffd23c'), at: [1.4, 4.3, .9], rot: -Math.PI / 2, pop: @22.2, bob: [.12, 7] }, say('COMING DOWN:', 0, 5.65, @22.04, '#2f7fd0', { hide: @23.1 }), say('UPSIDE DOWN!', 0, 5.65, @23.14, '#8338ec', { hide: @24.08 }), say('AND EMPTY!', 0, 5.65, @24.12, '#e01b1b')], shake: [@24.2] });
+### 25.50 cut a11_tea | Daaniki ade tea break: for it, that is a tea break.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [3.0, 9.3, 8.1], items: [{ o: stepG(2.6, 'smug'), at: [-.35, 3.2, .6], rot: Math.PI, sway: [.05, 5] }, { o: teaC(1.2), at: [1.15, 2.95, .9], pop: @26.2, hop: [.08, 8] }, say('ITS TEA BREAK!', 0, 5.6, @26.2, '#e01b1b')], shake: [@26.5] });
+### 27.26 dissolve a12_why | Mari ekketappudu mettu enduku vangadu: but why does the step not tilt when we get on.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.3], who: [['babai', -.1, 1.75, 'shock worried open OPEN +sweat', { z: 1.2, y: 3.12 }]], items: [{ o: stepG(2.5, 'worry'), at: [-.05, 2.5, .8] }, { o: cardQ('?', .9), at: [1.25, 4.3, .9], pop: @28.92, sway: [.2, 6] }, say('WHY DOES IT NOT TILT?', 0, 5.7, @27.5, '#8338ec')] });
+### 30.10 cut a13_wheels | Daani kinda chinna chakraalu rendu daarullo nadichi samaanangaa unchutaayi: small wheels below run on two tracks and keep it level.
+const T = trackP(3.8, { rider: true });
+return show(stage, dur, { set: ['flat', '#cfe6ff', '#6fa6e0'], cam: [3.0, 9.6, 8.2], items: [{ o: T, at: [0, 3.35, .5] }, say('SMALL WHEELS BELOW', 0, 5.75, @31.0, '#2f7fd0', { hide: @32.12 }), say('ON TWO TRACKS', 0, 5.75, @32.16, '#8338ec', { hide: @33.64 }), say('KEEP IT LEVEL!', 0, 5.75, @33.68, '#1f9d4d')], f: t => T.userData.set((t - @30.1) * .45) });
+### 35.02 cut a14_flat | Paiki cheragaane aa daarulu metlani chadunu chestaayi: at the top the tracks make the steps flat.
+const T = trackP(3.8, { top: true });
+return show(stage, dur, { set: ['flat', '#d9ffe6', '#4fc07a'], cam: [3.0, 9.6, 8.2], items: [{ o: T, at: [0, 3.2, .5] }, { o: arrow2(.8, '#e01b1b'), at: [.7, 4.6, .9], rot: -Math.PI / 2, pop: @36.3, bob: [.1, 8] }, say('AT THE TOP...', 0, 5.75, @35.12, '#2f7fd0', { hide: @37.5 }), say('THEY GO FLAT!', 0, 5.75, @37.54, '#e01b1b')], f: t => T.userData.set((t - @35.0) * .45) });
+### 38.58 dissolve a15_floor | Anduke chivarlo metlu nela laagaa aipotaayi: so at the end the steps become like a floor.
+const F = endP(3.8);
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.2], items: [{ o: F, at: [0, 3.0, .6] }, say('SO AT THE END...', 0, 5.65, @38.7, '#2f7fd0', { hide: @40.1 }), say('IT IS LIKE A FLOOR!', 0, 5.65, @40.14, '#1f9d4d')], f: t => F.userData.set((t - @38.5) * 1.0) });
+### 41.66 cut a16_rail | Chetito pattukune rubber pattee koodaa gundrangaa tirugutoone untundi: the rubber handrail also keeps going round.
+const R = railP(3.7, { hand: true });
+return show(stage, dur, { set: ['flat', '#fff0c2', '#ffb35c'], cam: [3.0, 9.5, 8.2], items: [{ o: R, at: [0, 3.3, .5] }, say('THE RUBBER RAIL TOO', 0, 5.7, @42.2, '#2f7fd0', { hide: @43.66 }), say('GOES ROUND AND ROUND', 0, 5.7, @43.7, '#e01b1b')], f: t => R.userData.set((t - @41.6) * .1) });
+### 45.48 dissolve a17_nani | Maa naayanamma daanni pattukuni, idi nannu laakkeltondi: Grandma holds it and says it is pulling me.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.3], who: [['amma', -1.2, 2.7, [[0, 'dot up smile REACH hairc:#cfcfcf'], [@47.2, 'shock worried open REACH hairc:#cfcfcf +sweat']], { z: 1.1, mv: [[@47.2, @48.5, .5]] }]], items: [{ o: railB(4.6), at: [0, 1.22, .8] }, { o: talk('IT IS PULLING ME!', 2.6), at: [.1, 4.05, 1.3], pop: @47.2 }, say('GRANDMA HOLDS IT...', 0, 5.75, @45.76, '#2f7fd0', { hide: @47.16 }), say('"HELP!"', 0, 5.75, @47.2, '#e01b1b')], shake: [@47.7] });
+### 48.62 cut a18_brush | Pakkana brush untundi kadaa: there is a brush at the side, right.
+return show(stage, dur, { set: ['flat', '#d8f3ff', '#58b4e6'], cam: [3.0, 9.3, 8.2], items: [{ o: stepG(2.7, 'none'), at: [-.1, 2.75, .5] }, { o: brushP(3.0), at: [0, 4.2, .8], pop: @48.8 }, say('THE BRUSH AT THE SIDE?', 0, 5.6, @48.9, '#8338ec')] });
+### 50.10 cut a19_polish | Maa baabai rojoo daanito bootlu tuduchukuntaadu: Baabai cleans his shoes with it every day.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.4, 8.2], who: [['babai', -.95, 2.9, 'happy up grin hips', { z: 1.0 }]], items: [{ o: brushP(1.9), at: [.85, 3.55, .9] }, { o: shoeS(1.35, '#8a4a22'), at: [.75, 2.75, 1.0], swim: [.22, 11] }, { o: starZ(.4), at: [1.45, 3.1, 1.2], pop: @51.6, pulse: [.2, 9] }, say('FREE SHOE POLISH!', 0, 5.65, @50.9, '#1f9d4d')] });
+### 52.70 cut a20_nofor | Kaani adi anduku kaadu: but it is not for that.
+return show(stage, dur, { set: ['flat', '#ffc9b0', '#e0523a'], cam: [3.0, 9.3, 8.2], items: [{ o: brushP(2.4), at: [0, 3.9, .5] }, { o: shoeS(1.7), at: [0, 2.8, .6] }, { o: redX(2.3), at: [0, 3.3, 1.0], pop: @53.65 }, say('NOT FOR THAT!', 0, 5.6, @53.1, '#e01b1b')], shake: [@53.7] });
+### 54.54 dissolve a21_gap | Kaallu, battalu, pakka sandulo irukkokundaa doorangaa unchadaaniki: to keep feet and clothes away so they do not get stuck in the side gap.
+const G = gapP(3.7);
+return show(stage, dur, { set: ['flat', '#d9dee3', '#98a4ae', false], cam: [3.0, 9.6, 8.2], items: [{ o: G, at: [0, 3.35, .5] }, { o: arrow2(.7, '#e01b1b'), at: [.97, 5.05, .9], rot: -Math.PI / 2, pop: @56.1, hide: @57.5, bob: [.1, 9] }, say('FEET, CLOTHES...', 0, 5.75, @54.64, '#2f7fd0', { hide: @56.06 }), say('GAP AT THE SIDE!', 0, 5.75, @56.1, '#e01b1b', { hide: @57.5 }), say('KEEPS THEM AWAY', 0, 5.75, @57.54, '#1f9d4d')], f: t => G.userData.set(clamp01((t - @55.2) / 1.2)) });
+### 58.82 cut a22_warn | Adi brush kaadu, hechcharika: it is not a brush, it is a warning.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [3.0, 9.3, 8.1], items: [{ o: brushP(3.2, 'angry'), at: [0, 2.95, .5], jit: .012 }, { o: warnT(1.5), at: [0, 4.2, .8], pop: @60.32, pulse: [.06, 12] }, say('NOT A BRUSH...', 0, 5.65, @58.95, '#2f7fd0', { hide: @60.28 }), say('A WARNING!', 0, 5.65, @60.32, '#e01b1b')], shake: [@60.4] });
+### 61.42 dissolve a23_london | Paddenimidi vandala tombhai enimidilo London lo oka shop lo escalator pettaaru: in 1898 a London shop put in an escalator.
+const E = escP(3.2, { cover: true, riders: [[-.02, 'boss', '-', 'down']] });
+return show(stage, dur, { set: st => shop98(st), cam: [3.0, 9.6, 8.4], items: [{ o: E, at: [.1, 2.75, .7], pop: @64.42 }, say('YEAR 1898', 0, 5.75, @61.6, '#8a6a44', { hide: @63.08 }), say('A SHOP IN LONDON', 0, 5.75, @63.12, '#2f7fd0', { hide: @64.38 }), say('NEW: ESCALATOR!', 0, 5.75, @64.42, '#e01b1b')], f: t => E.userData.set((t - @61.4) * .05) });
+### 65.62 cut a24_fear | Ekkina vaallu bhayamto vanikipoyaaru: the people who rode it shook with fear.
+return show(stage, dur, { set: st => shop98(st), cam: [2.9, 9.3, 8.2], who: [['boss', -.95, 2.8, 'shock worried open UP +sweat', { z: 1.0, jit: .03 }], ['pinni', .95, 2.7, 'shock worried open PRAY +sweat', { z: 1.0, jit: .03 }]], items: [say('SHAKING WITH FEAR!', 0, 5.6, @66.3, '#e01b1b')], shake: [@66.4, @66.9] });
+### 67.80 dissolve a25_med | Anduke paina vaallaki kolukovadaaniki mandu koodaa ichchaarata: so at the top they were given medicine to recover.
+return show(stage, dur, { set: st => shop98(st), cam: [2.9, 9.4, 8.2], who: [['pinni', -.95, 2.8, [[0, 'shock worried flat PRAY +sweat'], [@70.0, 'happy up smile REACH']], { z: 1.0 }]], items: [{ o: medP(1.3), at: [.85, 3.3, .9], pop: @70.0, hop: [.06, 7] }, say('AT THE TOP...', 0, 5.65, @68.3, '#2f7fd0', { hide: @69.96 }), say('MEDICINE TO CALM DOWN', 0, 5.65, @70.0, '#1f9d4d')] });
+### 71.30 cut a26_now | Maa baabai, ippudu enduku ivvatledu: Baabai asks why they do not give it now.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.3, 8.1], who: [['babai', 0, 3.0, [[0, 'dot up smile hips'], [@72.4, 'wide angry open OPEN']], { z: 1.0 }]], items: [{ o: medP(.7), at: [1.25, 4.1, .9], pop: @72.4, sway: [.15, 7] }, say('"WHY NOT NOW?!"', 0, 5.6, @72.44, '#e01b1b')], shake: [@72.8] });
+### 73.96 dissolve a27_ride | Ekketappudu pattee pattukondi, madhyalo nilabadandi: when you ride, hold the rail and stand in the middle.
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.3], who: [['guy', 0, 1.9, 'happy up smile REACH', { z: 1.2, y: 2.85 }]], items: [{ o: stepG(3.0, 'none'), at: [.06, 2.12, .8] }, { o: railB(1.7), at: [1.25, 3.4, 1.0] }, { o: tick(.9), at: [-1.2, 4.3, 1.2], pop: @75.0 }, { o: arrow2(.7, '#1f9d4d'), at: [-1.2, 3.2, 1.3], pop: @75.78, bob: [.1, 8] }, say('HOLD THE RAIL', 0, 5.7, @74.7, '#1f9d4d', { hide: @75.74 }), say('STAND IN THE MIDDLE', 0, 5.7, @75.78, '#2f7fd0')] });
+### 77.02 cut a28_care | Cheera, chunni, shoe lesulu, jaagratta: saree, dupatta, shoe laces, be careful.
+return show(stage, dur, { set: ['flat', '#ffd6c2', '#d9534a'], cam: [3.0, 9.4, 8.2], items: [{ o: sariP(1.25), at: [-.95, 4.1, .5], pop: @77.12, sway: [.06, 6] }, { o: dupP(1.25), at: [.95, 4.1, .5], pop: @77.82, sway: [.06, 6] }, { o: shoeS(1.6, '#2f7fd0', true), at: [0, 2.8, .8], pop: @78.5 }, say('SAREE', 0, 5.65, @77.12, '#8338ec', { hide: @77.8 }), say('DUPATTA', 0, 5.65, @77.84, '#8338ec', { hide: @78.46 }), say('SHOE LACES', 0, 5.65, @78.5, '#2f7fd0', { hide: @79.14 }), say('BE CAREFUL!', 0, 5.65, @79.18, '#e01b1b')], shake: [@79.3] });
+### 80.22 dissolve a29_tata | Idi vinna taatayya paina nilabadi aragantagaa choostunnaadu: Grandpa has stood at the top watching for half an hour.
+const F = endP(3.6);
+return show(stage, dur, { set: st => mallS(st), cam: [2.9, 9.5, 8.3], who: [['tata', -.75, 2.9, 'dot up flat THINK', { z: 1.1 }]], items: [{ o: clockH(1.4), at: [.95, 4.1, .9], pop: @82.0, sway: [.08, 6] }, say('GRANDPA AT THE TOP', 0, 5.7, @80.5, '#2f7fd0', { hide: @81.98 }), say('WAITS HALF AN HOUR!', 0, 5.7, @82.02, '#8338ec')] });
+### 83.38 cut a30_mystep | Nenu ekkina mettu mallee raavaali kadaa: the step I rode must come back, right.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [2.9, 9.4, 8.2], who: [['tata', -.85, 2.9, 'happy up grin REACH', { z: 1.0 }]], items: [{ o: thinkS(1.7), at: [.9, 4.2, .9], pop: @84.0, bob: [.06, 5] }, say('"MY STEP MUST...', 0, 5.65, @83.74, '#2f7fd0', { hide: @84.6 }), say('...COME BACK, NO?"', 0, 5.65, @84.64, '#e01b1b')], shake: [@85.1] });
+### 86.14 dissolve a31_subscribe | Like, subscribe, bell icon: buttons in front of the happy step.
+const b = stepG(3.4, 'happy'); b.userData.tick = t => { b.rotation.z = .04 * Math.sin(t * 6); };
+return ending(stage, dur, [@86.62, @87.38, @87.78, @88.28], b, [0, 3.4, -3.4], ['babai', 'pinni', 'tata']);

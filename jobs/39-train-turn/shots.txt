@@ -1,0 +1,80 @@
+### 0.00 - a01_shock | Maa baabai railu engine lopala choosi shock: Baabai looks inside a train engine and is shocked.
+return show(stage, dur, { set: st => cabS(st), cam: [2.9, 9.7, 8.4], who: [['babai', 0, 2.9, [[0, 'dot up smile REACH'], [@2.0, 'shock up open UP']], { z: 1.1 }]], items: [say('INSIDE A TRAIN ENGINE', 0, 5.75, @.3, '#2f7fd0', { hide: @2.1 }), say('SHOCK!', 0, 5.75, @2.16, '#e01b1b')], shake: [@2.2] });
+### 2.80 cut a02_nosteer | Steering ledu: there is no steering wheel.
+return show(stage, dur, { set: ['flat', '#ffd6c2', '#d9534a'], cam: [3.0, 9.2, 8.2], items: [{ o: steerP(2.8), at: [0, 3.1, .5], sway: [.3, 5] }, { o: redX(2.4), at: [0, 3.1, 1.0], pop: @3.4 }, say('NO STEERING!', 0, 5.6, @2.95, '#e01b1b')], shake: [@3.45] });
+### 4.00 cut a03_how | Mari railu malupu elaa tirugutundi: then how does the train turn.
+const B = bendP(4.0);
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [3.0, 9.8, 8.6], items: [{ o: B, at: [-.15, 3.2, .4] }, { o: cardQ('?', .9), at: [-1.2, 4.6, .9], pop: @5.24, sway: [.2, 6] }, say('THEN HOW DOES IT TURN?', 0, 5.85, @4.5, '#e01b1b')], f: t => B.userData.set((t - @4.0) / 2.6) });
+### 6.36 dissolve a04_driver | Driver tippadu: the driver does not turn it.
+return show(stage, dur, { set: st => cabS(st), cam: [2.9, 9.4, 8.3], who: [['engineer', 0, 2.9, 'happy up grin OPEN', { z: 1.1 }]], items: [say('NOT THE DRIVER!', 0, 5.65, @7.0, '#e01b1b')], shake: [@7.1] });
+### 7.66 cut a05_hands | Aayana chetilo undedi, vegam, brake, horn: in his hands are speed, brake and horn.
+const V = speedO(1.6);
+return show(stage, dur, { set: ['flat', '#cfe6ff', '#6fa6e0'], cam: [3.0, 9.7, 8.4], items: [{ o: V, at: [-.95, 4.0, .5], pop: @9.0 }, { o: leverP(1.35), at: [.98, 3.85, .5], pop: @9.7 }, { o: hornP(1.7), at: [-.2, 2.45, .7], pop: @10.34 }, { o: waveH(.7), at: [1.15, 2.45, .7], pop: @10.5, pulse: [.12, 12] }, say('IN HIS HANDS:', 0, 5.75, @7.8, '#2f7fd0', { hide: @9.02 }), say('SPEED', 0, 5.75, @9.06, '#1f9d4d', { hide: @9.66 }), say('BRAKE', 0, 5.75, @9.7, '#e01b1b', { hide: @10.3 }), say('HORN!', 0, 5.75, @10.34, '#8338ec')], shake: [@10.4], f: t => V.userData.set(clamp01((t - @9.0) / 1.2) * .8) });
+### 11.06 cut a06_rails | Daari maatram pattaalade, etu teesukelte ate: the way belongs to the rails, wherever they lead.
+const B = bendP(4.2);
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [3.0, 9.9, 8.6], items: [{ o: B, at: [-.15, 3.2, .4] }, say('THE RAILS DECIDE!', 0, 5.85, @12.0, '#e01b1b', { hide: @13.0 }), say('THEY LEAD, IT FOLLOWS', 0, 5.85, @13.04, '#1f9d4d')], f: t => B.userData.set((t - @11.2) / 4.4) });
+### 14.76 dissolve a07_secret | Modati rahasyam chakramlo undi: the first secret is in the wheel.
+return show(stage, dur, { set: ['flat', '#e6d9ff', '#8f6fe0'], cam: [3.0, 9.4, 8.2], items: [{ o: wheelF(2.6, 'smug'), at: [0, 3.0, .5], pop: @14.86, hop: [.05, 7] }, say('SECRET NO. 1', 0, 5.65, @14.95, '#8338ec', { hide: @15.84 }), say('IT IS IN THE WHEEL!', 0, 5.65, @15.88, '#e01b1b')], shake: [@15.95] });
+### 16.90 cut a08_notcan | Adi poorti gundrati dabbaa kaadu: it is not a perfectly straight round can.
+return show(stage, dur, { set: ['flat', '#fff0c2', '#ffb35c'], cam: [3.0, 9.4, 8.2], items: [{ o: canP(2.1), at: [0, 3.1, .5], pop: @16.98 }, { o: redX(1.9), at: [0, 3.1, 1.0], pop: @18.46 }, say('NOT LIKE A CAN!', 0, 5.65, @17.7, '#e01b1b')], shake: [@18.5] });
+### 18.86 cut a09_cone | Oka vaipu laavu, inko vaipu sannam: one side fat, the other side thin.
+return show(stage, dur, { set: ['flat', '#d8f3ff', '#58b4e6'], cam: [3.0, 9.4, 8.2], items: [{ o: wheelF(2.7, 'none', 1), at: [0, 3.0, .5] }, { o: arrow2(.8, '#e01b1b'), at: [-1.35, 3.1, .8], pop: @19.42, bob: [.08, 9] }, { o: arrow2(.8, '#1f9d4d'), at: [1.3, 3.1, .8], rot: Math.PI, pop: @20.58, bob: [.08, 9] }, say('ONE SIDE: FAT', 0, 5.65, @19.2, '#e01b1b', { hide: @20.0 }), say('OTHER SIDE: THIN', 0, 5.65, @20.04, '#1f9d4d')] });
+### 21.10 cut a10_tea | Tea glassu laagaa: like a tea glass.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.2, 8.2], items: [{ o: glassT(2.0, 'happy'), at: [0, 2.9, .7], pop: @21.16, hop: [.06, 8] }, say('LIKE A TEA GLASS!', 0, 5.55, @21.3, '#e01b1b')] });
+### 22.34 dissolve a11_roll | Tea glassuni nela meeda dorlinchandi, nerugaa velladu, gundrangaa tirugutundi: roll it on the floor, it does not go straight, it goes round.
+const R = rollG2(3.7);
+return show(stage, dur, { set: ['flat', '#e0b47c', '#b98548', false], cam: [3.0, 9.8, 8.5], items: [{ o: R, at: [0, 3.0, .4] }, say('ROLL IT ON THE FLOOR', 0, 5.8, @22.7, '#2f7fd0', { hide: @24.38 }), say('NOT STRAIGHT...', 0, 5.8, @24.42, '#8338ec', { hide: @25.48 }), say('IT GOES ROUND!', 0, 5.8, @25.54, '#e01b1b')], shake: [@25.6], f: t => R.userData.set(Math.max(0, (t - @23.5) / 3.0)) });
+### 27.00 cut a12_same | Railu chakram koodaa, ante: the train wheel does the same.
+return show(stage, dur, { set: ['flat', '#d9ffe6', '#4fc07a'], cam: [3.0, 9.3, 8.2], items: [{ o: glassT(1.4, 'happy'), at: [-.95, 3.1, .5], sway: [.1, 6] }, { o: wheelF(1.7, 'happy'), at: [.9, 3.1, .5], pop: @27.1, sway: [.1, 6] }, say('TRAIN WHEEL: SAME!', 0, 5.6, @27.4, '#1f9d4d')] });
+### 28.84 cut a13_outer | Malupulo bayati chakram laavu vaipu, lopali chakram sannam vaipu nadustaayi: on a bend the outer wheel runs on its fat side, the inner on its thin side.
+const X = axleP(3.7);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.5, 8.3], items: [{ o: X, at: [0, 3.0, .5] }, { o: arrow2(.6, '#e01b1b'), at: [1.1, 4.5, .8], rot: -Math.PI / 2, pop: @29.6, bob: [.1, 8] }, { o: arrow2(.6, '#1f9d4d'), at: [-1.12, 4.45, .8], rot: -Math.PI / 2, pop: @31.2, bob: [.1, 8] }, say('ON A BEND...', 0, 5.7, @28.94, '#2f7fd0', { hide: @29.76 }), say('OUTER: FAT SIDE', 0, 5.7, @29.8, '#e01b1b', { hide: @31.46 }), say('INNER: THIN SIDE', 0, 5.7, @31.5, '#1f9d4d')], f: t => X.userData.set(clamp01((t - @29.2) / .8)) });
+### 33.18 cut a14_itself | Railu tananta taane tirugutundi: the train turns by itself.
+const B = bendP(4.2);
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [3.0, 9.8, 8.6], items: [{ o: B, at: [-.15, 3.2, .4] }, say('IT TURNS BY ITSELF!', 0, 5.85, @33.7, '#e01b1b')], shake: [@34.65], f: t => B.userData.set((t - @33.0) / 3.4 + .1) });
+### 35.52 dissolve a15_lip | Paigaa chakram lopali vaipu oka anchu untundi: also, there is a lip on the inner side of the wheel.
+return show(stage, dur, { set: ['flat', '#cfe6ff', '#6fa6e0'], cam: [3.0, 9.4, 8.1], items: [{ o: wheelF(2.7, 'none', 2), at: [0, 3.0, .5] }, { o: arrow2(.9, '#ffd23c'), at: [-1.3, 4.0, .8], pop: @36.6, bob: [.08, 9] }, say('INSIDE EDGE: A LIP', 0, 5.65, @36.6, '#e01b1b')] });
+### 38.30 cut a16_dont | Pattaa daataavo oorukonu: cross the rail and I will not spare you.
+return show(stage, dur, { set: ['flat', '#ffc9b0', '#e0523a'], cam: [3.0, 9.4, 8.2], items: [{ o: wheelF(2.3, 'angry', 2), at: [.3, 2.8, .5], jit: .015 }, { o: talk('DON\'T CROSS!', 2.2), at: [-.45, 4.5, .9], pop: @38.45 }, say('"STAY ON THE RAIL!"', 0, 5.65, @39.0, '#e01b1b')], shake: [@39.7] });
+### 40.32 cut a17_mom | Maa amma laanti kaapalaa: a guard like my mother.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.2, 8.2], who: [['amma', -.75, 3.0, 'wide angry open hips', { z: 1.0 }], ['guy', 1.1, 2.6, 'shock worried sad PRAY +sweat', { z: 1.0 }]], items: [say('A GUARD LIKE MY MOM!', 0, 5.55, @40.45, '#e01b1b')], shake: [@40.7] });
+### 42.04 dissolve a18_other | Mari oka pattaa nunchi inko pattaaki elaa maarutundi: how does it move from one track to another.
+const Q = pointsP(3.5);
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [3.0, 9.8, 8.6], items: [{ o: Q, at: [0, 2.9, .4] }, { o: cardQ('?', .9, '#8338ec'), at: [-.2, 4.1, .9], pop: @43.92, sway: [.2, 6] }, say('ONE TRACK TO ANOTHER?', 0, 5.85, @42.4, '#2f7fd0')] });
+### 45.06 cut a19_moving | Akkada kadile pattaalu untaayi, konalu kattilaa sannam: there are moving rails there, tips thin like a knife.
+const T = tipsP(3.5);
+return show(stage, dur, { set: ['flat', '#d9dee3', '#98a4ae', false], cam: [3.0, 9.7, 8.4], items: [{ o: T, at: [0, 3.1, .4] }, { o: knifeS(1.7), at: [0, 2.5, .9], pop: @47.68, sway: [.12, 7] }, say('MOVING RAILS!', 0, 5.75, @45.7, '#e01b1b', { hide: @47.1 }), say('TIPS THIN AS A KNIFE', 0, 5.75, @47.14, '#8338ec')], f: t => T.userData.set(.5 + .5 * Math.sin((t - @45.6) * 3.2)) });
+### 49.08 cut a20_motor | Oka motor vaatini konchem pakkaki jaruputundi, tak: a motor slides them a little, tak.
+const Q = pointsP(3.5, { motor: true });
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [3.0, 9.6, 8.0], items: [{ o: Q, at: [.2, 3.35, .4] }, { o: boom('TAK!', 1.4), at: [-.85, 3.6, .9], pop: @51.92 }, say('A MOTOR', 0, 5.7, @49.38, '#2f7fd0', { hide: @50.2 }), say('PUSHES THEM A BIT', 0, 5.7, @50.24, '#8338ec', { hide: @51.86 }), say('TAK!', 0, 5.7, @51.92, '#e01b1b')], shake: [@51.95], f: t => Q.userData.set(clamp01((t - @51.8) / .14)) });
+### 52.44 cut a21_mumbai | Ante, Chennai velle railu, Mumbai daariloki: and the Chennai train goes on the Mumbai line.
+const Q = pointsP(3.5, { names: true });
+return show(stage, dur, { set: ['flat', '#bfe8a8', '#6dbb58', false], cam: [2.9, 9.8, 8.7], items: [{ o: Q, at: [0, 2.7, .4] }, say('CHENNAI TRAIN...', 0, 5.85, @53.1, '#2f7fd0', { hide: @54.06 }), say('ON THE MUMBAI LINE!', 0, 5.85, @54.1, '#e01b1b')], f: t => Q.userData.set(1.001 + clamp01((t - @52.2) / 3.7)) });
+### 55.32 dissolve a22_who | Aa daari evaru maarustaaru, driver kaadu: who changes the way, not the driver.
+return show(stage, dur, { set: st => cabS(st), cam: [2.9, 9.4, 8.3], who: [['engineer', 0, 2.9, [[0, 'happy up grin OPEN'], [@57.4, 'shock up smile hips']], { z: 1.1 }]], items: [{ o: cardQ('?', .9), at: [1.1, 4.2, .9], pop: @56.1, hide: @57.4, sway: [.2, 6] }, { o: redX(1.3), at: [1.05, 3.4, 1.5], pop: @57.9 }, say('WHO CHANGES IT?', 0, 5.65, @55.6, '#2f7fd0', { hide: @57.38 }), say('NOT THE DRIVER!', 0, 5.65, @57.42, '#e01b1b')], shake: [@57.95] });
+### 58.30 cut a23_station | Station lo unnavaallu button nokki maarustaaru: people at the station change it with a button.
+const N = btnP(1.7);
+return show(stage, dur, { set: st => ctrlS(st), cam: [2.9, 9.5, 8.3], who: [['boss', -1.0, 2.9, 'happy up smile REACH', { z: 1.1 }]], items: [{ o: N, at: [.75, 2.6, 1.0] }, say('PEOPLE AT THE STATION', 0, 5.7, @58.42, '#2f7fd0', { hide: @59.66 }), say('PRESS A BUTTON', 0, 5.7, @59.7, '#e01b1b')], shake: [@60.1], f: t => N.userData.set(t > @60.05 && t < @60.7 ? 1 : 0) });
+### 61.22 dissolve a24_check | Daari sariggaa padindaa ledaa system choostundi: the system checks if the way is set right.
+const C = chkP(2.9);
+return show(stage, dur, { set: ['flat', '#e6d9ff', '#8f6fe0'], cam: [3.0, 9.5, 8.3], items: [{ o: C, at: [0, 3.0, .5] }, say('IS THE WAY RIGHT?', 0, 5.7, @61.76, '#2f7fd0', { hide: @63.02 }), say('THE SYSTEM CHECKS', 0, 5.7, @63.06, '#8338ec')], f: t => C.userData.set(clamp01((t - @61.5) / 2.5)) });
+### 64.18 cut a25_green | Padithene pacha signal, lekapote railu aagaalsinde: only then the green signal, or the train must stop.
+const G = sigP(1.35);
+return show(stage, dur, { set: st => skyS(st), cam: [3.0, 9.6, 8.4], items: [{ o: G, at: [-.95, 3.3, .5] }, { o: trainF(1.8, 'happy'), at: [.8, 2.9, .5], hide: @66.26 }, { o: trainF(1.8, 'worry'), at: [.8, 2.9, .5], pop: @66.26 }, say('ONLY IF IT IS RIGHT:', 0, 5.75, @64.28, '#2f7fd0', { hide: @65.14 }), say('GREEN SIGNAL!', 0, 5.75, @65.18, '#1f9d4d', { hide: @66.22 }), say('IF NOT: STOP!', 0, 5.75, @66.26, '#e01b1b')], shake: [@67.3], f: t => G.userData.set(t > @65.18 && t < @66.26 ? 1 : 0) });
+### 68.24 dissolve a26_car | Maa baabai ki steering unna car ichchinaa: even if Baabai gets a car with a steering wheel.
+return show(stage, dur, { set: ['road', false], cam: [2.9, 9.8, 8.6], who: [['babai', -1.15, 2.5, 'happy up grin UP', { z: 1.6 }]], items: [{ o: carPic(2.5, '#e63946', 'happy'), at: [.5, 1.5, 1.0] }, { o: steerP(1.1), at: [.9, 3.6, 1.0], pop: @69.3, sway: [.4, 6] }, say('GIVE BABAI A CAR...', 0, 5.75, @68.6, '#2f7fd0')] });
+### 70.82 cut a27_wall | Nerugaa pakkinti godaloke: straight into the neighbour's wall.
+return show(stage, dur, { set: ['road', false], cam: [2.9, 9.7, 8.5], items: [{ o: brokW(1.7, false), at: [1.15, 2.4, .8], hide: @72.0 }, { o: brokW(1.7), at: [1.15, 2.4, .8], pop: @71.9 }, { o: carPic(2.5, '#e63946', 'shout'), at: [-3.0, 1.6, 1.2], mv: [[@70.9, @72.0, [-.35, 1.6, 1.2], 'in']] }, { o: boom('DHAM!', 1.8), at: [.75, 3.0, 1.6], pop: @72.0 }, ...Array.from({ length: 7 }, (_, i) => ({ o: brkS(.36), at: [.7, 2.4, 1.5], pop: @72.02, spin: 3 + i, mv: [[@72.02, @72.7, [-1.6 + i * .5, .5 + h1(i) * 3.6, 1.6], 'out']] })), say('STRAIGHT INTO...', 0, 5.7, @70.95, '#2f7fd0', { hide: @71.94 }), say('THE NEIGHBOUR\'S WALL!', 0, 5.7, @71.98, '#e01b1b')], shake: [[@72.0, .12]] });
+### 73.04 dissolve a28_noplay | Meeru maatram pattaala daggara aadakandi: but you, do not play near the tracks.
+return show(stage, dur, { set: st => alongS(st), cam: [2.9, 9.5, 8.4], who: [['amma', -.95, 2.9, 'wide angry open REACH', { z: 1.0 }]], items: [{ o: noSign(1.9, g => { cir(g, 300, 170, 56, '#1c1612', 0); line(g, [[300, 230], [300, 360]], '#1c1612', 50); line(g, [[300, 360], [220, 470]], '#1c1612', 40); line(g, [[300, 360], [380, 470]], '#1c1612', 40); line(g, [[300, 260], [200, 200]], '#1c1612', 34); line(g, [[300, 260], [400, 200]], '#1c1612', 34); }), at: [.85, 3.5, .8], pop: @74.0 }, say('BUT YOU...', 0, 5.7, @73.16, '#2f7fd0', { hide: @73.98 }), say('DON\'T PLAY ON TRACKS!', 0, 5.7, @74.02, '#e01b1b')], shake: [@74.7] });
+### 75.34 cut a29_foot | Kadile pattaala madhya kaalu irukkunte chaalaa pramaadam: a foot stuck between the moving rails is very dangerous.
+return show(stage, dur, { set: ['flat', '#d9dee3', '#98a4ae', false], cam: [3.0, 9.6, 8.2], items: [{ o: shoeT(3.4), at: [0, 3.0, .4] }, { o: warnT(1.3), at: [1.05, 4.2, .9], pop: @77.4, pulse: [.06, 12] }, { o: redX(1.7), at: [0, 3.0, 1.0], pop: @77.82 }, say('FOOT CAN GET STUCK', 0, 5.75, @76.5, '#8338ec', { hide: @77.4 }), say('VERY DANGEROUS!', 0, 5.75, @77.44, '#e01b1b')], shake: [@77.85] });
+### 78.68 dissolve a30_sofa | Idi vinna taatayya sofa lo koorchuni chetulu kattukunnaadu: Grandpa sits on the sofa with folded arms.
+return show(stage, dur, { set: st => homeS(st, '#d9f0e2'), cam: [2.9, 9.6, 8.4], items: [{ o: sofaP(3.6, 'h'), at: [0, 2.55, .6] }, say('GRANDPA HEARD THIS', 0, 5.7, @78.9, '#2f7fd0', { hide: @81.06 }), say('FOLDS HIS ARMS', 0, 5.7, @81.1, '#8338ec')] });
+### 82.42 cut a31_train | Nenoo railune: I am a train too.
+return show(stage, dur, { set: ['flat', '#ffe14a', '#ff8a1a'], cam: [2.9, 9.3, 8.1], items: [{ o: sofaP(3.4, 'h'), at: [0, 2.5, .6], jit: .02 }, say('"I AM A TRAIN TOO!"', 0, 5.6, @82.55, '#e01b1b')], shake: [@83.1] });
+### 83.92 cut a32_nani | Daari mee naayanamma maarustundi: your grandma changes my way.
+return show(stage, dur, { set: st => homeS(st), cam: [2.9, 9.4, 8.2], who: [['tata', -1.0, 2.8, 'happy up - hips', { z: .9 }], ['amma', .95, 2.8, 'wide angry open REACH hairc:#cfcfcf', { z: 1.0 }]], items: [{ o: arrow2(1.3, '#1f9d4d'), at: [0, 4.2, .9], pop: @84.1, rot: .5, hide: @84.7 }, { o: arrow2(1.3, '#e01b1b'), at: [0, 4.2, .9], rot: Math.PI - .5, pop: @84.7 }, say('GRANDMA IS THE SWITCH!', 0, 5.6, @84.68, '#e01b1b')], shake: [@85.3] });
+### 86.42 dissolve a33_subscribe | Like, subscribe, bell icon: buttons in front of the happy train.
+const b = trainF(3.6, 'happy'); b.userData.tick = t => { b.rotation.z = .04 * Math.sin(t * 6); };
+return ending(stage, dur, [@86.98, @87.74, @88.18, @88.74], b, [0, 3.2, -3.4], ['babai', 'pinni', 'tata']);
