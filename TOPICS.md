@@ -34,7 +34,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 31. How ships climb steps in the Panama Canal (jobs/37-panama-canal, 91 s)
 - [x] 32. Why people do not fall from a roller coaster (jobs/38-roller-coaster, 92 s)
 - [x] 33. How a train turns without a steering wheel (jobs/39-train-turn, 90.5 s)
-- [ ] 34. Where the steps of an escalator go (jobs/40-escalator, script ready, waiting for the recording)
+- [x] 34. Where the steps of an escalator go (jobs/40-escalator, 90.2 s)
 - [ ] 35. How a submarine sinks and comes up again (jobs/41-submarine, script ready, waiting for the recording)
 - [ ] 36. How fireworks get their colours and shapes (jobs/42-fireworks, script ready, waiting for the recording)
 - [ ] 37. How astronauts live and sleep in space (jobs/43-space-sleep, script ready, waiting for the recording)
