@@ -1,0 +1,153 @@
+{
+"name": "gurthukostunnayi-song",
+"fps": 30,
+"phrases": [
+[
+0.1,
+3.1,
+[
+"Gurthukostunnayi"
+]
+],
+[
+3.2,
+6.8,
+[
+"Gurthukostunnayi"
+]
+]
+],
+"shots": [
+{
+"file": "s01_city",
+"dur": 1.8333
+},
+{
+"file": "s02_trunk",
+"dur": 1.6,
+"in": "cut"
+},
+{
+"file": "s03_album",
+"dur": 3.6,
+"in": "cut"
+},
+{
+"file": "s04_village",
+"dur": 3.4667,
+"in": "dissolve"
+},
+{
+"file": "s05_talkies",
+"dur": 1.8,
+"in": "dissolve"
+},
+{
+"file": "s06_inside",
+"dur": 1.6333,
+"in": "cut"
+},
+{
+"file": "s07_temple",
+"dur": 1.8333,
+"in": "dissolve"
+},
+{
+"file": "s08_idol",
+"dur": 1.7333,
+"in": "cut"
+},
+{
+"file": "s09_berries",
+"dur": 1.8333,
+"in": "dissolve"
+},
+{
+"file": "s10_fight",
+"dur": 1.8333,
+"in": "cut"
+},
+{
+"file": "s11_coals",
+"dur": 1.8,
+"in": "dissolve"
+},
+{
+"file": "s12_iron",
+"dur": 1.7667,
+"in": "cut"
+},
+{
+"file": "s13_fall",
+"dur": 1.8333,
+"in": "dissolve"
+},
+{
+"file": "s14_cast",
+"dur": 1.7667,
+"in": "cut"
+},
+{
+"file": "s15_goats",
+"dur": 1.9667,
+"in": "dissolve"
+},
+{
+"file": "s16_milk",
+"dur": 1.8667,
+"in": "cut"
+},
+{
+"file": "s17_kite",
+"dur": 3.4667,
+"in": "dissolve"
+},
+{
+"file": "s18_hay",
+"dur": 1.8333,
+"in": "dissolve"
+},
+{
+"file": "s19_caught",
+"dur": 1.6333,
+"in": "cut"
+},
+{
+"file": "s20_tell",
+"dur": 1.8333,
+"in": "dissolve"
+},
+{
+"file": "s21_ear",
+"dur": 1.8333,
+"in": "cut"
+},
+{
+"file": "s22_well",
+"dur": 1.9667,
+"in": "dissolve"
+},
+{
+"file": "s23_sandals",
+"dur": 1.7667,
+"in": "dissolve"
+},
+{
+"file": "s24_alone",
+"dur": 2.7,
+"in": "dissolve"
+},
+{
+"file": "s25_tear",
+"dur": 1.8667,
+"in": "dissolve"
+},
+{
+"file": "s26_smile",
+"dur": 2.0333,
+"in": "dissolve"
+}
+],
+"music": {},
+"sfx": {}
+}
