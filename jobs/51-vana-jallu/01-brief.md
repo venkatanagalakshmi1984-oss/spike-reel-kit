@@ -6,4 +6,4 @@
 - Parts: the hard cut at 48.17 s splits it into two Shorts of 48 s and 42 s. YouTube blocks any Short over one minute that has an active copyright claim. Each part is one unbroken piece of the song.
 - Captions: only the song name. Full captions need the lyrics from the owner.
 
-Order: `tools/make_shots.py`, `tools/song_mix.py`, `tools/render_all.sh`, `tools/render_job.mjs <job> --assemble`, `tools/split_parts.sh <job> 48.1667`.
+Order: `tools/make_shots.py`, `tools/song_mix.py`, `tools/render_all.sh`, `tools/render_job.mjs <job> --assemble`, `tools/split_parts.sh <job> 48.15`.
