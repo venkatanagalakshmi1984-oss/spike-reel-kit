@@ -25,6 +25,7 @@ About 90 s, 15 to 17 lines, about 40 scenes.
 - **Like, subscribe, bell:** one short line about three quarters in, with a reason, before the last answer. Not at the very end: viewers leave as soon as it starts.
 - **Last line:** a question to answer in the comments.
 - **Signs on the picture:** in Telugu letters (Noto Sans Telugu 800 from Google Fonts works in the renderer), few words, and arrows and labels on the parts being explained.
+- **Picture kit for this style:** `shared/te.js` (signs, labels with pointers, soil and rock, arrows, ask scene). Jobs 45 to 49 are the models: each has one picture file of its own plus `shots.txt`. Signs at y 5.5, important things between y 290 and 1230, labels between x 100 and 980.
 These rules replace the older style notes above and the "like, subscribe, bell at the end" note in step 2.
 
 ## Rules

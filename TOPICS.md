@@ -42,7 +42,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 39. How a borewell is drilled (jobs/46-borewell, 90.2 s)
 - [x] 40. How oil is taken from under the sea (jobs/47-sea-oil, 90.7 s)
 - [x] 41. How the Statue of Unity was built (jobs/48-statue-of-unity, 90.6 s)
-- [ ] 42. How gold is taken out of the ground (jobs/49-gold-mine, script ready, waiting for the recording)
+- [x] 42. How gold is taken out of the ground (jobs/49-gold-mine, 91.3 s)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
