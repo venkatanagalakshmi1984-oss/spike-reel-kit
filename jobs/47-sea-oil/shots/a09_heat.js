@@ -1,0 +1,7 @@
+// With heat and weight they turned into oil.
+import { Wd, arrT, art, at, boom, dropT, ez, germT, pk, poly, rockT, sayT, soilT, tagT } from './seaoil.js';
+export async function build({ dur = 2.7667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx pop 0.13 boom 0.93 ding 2.03
+  return art(stage, dur, { bg: g => { soilT(g, 0, 0, 1080, 620, '#b98a4e', '#8a5a2e', 4); rockT(g, 0, 980, 1080, 1920, '#7a3b26', '#3f1c14', 2); }, fg: (g, t) => { g.fillStyle = '#c49a5c'; g.fillRect(0, 620, 1080, 360); const k = ez((t - 1.43) / .7); for (let i = 0; i < 10; i++) { const x = 110 + (i % 5) * 215, y = 710 + Math.floor(i / 5) * 170; if (k < .95) germT(g, x + Math.sin(t * 30 + i) * 4, y, .8 * (1 - k) + .01, i, 0); dropT(g, x, y, 62 * k + .01, '#2a1d14', k > .6 ? 'h' : null, 8); } for (let i = 0; i < 6; i++) { const q = pk(t, 0.13 + i * .05), f = 1 + .15 * Math.sin(t * 14 + i); at(g, 100 + i * 176, 1210, q * f, () => { poly(g, [[0, -170], [60, -80, 70, 0], [0, 50, -70, 0], [-60, -80, 0, -170]], '#ff6a1a', 13); poly(g, [[0, -90], [30, -40, 34, 0], [0, 24, -34, 0], [-30, -40, 0, -90]], '#ffd23c', 0); }); } for (const X of [200, 540, 880]) arrT(g, X, 380, X, 590, '#e01b1b', 32, ez((t - 0.83) / .3)); tagT(g, 'బరువు', 370, 440, null, null, '#fff', pk(t, 0.93), 58); tagT(g, 'వేడి', 540, 1060, null, null, '#fff', pk(t, 0.18), 58); }, items: [sayT('వేడి + బరువు', 0, 5.5, 0.13, '#c2410c', { hide: 1.43 }), sayT('ఆయిల్‌గా మారాయి!', 0, 5.5, 1.47, '#1f9d4d')], shake: [0.98] });
+}

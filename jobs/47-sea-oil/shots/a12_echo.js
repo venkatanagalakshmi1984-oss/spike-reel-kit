@@ -1,0 +1,7 @@
+// With the sound that returns, they draw the picture inside.
+import { Wd, art, clamp01, lerp, line, pk, roomT, rr, sayT, tagT } from './seaoil.js';
+export async function build({ dur = 3.2 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx rush 0.20 pop 1.60 ding 2.30
+  return art(stage, dur, { bg: g => roomT(g, '#cfd8e0', 1180, '#8b98a5'), fg: (g, t) => { rr(g, 90, 300, 900, 680, 30, '#2b2f34', INK, 18); rr(g, 130, 340, 820, 600, 12, '#07331f', INK, 8); g.save(); g.beginPath(); g.rect(134, 344, 812, 592); g.clip(); const k = clamp01((t - 1.50) / 1.2); for (let j = 0; j < 5; j++) { const Y = 470 + j * 92, P = []; for (let x = 134; x <= 134 + 812 * k; x += 20) P.push([x, Y - 90 * Math.exp(-(((x - 540) / 190) ** 2)) + Math.sin(x * .09 + j) * 5]); if (P.length > 1) line(g, P, j === 2 ? '#ffd23c' : '#4dff9a', j === 2 ? 26 : 12); } if (t < 1.60) for (let i = 0; i < 4; i++) { const q = ((t * 1.1 + i / 4) % 1), y = lerp(960, 330, q); g.beginPath(); g.arc(540, y + 420, 420, -2.1, -1.04); g.lineWidth = 16; g.strokeStyle = 'rgba(255,210,60,.9)'; g.stroke(); } g.restore(); rr(g, 470, 980, 140, 90, 6, '#59636b', INK, 13); rr(g, 330, 1066, 420, 40, 14, '#59636b', INK, 13); tagT(g, 'ఆయిల్ ఇక్కడ!', 690, 870, 560, 580, '#e01b1b', pk(t, 2.30), 58); }, items: [sayT('శబ్దం తిరిగి వస్తుంది', 0, 5.5, 0.10, '#2f7fd0', { hide: 1.62 }), sayT('లోపలి బొమ్మ తయార్!', 0, 5.5, 1.66, '#1f9d4d')] });
+}

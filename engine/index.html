@@ -1,5 +1,5 @@
 ﻿<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Archivo:wght@800&family=Noto+Sans+Telugu:wght@800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#000;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
@@ -13,7 +13,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 // ?shot=test01  or  ?shot=jobs/<job>/shots/<name>   &dur=<s>  &caps=jobs/<job>/captions.json  &offset=<s>
 const Q = new URLSearchParams(location.search); const shot = Q.get('shot') || 'test01';
 window.DBG = { noao: Q.has('noao'), nobloom: Q.has('nobloom'), noamb: Q.has('noamb') };
-await document.fonts.load('900 92px Montserrat'); await document.fonts.load('800 58px Archivo');
+await document.fonts.load('900 92px Montserrat'); await document.fonts.load('800 58px Archivo'); await document.fonts.load('800 80px "Noto Sans Telugu"', 'భూమి A1');
 const mod = await import(shot.includes('/') ? `/${shot}.js` : `/shots/${shot}.js`);
 const api = await mod.build({ dur: Q.get('dur') ? +Q.get('dur') : undefined });
 let caps = api.captions || []; const offset = +(Q.get('offset') || 0);
