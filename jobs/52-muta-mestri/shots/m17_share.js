@@ -1,0 +1,7 @@
+// The foreman shares his own tiffin and lifts the basket again
+import { BT2, Wd, basket, cam2, clamp01, flat, heart, market, photo, show, tiffin, veg, vy } from './mk.js';
+export async function build({ dur = 1.4333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = market(stage, {}); const tf = tiffin(.62); scene.add(tf); const bk = basket(1.7); scene.add(bk); const V = [['tomato', -1.9, -.7, .9], ['carrot', 2.0, -.8, .9]].map(([k, x, z, w]) => { const v = veg(k, w, 'happy', 'up'); v.position.set(x, vy(w), z); scene.add(v); return v; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.3, 6.9], [0, 2.1, 0], [-.3, 3.2, 8.6], [0, 2.5, 0]), who: [['mestri', .55, 2.75, [[0, 'dot up grin GIVEL'], [.55, 'happy up grin LIFT'], [1.0, 'happy smug grin LIFT']], { z: 1.1, bob: .06, f: 10.5 }], ['c1', -.85, 2.4, [[0, 'dot worried flat m:tear'], [.3, 'wide up open GIVE'], [.6, 'happy up grin f:photo']], { z: 1.0, bob: .06, f: 10 }]], items: [{ o: heart(.42), at: [-.15, 3.1, 1.3], pop: .6, bob: [.06, 7] }], f: (t, { A }) => { const u = Wd.ease(clamp01(t / .4)); tf.position.set(-.1 - .74 * u, 1.55 - .3 * u, 1.35); const k = Wd.ease(clamp01((t - .45) / .35)); bk.visible = t > .45; bk.position.set(1.9 - 1.35 * k, .6 + 2.4 * k + A[0].card.position.y, 1.2); V.forEach((v, i) => { v.position.y = vy(.9) + Math.abs(Math.sin(t / BT2 * Math.PI)) * .22; }); } });
+}

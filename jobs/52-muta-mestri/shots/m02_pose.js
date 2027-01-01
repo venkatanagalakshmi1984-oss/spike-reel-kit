@@ -1,0 +1,7 @@
+// The bottle gourd shows off her shape, the others stare
+import { BT2, Wd, bt, cam2, glow, h1, heart, market, show, sign, veg, vy } from './mk.js';
+export async function build({ dur = 2.4 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = market(stage, { sign: false }); const gd = veg('gourd', 1.65, 'smug', 'hips'); scene.add(gd); const V = [['tomato', -1.14, .78], ['brinjal', 1.16, .78]].map(([k, x, w]) => { const v = veg(k, w, 'shout', 'down'); v.position.set(x, vy(w), .9); scene.add(v); return v; }); const sp = Array.from({ length: 9 }, () => { const s = glow(.5, '255,255,230', 1); scene.add(s); return s; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [.2, 2.0, 7.8], [0, 1.6, 0], [-.05, 1.8, 6.9], [0, 1.5, 0]), items: [{ o: heart(.34), at: [-1.05, 1.9, 1], pop: .6, bob: [.08, 7] }, { o: heart(.34), at: [1.08, 1.9, 1], pop: .9, bob: [.08, 6] }], f: t => { const [k, u] = bt(t, 2.39); gd.position.set(Math.sin(t / BT2 * Math.PI) * .12, vy(1.65) + Math.sin(u * Math.PI) * .05, .6); gd.rotation.z = Math.sin(t / BT2 * Math.PI) * .12; gd.userData.mood(k % 4 < 2 ? 'smug' : 'happy'); V.forEach((v, i) => { v.rotation.z = (i ? 1 : -1) * .06 * Math.sin(t * 5); }); sp.forEach((s, i) => { const q = (t * .9 + h1(i)) % 1; s.position.set((h1(i + 5) - .5) * 2.4, .5 + h1(i + 9) * 2.4, .9); s.scale.setScalar(Math.sin(q * Math.PI) * .4); }); } });
+}

@@ -1,0 +1,101 @@
+{
+"name": "muta-mestri-song",
+"fps": 30,
+"phrases": [
+[
+0.15,
+2.3,
+[
+"Muta Mestri"
+]
+]
+],
+"shots": [
+{
+"file": "m01_arrive",
+"dur": 2.4
+},
+{
+"file": "m02_pose",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m03_slim",
+"dur": 1.1667,
+"in": "cut"
+},
+{
+"file": "m04_turban",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m05_crew",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m06_juggle",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m07_bitter",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m08_jaggery",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m09_vegdance",
+"dur": 1.1667,
+"in": "cut"
+},
+{
+"file": "m10_chain",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m11_tower",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m12_all",
+"dur": 1.2,
+"in": "cut"
+},
+{
+"file": "m13_gift",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m14_price",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m15_lazy",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "m16_hard",
+"dur": 1.7667,
+"in": "cut"
+},
+{
+"file": "m17_share",
+"dur": 1.4333,
+"in": "cut"
+}
+],
+"music": {},
+"sfx": {}
+}

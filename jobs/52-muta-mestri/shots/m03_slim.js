@@ -1,0 +1,7 @@
+// She skips with a rope to melt her shape
+import { BT2, Wd, cam2, clamp01, imp, market, rope, show, sign, veg, vy } from './mk.js';
+export async function build({ dur = 1.1667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = market(stage, { sign: false }); const gd = veg('gourd', 1.6, 'worry', 'up'); scene.add(gd); const R = [rope(2.5, 0), rope(2.5, 1)]; R.forEach(r => scene.add(r)); const dr = Array.from({ length: 8 }, () => { const o = imp(.16, 'none', 'none'); scene.add(o); return o; }); const cr = veg('carrot', .95, 'happy', 'up'); cr.position.set(-1.5, vy(.95), -.4); scene.add(cr); const pk = veg('pumpkin', 1.0, 'happy', 'up'); pk.position.set(1.5, vy(1.0), -.4); scene.add(pk);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.0, 7.4], [0, 1.75, 0], [0, 1.9, 6.6], [0, 1.65, 0]), f: t => { const q = t / (BT2 / 2), u = q - Math.floor(q); gd.position.set(0, vy(1.6) + Math.sin(u * Math.PI) * .42, .8); gd.scale.x = 1 - .22 * clamp01(t / dur); R[0].visible = u > .25 && u < .75; R[1].visible = !R[0].visible; R.forEach(r => r.position.set(0, 1.35, u > .25 && u < .75 ? 1.1 : .7)); dr.forEach((o, i) => { const v = (t * 1.6 + i / 8) % 1, a = i * 2.4; o.position.set(Math.cos(a) * (.5 + v), 1.9 + v * .5 - v * v, 1.0); o.visible = v < .8; }); for (const [v, w] of [[cr, .95], [pk, 1]]) v.position.y = vy(w) + Math.abs(Math.sin(t / BT2 * Math.PI)) * .18; } });
+}

@@ -1,0 +1,7 @@
+// Oho! Everyone in the market dances, seen from above
+import { GROOVE, Wd, bt, cam2, market, show, veg, vy } from './mk.js';
+export async function build({ dur = 1.2 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = market(stage, {}); const K = [['tomato', -1.3, 2.6, .8], ['onion', 0, 3.0, .8], ['brinjal', 1.3, 2.6, .85], ['carrot', -2.1, .9, .85], ['bitter', 2.1, .9, .85]], V = K.map(([k, x, z, w]) => { const v = veg(k, w, 'happy', 'dance'); v.position.set(x, vy(w), z); scene.add(v); return v; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [-1.2, 5.6, 10.2], [0, 1.1, 0], [1.0, 4.6, 9.4], [0, 1.2, 0]), who: [['mestri', 0, 2.6, GROOVE('happy up grin', dur, 17.95, 'D1 l:dance1', 'D2 l:dance2'), { z: .9, bob: .001 }], ['c1', -1.15, 2.3, GROOVE('happy up grin', dur, 17.95, 'D1 l:dance1', 'D2 l:dance2', 1), { z: .2, bob: .001 }], ['c2', 1.15, 2.3, GROOVE('happy up grin', dur, 17.95, 'D1 l:dance1', 'D2 l:dance2', 1), { z: .2, bob: .001 }], ['buyer', -2.0, 2.3, 'happy up grin wave', { z: -1.2, bob: .1, f: 10.5 }], ['seller', 2.0, 2.4, 'happy up - wave', { z: -1.2, bob: .1, f: 10.5 }]], f: (t, { A }) => { const [k, u] = bt(t, 17.95); A.slice(0, 3).forEach((a, i) => { a.card.position.y = Math.sin(u * Math.PI) * .2; a.a.tilt = ((k + i) % 2 ? .08 : -.08); }); V.forEach((v, i) => { v.userData.beat((k + i) % 2); v.position.y = vy(K[i][3]) + Math.sin(u * Math.PI) * .2; v.rotation.z = ((k + i) % 2 ? .1 : -.1); }); } });
+}
