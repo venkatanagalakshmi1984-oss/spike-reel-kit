@@ -1,0 +1,7 @@
+// A cloud gives her a garland of lightning
+import { BD, DANCE, THREE, Wd, cam2, clamp01, garland, mix, puffC, rainFall, show, wetWorld } from './dd.js';
+export async function build({ dur = 2.7333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = wetWorld(stage, { k: 'rain', g: 'wet', d: { c: '120,138,170', a: .4, n: 10, dust: '#fff2a0' } }); const rn = rainFall(scene, 260, [0, 0], 8); const gl = garland(scene, 9); const c1 = puffC(2.6, '#7f8fb8', 'happy'), c2 = puffC(2.2, '#6c7ba6', 'smug'); scene.add(c1, c2); const L = new THREE.PointLight('#fff2b0', 3, 12, 1.2); L.position.set(0, 3.4, 3); scene.add(L);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [-.2, 2.4, 8.4], [0, 2.75, 0], [.1, 2.2, 7.2], [0, 2.5, 0]), who: [['chinni', 0, 2.2, DANCE('happy up grin', dur, 20.1, 'UP m:tooth', 'OPEN m:tooth'), { z: 1.0, bob: .1, f: 9.4 }], ['nanna', 1.35, 2.5, [[0, 'wide up open'], [1.33, 'happy up grin f:hold']], { z: -1.0, bob: .04, f: 4.7 }]], f: (t, { A }) => { rn(t); const u = Wd.ease(clamp01(t / .7)), y = A[0].card.position.y, k = Math.floor((t + 20.1 - .095) / BD) % 2; gl(t, [mix(-1.05, -.74, u), mix(4.0, 2.2, u) + y, 1.25], [mix(1.05, .74, u), mix(4.0, 2.2, u) + y, 1.25], mix(.5, 1.35, u)); c1.position.set(-.75, 4.75 + Math.sin(t * 2.4) * .05, -.5); c2.position.set(1.0, 4.55 + Math.sin(t * 2.4 + 1) * .05, -.7); L.intensity = 2.5 + Math.sin(t * 6) * 1; } });
+}

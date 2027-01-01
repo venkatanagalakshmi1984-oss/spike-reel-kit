@@ -1,0 +1,88 @@
+{
+"name": "vana-vana-song",
+"fps": 30,
+"phrases": [
+[
+0.1,
+2.6,
+[
+"Vana Vana"
+]
+],
+[
+5.5,
+7.95,
+[
+"Vana Vana"
+]
+]
+],
+"shots": [
+{
+"file": "d01_window",
+"dur": 2.8333
+},
+{
+"file": "d02_honey",
+"dur": 2.8333,
+"in": "dissolve"
+},
+{
+"file": "d03_shoulders",
+"dur": 2.8333,
+"in": "dissolve"
+},
+{
+"file": "d04_moon",
+"dur": 2.8333,
+"in": "dissolve"
+},
+{
+"file": "d05_sponge",
+"dur": 2.7667,
+"in": "dissolve"
+},
+{
+"file": "d06_melt",
+"dur": 1.3333,
+"in": "cut"
+},
+{
+"file": "d07_eyes",
+"dur": 2.6667,
+"in": "cut"
+},
+{
+"file": "d08_smile",
+"dur": 2.6667,
+"in": "cut"
+},
+{
+"file": "d09_lightning",
+"dur": 2.7333,
+"in": "cut"
+},
+{
+"file": "d10_boat",
+"dur": 2.8333,
+"in": "dissolve"
+},
+{
+"file": "d11_jump",
+"dur": 1.4333,
+"in": "dissolve"
+},
+{
+"file": "d12_feet",
+"dur": 1.4,
+"in": "cut"
+},
+{
+"file": "d13_home",
+"dur": 2.3333,
+"in": "dissolve"
+}
+],
+"music": {},
+"sfx": {}
+}
