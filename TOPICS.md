@@ -47,7 +47,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 44. How the Chenab bridge, higher than the Eiffel Tower, was built (jobs/51-chenab-bridge, 92.6 s)
 - [x] 45. How the Atal Tunnel was dug through a snow mountain (jobs/52-atal-tunnel, 89.9 s)
 - [x] 46. Where the waste water of our homes goes (jobs/53-drainage-water, 90.3 s)
-- [ ] 47. How the Nagarjuna Sagar dam holds back so much water (jobs/54-nagarjuna-sagar, script ready, waiting for the recording)
+- [x] 47. How the Nagarjuna Sagar dam holds back so much water (jobs/54-nagarjuna-sagar, 90.6 s)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
