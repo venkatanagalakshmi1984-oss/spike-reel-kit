@@ -1,0 +1,7 @@
+// Cold again: the whole family under one blanket
+import { JIVE, Wd, bonfire, cam2, clouds, coldP, moon, pic, poly, show, village } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = village(stage, { k: 'moon', g: 'mud', clouds: false, d: { c: '60,70,130', a: .4, n: 10 } }); const fr = bonfire(scene, 0, 2.5, .36); const bk = pic(1500, 760, 3.7, g => { poly(g, [[60, 200], [260, 60, 460, 130], [750, 20, 1040, 130], [1240, 60, 1440, 200], [1480, 700], [750, 780, 20, 700]], '#c2255c', 24); for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) { const x = 130 + c * 155, y = 250 + r * 125; poly(g, [[x, y - 46], [x + 46, y], [x, y + 46], [x - 46, y]], ['#ffd23c', '#3fc4a0', '#ffffff'][(r + c) % 3], 9); } }); bk.position.set(0, .6, 1.1); scene.add(bk); const cg = coldP(1.0, 'sad'); scene.add(cg);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.3, 7.8], [0, 1.9, 0], [0, 2.1, 6.9], [0, 1.75, 0]), who: [['tataD', -1.2, 2.5, JIVE('happy up', dur, 55.27, '-', '- hips'), { z: .3, y: .05, bob: .05, f: 11 }], ['ammaS', 1.2, 2.5, 'happy up smile', { z: .3, y: .0, bob: .05, f: 11 }], ['ravi', -.62, 2.4, 'happy up grin m:blush', { z: .5, y: .12, bob: .05, f: 11 }], ['malli', .6, 2.3, 'happy up grin m:blush', { z: .55, y: .1, bob: .05, f: 11 }], ['sita', -.02, 1.6, 'happy up grin', { z: .8, y: .5, bob: .07, f: 11 }]], f: t => { fr(t); cg.position.set(1.35 + t * .2, 4.0 + Math.sin(t * 3) * .1, -.6); cg.rotation.z = Math.sin(t * 4) * .1; } });
+}

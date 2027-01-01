@@ -1,0 +1,7 @@
+// The mango falls on Grandfather's head and into her hands
+import { Wd, bigTree, boom, cam2, clamp01, flat, mangoP, mix, popIn, show, village } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = village(stage, { k: 'after', g: 'grass', d: { a: .25, n: 8 } }); const tr = bigTree(1.15, '#4f9a3a', .5); tr.position.set(.2, 0, -2.2); scene.add(tr); const mg = mangoP(.75, 'happy'); scene.add(mg); const bm = boom('TAKK!', 1.3); scene.add(bm); const T = .62, T2 = 1.3;
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.4, 8.0], [0, 2.4, 0], [0, 2.3, 7.1], [0, 2.1, 0]), who: [['tataD', -.35, 2.8, [[0, 'dot up flat'], [T, 'shock up -'], [T + .5, 'half angry - hips'], [T2 + .4, 'happy up - hips']], { z: .7, bob: .02, f: 6 }], ['malli', .95, 2.25, [[0, 'wide up open UP'], [T, 'shock up open CATCH'], [T2, 'happy up grin f:belly m:blush']], { z: 1.0, bob: .05, f: 11 }], ['ravi', -1.5, 2.2, [[0, 'wide up open'], [T, 'shock worried open f:hold'], [T2 + .3, 'happy up grin f:hold']], { z: -.3, bob: .04, f: 11 }]], shake: [[T, .07]], f: t => { const u = clamp01(t / T), v = clamp01((t - T) / (T2 - T)); mg.position.set(t < T ? -.25 : mix(-.25, .95, v), t < T ? 5.6 - 2.5 * u * u : 3.1 + Math.sin(v * Math.PI) * .9 - v * 1.95, 1.3); mg.rotation.z = -t * 5 * (v < 1 ? 1 : 0); bm.visible = t > T && t < T + .6; bm.position.set(-.4, 3.75, 1.2); bm.scale.setScalar(Math.max(.001, popIn(t, T))); } });
+}

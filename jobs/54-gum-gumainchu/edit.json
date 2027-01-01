@@ -1,0 +1,153 @@
+{
+"name": "gum-gumainchu-song",
+"fps": 30,
+"phrases": [
+[
+0.3,
+2.45,
+[
+"Gum Gumainchu"
+]
+],
+[
+44.2,
+46.1,
+[
+"Gum Gumainchu"
+]
+]
+],
+"shots": [
+{
+"file": "g01_dawn",
+"dur": 2.5
+},
+{
+"file": "g02_muggu",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g03_swing",
+"dur": 2.2667,
+"in": "cut"
+},
+{
+"file": "g04_bump",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g05_slurp",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g06_fire",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g07_ring",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g08_frozen",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g09_melt",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g10_jasmine",
+"dur": 2.2667,
+"in": "cut"
+},
+{
+"file": "g11_kites",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g12_tangle",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g13_ox",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g14_dolls",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g15_petals",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g16_dream",
+"dur": 2.2667,
+"in": "cut"
+},
+{
+"file": "g17_grandpa",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g18_sling",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g19_hit",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g20_kitchen",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g21_float",
+"dur": 2.2667,
+"in": "cut"
+},
+{
+"file": "g22_feast",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g23_cot",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g24_lamps",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g25_blanket",
+"dur": 2.3,
+"in": "cut"
+},
+{
+"file": "g26_photo",
+"dur": 2.1333,
+"in": "cut"
+}
+],
+"music": {},
+"sfx": {}
+}

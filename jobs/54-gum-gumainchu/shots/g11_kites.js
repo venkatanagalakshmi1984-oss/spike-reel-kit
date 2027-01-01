@@ -1,0 +1,7 @@
+// Festival kites fill the sky
+import { JIVE, Wd, birds, cam2, kiteP, show, string, village } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = village(stage, { k: 'after', g: 'grass', huts: false, palms: true, trees: true, d: { a: .25, n: 10 } }); const K = [[0, 5.3, .4, 1.25], [-1.35, 6.6, -2, 1.1], [1.5, 6.9, -2.4, 1.15], [-2.1, 4.6, -3, .9], [2.3, 5.0, -3.4, .9], [.4, 8.0, -4, .9]].map(([x, y, z, w]) => { const k = kiteP(w); scene.add(k); return [k, x, y, z]; }); const ln = [string(scene, '#fff8e0', .013), string(scene, '#fff8e0', .013)]; const bd = birds(scene, 4);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [.3, 1.5, 8.6], [0, 3.3, 0], [-.2, 1.6, 8.0], [0, 3.5, 0], 52), who: [['ravi', -.8, 2.35, JIVE('happy up grin', dur, 23.14, 'KITE l:dance1', 'KITE l:dance2'), { z: 1.3, bob: .06, f: 11 }], ['malli', .85, 2.15, JIVE('happy up grin', dur, 23.14, 'KITE', 'UP'), { z: 1.3, bob: .06, f: 11 }]], f: t => { K.forEach(([k, x, y, z], i) => { k.position.set(x + Math.sin(t * 1.7 + i * 1.3) * .35, y + Math.sin(t * 2.3 + i) * .28, z); k.rotation.z = Math.sin(t * 2.6 + i) * .22 + (i % 2 ? -.15 : .15); }); ln[0]([-.42, 2.1, 1.3], [K[0][0].position.x, K[0][0].position.y, .35], .3); ln[1]([1.2, 1.95, 1.3], [K[2][0].position.x, K[2][0].position.y, -2.4], .4); bd(t, -5, 9.5, -14); } });
+}

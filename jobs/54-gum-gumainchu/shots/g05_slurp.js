@@ -1,0 +1,7 @@
+// Hot payasam: slurp from one bowl
+import { G0, GB, JIVE, Wd, bowlP, box, cam2, ell, line, pic, show, steam, winter } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = winter(stage, { fogN: 10 }); const b = bowlP(1.5); b.position.set(0, .98, 1.45); scene.add(b); scene.add(box(2.2, .75, .9, '#a8703a', 0, .36, 1.1, { roughness: 1 })); const sm = steam(scene, 22, '#ffffff', .5); const S1 = [0, 1].map(i => { const s = pic(600, 200, .95, g => { line(g, [[150, 100], [580, 100]], '#1c1612', 40); line(g, [[150, 100], [576, 100]], '#dfe6ea', 18); ell(g, 100, 100, 84, 54, '#dfe6ea', 18); ell(g, 100, 94, 56, 30, '#fff3d0', 0); }); scene.add(s); return s; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [.1, 2.4, 7.0], [0, 1.95, 0], [0, 2.3, 6.1], [0, 1.9, 0]), who: [['ravi', -.82, 2.6, JIVE('happy up', dur, 9.38, 'open', 'smile m:shawl2').map(([t, e]) => [t, e.includes('shawl') ? e : e + ' - m:shawl2']), { z: .7, bob: .05, f: 11 }], ['malli', .82, 2.4, JIVE('happy up', dur, 9.38, 'smile m:shawl+blush', 'open m:shawl'), { z: .7, bob: .05, f: 11 }]], f: t => { sm(t, .8, 0, 1.3, 1.5, 1.9, .8); const q = (t + 9.38 - G0) / GB; S1.forEach((s, i) => { const u = .5 + .5 * Math.sin((q + i) * Math.PI), sd = i ? 1 : -1; s.scale.x = -sd; s.position.set(sd * (.3 + u * .32), 1.25 + u * .42, 1.62); s.rotation.z = sd * (.5 - u * .5); }); } });
+}

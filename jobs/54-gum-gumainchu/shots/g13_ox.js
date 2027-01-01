@@ -1,0 +1,7 @@
+// The decorated festival ox nods to the pipe and drum
+import { JIVE, Wd, cam2, drumP, flat, ganga, gb, note, pipeP, show, village } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = village(stage, { k: 'gold', g: 'mud', d: { a: .3, n: 12 } }); const g = ganga(3.3); scene.add(g); const pp = pipeP(1.15); scene.add(pp); const dm = drumP(.95); scene.add(dm); const N = [0, 1, 2, 3].map(i => { const n = note(.42, ['#ffffff', '#ffd23c', '#ff9ac0', '#8dff9a'][i]); scene.add(n); return n; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [-.3, 2.6, 10.2], [0, 2.1, 0], [.15, 2.3, 9.4], [0, 2.0, 0]), who: [['piper', -1.45, 2.5, JIVE('happy up flat', dur, 27.73, 'GIVE l:dance1', 'GIVE l:dance2'), { z: 1.2, bob: .05, f: 11 }], ['tataD', 1.5, 2.55, JIVE('happy up flat', dur, 27.73, 'WARM', 'hips'), { z: 1.3, bob: .05, f: 11 }]], f: t => { const [k, u] = gb(t, 27.73); g.position.set(-.05, 1.45 + Math.sin(u * Math.PI) * .07, -.4); g.rotation.z = Math.sin((k + u) * Math.PI) * .05; pp.position.set(-.82, 1.72 + Math.sin(u * Math.PI) * .05, 1.4); pp.rotation.z = -.28 + Math.sin(t * 5) * .05; dm.position.set(1.5, 1.05 + Math.sin(u * Math.PI) * .05, 1.5); N.forEach((n, i) => { const v = (t * .8 + i / 4) % 1; n.position.set(-.3 + i * .35 + v * .4, 2.4 + v * 1.6, 1); n.scale.setScalar(Math.max(.001, Math.sin(v * Math.PI))); }); } });
+}

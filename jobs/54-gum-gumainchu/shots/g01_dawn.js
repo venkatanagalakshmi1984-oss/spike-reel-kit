@@ -1,0 +1,7 @@
+// A foggy winter dawn, the rooster wakes the village
+import { THREE, Wd, birds, cam2, dancer, fence, gb, muggu, note, rooster, show, winter } from './gg.js';
+export async function build({ dur = 2.5 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = winter(stage, {}); const rs = dancer(rooster(1.9, 0), rooster(1.9, 1)); scene.add(rs); const fn = fence(9, 17); fn.position.set(0, 0, .3); scene.add(fn); const sn = new THREE.Mesh(new THREE.CircleGeometry(13, 50), new THREE.MeshBasicMaterial({ color: '#ffd9a0', fog: false })); sn.userData.billboard = true; sn.renderOrder = -6; scene.add(sn); const m = muggu(2.6, 1); m.position.set(0, .03, 3.2); scene.add(m); const bd = birds(scene, 5); const N = [0, 1, 2].map(i => { const n = note(.45, ['#ffffff', '#ffd23c', '#ff9ac0'][i]); scene.add(n); return n; });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [-.6, 3.6, 11.5], [0, 2.6, 0], [.3, 2.5, 8.2], [0, 2.1, 0]), f: t => { const [k, u] = gb(t, 0); const c = k % 2 === 0; rs.userData.beat(c ? 1 : 0); rs.position.set(0, 2.15 + (c ? Math.sin(u * Math.PI) * .1 : 0), .45); rs.rotation.z = c ? .06 : 0; sn.position.set(18, 22 + t * 5, -215); bd(t, -4, 8, -16); N.forEach((n, i) => { const v = (t * .8 + i / 3) % 1; n.position.set(.9 + v * 1.0, 2.8 + v * 1.3 + i * .1, .6); n.scale.setScalar(Math.max(.001, Math.sin(v * Math.PI))); }); } });
+}

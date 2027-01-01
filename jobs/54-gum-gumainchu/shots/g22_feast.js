@@ -1,0 +1,7 @@
+// The festival feast on banana leaves
+import { JIVE, Wd, arise, box, cam2, feast, garelu, plate, show, steam, village } from './gg.js';
+export async function build({ dur = 2.3 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = village(stage, { k: 'gold', g: 'mud', d: { a: .3, n: 10 } }); scene.add(box(6, .18, 1.9, '#a8703a', 0, 1.2, 1.0, { roughness: .8 })); scene.add(box(5.6, 1.1, 1.5, '#8a5226', 0, .55, .9, { roughness: 1 })); const F = [-1.0, 1.0].map(x => { const f = feast(1.85); f.position.set(x, 1.62, 1.6); scene.add(f); return f; }); const pl = plate(); pl.scale.set(1.3, 1, 1.1); pl.position.set(0, 1.3, .9); scene.add(pl); for (let i = 0; i < 7; i++) { const g = i % 2 ? garelu(.42) : arise(.42); g.position.set((i % 4 - 1.5) * .26 + (i > 3 ? .13 : 0), 1.56 + (i > 3 ? .22 : 0), 1.1 + i * .01); scene.add(g); } const sm = steam(scene, 20, '#ffffff', .5);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 3.1, 7.7], [0, 2.3, 0], [0, 2.9, 6.9], [0, 2.25, 0]), who: [['ravi', -.95, 2.8, JIVE('happy up', dur, 48.38, 'grin f:mouth', 'open'), { z: .0, y: .75, bob: .05, f: 11 }], ['malli', .95, 2.6, JIVE('happy up', dur, 48.38, 'smile f:mouth', 'grin', 1), { z: .0, y: .75, bob: .05, f: 11 }], ['tataD', 0, 2.9, JIVE('happy up -', dur, 48.38, 'f:mouth', '-'), { z: -.7, y: .9, bob: .05, f: 11 }]], f: t => { sm(t, .2, 0, 1.9, 1.2, 1.2, 1.5); } });
+}
