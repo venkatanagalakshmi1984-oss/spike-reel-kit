@@ -40,7 +40,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 37. How astronauts live and sleep in space (jobs/43-space-sleep, 90.8 s)
 - [x] 38. What happens when rain water gets into a petrol pump tank (jobs/45-petrol-tank-water, 92.0 s)
 - [x] 39. How a borewell is drilled (jobs/46-borewell, 90.2 s)
-- [ ] 40. How oil is taken from under the sea (jobs/47-sea-oil, script ready, waiting for the recording)
+- [x] 40. How oil is taken from under the sea (jobs/47-sea-oil, 90.7 s)
 - [ ] 41. How the Statue of Unity was built (jobs/48-statue-of-unity, script ready, waiting for the recording)
 - [ ] 42. How gold is taken out of the ground (jobs/49-gold-mine, script ready, waiting for the recording)
 
