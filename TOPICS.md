@@ -44,7 +44,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 41. How the Statue of Unity was built (jobs/48-statue-of-unity, 90.6 s)
 - [x] 42. How gold is taken out of the ground (jobs/49-gold-mine, 91.3 s)
 - [x] 43. How a train tunnel was dug under the sea (jobs/50-undersea-train, 91.1 s)
-- [ ] 44. How the Chenab bridge, higher than the Eiffel Tower, was built (jobs/51-chenab-bridge, script ready, waiting for the recording)
+- [x] 44. How the Chenab bridge, higher than the Eiffel Tower, was built (jobs/51-chenab-bridge, 92.6 s)
 - [ ] 45. How the Atal Tunnel was dug through a snow mountain (jobs/52-atal-tunnel, script ready, waiting for the recording)
 - [ ] 46. Where the waste water of our homes goes (jobs/53-drainage-water, script ready, waiting for the recording)
 - [ ] 47. How the Nagarjuna Sagar dam holds back so much water (jobs/54-nagarjuna-sagar, script ready, waiting for the recording)
