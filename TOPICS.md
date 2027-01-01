@@ -36,7 +36,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 33. How a train turns without a steering wheel (jobs/39-train-turn, 90.5 s)
 - [x] 34. Where the steps of an escalator go (jobs/40-escalator, 90.2 s)
 - [x] 35. How a submarine sinks and comes up again (jobs/41-submarine, 90.6 s)
-- [ ] 36. How fireworks get their colours and shapes (jobs/42-fireworks, script ready, waiting for the recording)
+- [x] 36. How fireworks get their colours and shapes (jobs/42-fireworks, 95.8 s)
 - [x] 37. How astronauts live and sleep in space (jobs/43-space-sleep, 90.8 s)
 - [x] 38. What happens when rain water gets into a petrol pump tank (jobs/45-petrol-tank-water, 92.0 s)
 - [x] 39. How a borewell is drilled (jobs/46-borewell, 90.2 s)
