@@ -1,0 +1,7 @@
+// The two of them by the stream, the boats side by side
+import { Wd, boat, box, cam2, clamp01, heart, rainFall, show, sitY, stream, wetWorld } from './vj.js';
+export async function build({ dur = 2.3667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = wetWorld(stage, {}); const st = stream(scene, 3.1, 2.8, .04); const rn = rainFall(scene, 240, [0, 0], 8); const b1 = boat(.85, '#ffffff', '#ff5d7a'), b2 = boat(.78, '#ffe98a', '#ff5d7a'); scene.add(b1, b2); scene.add(box(7, .3, 1.5, '#8f7a5a', 0, .15, .9, { roughness: 1 }));
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.6, 7.9], [0, 1.6, 0], [0, 2.4, 6.9], [0, 1.6, 0]), who: [['ravi', -.72, 2.5, [[0, 'happy up smile l:sit'], [.9, 'dot up smile l:sit m:blush'], [1.5, 'happy up grin l:sit m:blush']], { z: 1.1, y: sitY(2.5, .32), bob: .012, f: 4 }], ['malli', .74, 2.35, [[0, 'happy up smile'], [1.0, 'dot up smile m:blush'], [1.5, 'happy up grin m:blush']], { z: 1.1, y: sitY(2.35, .32, 420), bob: .012, f: 4 }]], items: [{ o: heart(.45), at: [0, 2.75, 1.2], pop: 1.35, bob: [.08, 5] }], f: t => { st(t); rn(t); const u = Wd.ease(clamp01(t / 1.4)); b1.position.set(-1.15 + .72 * u, .46 + Math.sin(t * 3.4) * .04, 3.0); b2.position.set(1.15 - .78 * u, .44 + Math.sin(t * 3.4 + 2) * .04, 3.05); b1.rotation.z = Math.sin(t * 2.7) * .07; b2.rotation.z = Math.sin(t * 2.5 + 1) * .07; } });
+}

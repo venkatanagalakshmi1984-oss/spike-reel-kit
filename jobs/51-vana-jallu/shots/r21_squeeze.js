@@ -1,0 +1,7 @@
+// The children push in too: five people, one umbrella
+import { BEAT, RUN, Wd, brolly, cam2, dancer, frog, puddle, rainFall, show, wetWorld } from './vj.js';
+export async function build({ dur = 2.1333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = wetWorld(stage, {}); const rn = rainFall(scene, 380, [0, 0], 9); const P = [[-1.2, 2.5, 1.6], [1.3, 2.4, 1.6]].map(p => puddle(scene, ...p)); const fg = dancer(frog(.55, 0), frog(.55, 1)); scene.add(fg);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.5, 7.9], [0, 2.1, 0], [0, 2.4, 7.1], [0, 2.1, 0]), who: [['ravi', -.5, 2.55, [[0, 'happy up smile BROL m:blush'], [.5, 'wide up open BROL'], [1.25, 'happy up grin BROL']], { z: .9, bob: .03, f: 7 }], ['malli', .5, 2.35, [[0, 'happy up smile m:blush'], [.5, 'wide up open'], [1.2, 'happy up grin']], { z: .95, bob: .03, f: 7 }], ['raju', -3, 1.95, 'happy up grin RUN', { z: 1.5, mv: [[.2, .75, -1.02]], bob: .1, f: 12 }], ['gopi', 3, 1.95, 'happy up open RUN', { z: 1.5, mv: [[.35, .9, 1.02]], bob: .1, f: 12 }], ['sita', 0, 1.75, 'happy up grin UP', { z: 1.8, pop: .95, bob: .08, f: 11 }]], items: [{ o: brolly(3.2), at: [-.06, 2.05, 1.05], sway: [.03, 6] }], shake: [[.75, .03], [.9, .03]], f: t => { rn(t); P.forEach(p => p(t)); const k = Math.floor(t / BEAT), u = t / BEAT - k; fg.visible = t > 1.2; fg.userData.beat(k % 2); fg.position.set(.02, 3.98 + Math.sin(u * Math.PI) * .15, 1.3); } });
+}

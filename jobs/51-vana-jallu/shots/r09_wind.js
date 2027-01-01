@@ -1,0 +1,7 @@
+// The wind takes the leaf away
+import { Wd, cam2, clamp01, flat, gust, leafP, rainFall, show, splash, wetWorld } from './vj.js';
+export async function build({ dur = 2.7667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = wetWorld(stage, {}); const rn = rainFall(scene, 420, [0, 1], 9); const lf = leafP(3.0); scene.add(lf); const sp = splash(scene, 30, .06);
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.4, 7.2], [0, 2.3, 0], [.2, 2.7, 7.9], [.1, 2.6, 0]), who: [['ravi', -.62, 2.55, [[0, 'happy up grin BROL m:blush'], [.5, 'wide worried open BROL'], [.95, 'shock up open UP'], [1.9, 'half worried flat UP']], { z: 1.1, bob: .05, f: 9 }], ['malli', .66, 2.4, [[0, 'happy up grin m:blush'], [.55, 'wide worried open'], [1.0, 'shock up open UP'], [1.8, 'happy up grin']], { z: 1.15, bob: .05, f: 9 }]], items: [{ o: gust(2.2), at: [-3.4, 3.2, 1.6], mv: [[.25, 1.0, [3.4, 3.7, 1.6], 'lin']] }, { o: gust(1.6), at: [-3.6, 2.2, 1.7], mv: [[.45, 1.3, [3.4, 2.7, 1.7], 'lin']] }], f: (t, { A }) => { rn(t); const u = clamp01((t - .7) / 1.3); lf.position.set(.05 + u * 2.6, 3.25 + Math.sin(t * 18) * .05 * (t < .7 ? 1 : 0) + u * 3.2, 1.3); lf.rotation.z = (t < .7 ? Math.sin(t * 20) * .1 : u * 7); lf.scale.setScalar(1 - u * .45); const k = clamp01((t - .35) / .4) * (1 - clamp01((t - 1.1) / .5)); A[0].a.tilt = -.12 * k || .0001; A[1].a.tilt = -.12 * k || .0001; sp(t, 1.15, [0, 3.0, 1.5], 1.4, .7); } });
+}

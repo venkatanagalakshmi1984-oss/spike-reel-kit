@@ -1,0 +1,7 @@
+// The scarf lands on a goat
+import { RUN, Wd, cam2, cir, clamp01, dancer, flat, goat, heart, pic, poly, scarfP, show, wetWorld } from './vj.js';
+export async function build({ dur = 1.7667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+    const up = wetWorld(stage, {}); const gt = goat(2.9, '#fbf3e4', '#a8683a', 'calm'); const sc = dancer(scarfP(1.5, 0), scarfP(1.5, 1)); scene.add(sc); const hd = pic(600, 520, 1.12, g => { poly(g, [[60, 230], [110, 60, 300, 50], [480, 50, 540, 220], [470, 190, 430, 250], [470, 330, 420, 480], [330, 430, 250, 470], [230, 330, 170, 260], [110, 240, 60, 230]], '#ffd23c', 20); for (const [x, y] of [[170, 150], [290, 110], [410, 140], [340, 220], [380, 340], [300, 360]]) cir(g, x, y, 15, '#e63946', 0); });
+    return show(stage, dur, { set: () => up, keys: cam2(dur, [0, 2.2, 7.8], [0, 1.8, 0], [0, 2.0, 7.0], [0, 1.7, 0]), who: [['ravi', -2.6, 2.45, [[0, 'wide up open RUN l:run1'], [.14, 'wide up open RUN l:run2'], [.28, 'wide up open RUN l:run1'], [.42, 'wide up open RUN l:run2'], [.56, 'shock up open'], [1.1, 'half flat flat hips']], { z: 1.4, mv: [[0, .6, -1.02]], bob: .03, f: 8 }]], items: [{ o: gt, at: [.12, 1.06, .5], bob: [.03, 5] }, { o: hd, at: [.9, 2.06, .75], pop: .5, bob: [.03, 5], s: .82, rot: .12 }, { o: heart(.34), at: [1.25, 2.75, .8], pop: 1.2, sway: [.2, 7] }], f: t => { const u = clamp01(t / .5); sc.visible = t < .52; sc.userData.beat(Math.floor(t * 8) % 2); sc.position.set(.3 + u * .7, 4.4 - 2.5 * u * u, .9); sc.rotation.z = .4 * (1 - u); } });
+}

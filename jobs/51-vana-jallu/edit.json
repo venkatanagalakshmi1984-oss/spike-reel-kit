@@ -1,0 +1,227 @@
+{
+"name": "vana-jallu-song",
+"fps": 30,
+"phrases": [
+[
+1.1,
+3.6,
+[
+"Vana Jallu"
+]
+],
+[
+20.8,
+23.25,
+[
+"Vana Jallu"
+]
+],
+[
+41.2,
+43.55,
+[
+"Vana Jallu"
+]
+],
+[
+81.9,
+84.25,
+[
+"Vana Jallu"
+]
+]
+],
+"shots": [
+{
+"file": "r01_drop",
+"dur": 2.6333
+},
+{
+"file": "r02_village",
+"dur": 1.8,
+"in": "dissolve"
+},
+{
+"file": "r03_pinch",
+"dur": 1.8,
+"in": "cut"
+},
+{
+"file": "r04_army",
+"dur": 2.5333,
+"in": "cut"
+},
+{
+"file": "r05_poke",
+"dur": 2.1667,
+"in": "cut"
+},
+{
+"file": "r06_laugh",
+"dur": 2.1667,
+"in": "cut"
+},
+{
+"file": "r07_plant",
+"dur": 2.6667,
+"in": "dissolve"
+},
+{
+"file": "r08_under",
+"dur": 2.6,
+"in": "cut"
+},
+{
+"file": "r09_wind",
+"dur": 2.7667,
+"in": "cut"
+},
+{
+"file": "r10_tin",
+"dur": 2.6667,
+"in": "dissolve"
+},
+{
+"file": "r11_pots",
+"dur": 2.5667,
+"in": "cut"
+},
+{
+"file": "r12_frogs",
+"dur": 2.5667,
+"in": "cut"
+},
+{
+"file": "r13_cart",
+"dur": 2.6667,
+"in": "dissolve"
+},
+{
+"file": "r14_mud",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "r15_jump",
+"dur": 2.2667,
+"in": "dissolve"
+},
+{
+"file": "r16_dance",
+"dur": 2.2,
+"in": "cut"
+},
+{
+"file": "r17_feet",
+"dur": 1.7333,
+"in": "cut"
+},
+{
+"file": "r18_all",
+"dur": 1.8667,
+"in": "cut"
+},
+{
+"file": "r19_umbrella",
+"dur": 2.5667,
+"in": "dissolve"
+},
+{
+"file": "r20_walk",
+"dur": 2.4,
+"in": "cut"
+},
+{
+"file": "r21_squeeze",
+"dur": 2.1333,
+"in": "cut"
+},
+{
+"file": "r22_rainbow",
+"dur": 3.5,
+"in": "cut"
+},
+{
+"file": "r23_slide",
+"dur": 2.8667,
+"in": "cut"
+},
+{
+"file": "r24_moon",
+"dur": 2.2667,
+"in": "dissolve"
+},
+{
+"file": "r25_look",
+"dur": 2.0,
+"in": "cut"
+},
+{
+"file": "r26_moonbrolly",
+"dur": 3.0,
+"in": "cut"
+},
+{
+"file": "r27_cold",
+"dur": 3.1667,
+"in": "dissolve"
+},
+{
+"file": "r28_blanket",
+"dur": 2.9333,
+"in": "cut"
+},
+{
+"file": "r29_gust",
+"dur": 2.3667,
+"in": "cut"
+},
+{
+"file": "r30_chase",
+"dur": 2.5333,
+"in": "cut"
+},
+{
+"file": "r31_goat",
+"dur": 1.7667,
+"in": "cut"
+},
+{
+"file": "r32_fry",
+"dur": 1.7,
+"in": "cut"
+},
+{
+"file": "r33_hot",
+"dur": 2.8,
+"in": "cut"
+},
+{
+"file": "r34_tea",
+"dur": 3.2,
+"in": "cut"
+},
+{
+"file": "r35_boats",
+"dur": 2.5667,
+"in": "dissolve"
+},
+{
+"file": "r36_together",
+"dur": 2.3667,
+"in": "cut"
+},
+{
+"file": "r37_cloud",
+"dur": 1.8667,
+"in": "dissolve"
+},
+{
+"file": "r38_again",
+"dur": 1.7667,
+"in": "dissolve"
+}
+],
+"music": {},
+"sfx": {}
+}
