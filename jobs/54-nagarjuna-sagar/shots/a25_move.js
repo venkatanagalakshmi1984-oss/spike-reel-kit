@@ -1,0 +1,7 @@
+// So they dug them out first and moved some up the hill!
+import { Wd, arrT, art, cir, ez, h1, lerp, line, personD, pk, sayT, skyT, soilT, stupT, tagT } from './sagar.js';
+export async function build({ dur = 3.4667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx rush 1.20 whoosh 2.10 ding 3.10
+  return art(stage, dur, { bg: g => { skyT(g, 1180, '#5cb8f5', '#dcf0fa'); g.beginPath(); g.moveTo(330, 1190); g.quadraticCurveTo(560, 560, 760, 560); g.quadraticCurveTo(960, 560, 1140, 1190); g.closePath(); g.fillStyle = '#7fae7a'; g.fill(); g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); soilT(g, 0, 1170, 1080, 1920, '#c79a5e', '#7a5230', 4); line(g, [[0, 1170], [1080, 1170]], INK, 12); }, fg: (g, t) => { const q = ez((t - 1.80) / 1.1); const X = lerp(210, 760, q), Y = lerp(1170, 566, q) - Math.sin(q * 3.14) * 120; stupT(g, X, Y, lerp(.62, .55, q)); if (q < .02) { for (let i = 0; i < 8; i++) { const u = (h1(i) + t * 1.8) % 1; if (t > 1.00) cir(g, 200 + (h1(i + 4) - .5) * 300 * u, 1160 - Math.sin(u * 3.1) * 120, 15, '#a9713d', 6); } } for (const [x, c] of [[420, '#ff8a1a'], [540, '#2f7fd0']]) personD(g, x, 1230, 260, 'guy', 'h', q > .9 ? 'up' : 'hold', { body: c }); arrT(g, 330, 860, 540, 600, '#ffd23c', 38, q > .1 && q < .95 ? 1 : 0); tagT(g, 'కొండ', 900, 980, null, null, '#1f9d4d', pk(t, 2.30), 72); }, items: [sayT('ముందే తవ్వి...', 0, 5.5, 0.70, '#8a6a44', { hide: 2.00 }), sayT('కొండ పైకి మార్చారు!', 0, 5.5, 2.04, '#1f9d4d')] });
+}

@@ -1,0 +1,7 @@
+// Then carefully blast it: each time only a little.
+import { Wd, art, at, boom, boomT, boreT, boulT, cir, clamp01, face, h1, lerp, pk, sayT, tagT } from './atal.js';
+export async function build({ dur = 3.4 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx boom 0.80 pop 2.30
+  return art(stage, dur, { bg: g => boreT(g, { face: 1 }), fg: (g, t) => { const b = t > 0.80; if (!b) { for (let i = 0; i < 16; i++) cir(g, 260 + (i % 4) * 186, 560 + Math.floor(i / 4) * 150, 20, '#1c1612', 0); } else { const q = clamp01((t - 0.80) / .7); g.save(); g.beginPath(); g.moveTo(140, 1224); g.lineTo(140, 760); g.arc(540, 760, 400, Math.PI, 0); g.lineTo(940, 1224); g.closePath(); g.fillStyle = '#57504a'; g.fill(); g.restore(); for (let i = 0; i < 22; i++) { const a = h1(i) * 6.28, r = q * (200 + h1(i + 2) * 320); at(g, clampX(540 + Math.cos(a) * r), lerp(760 + Math.sin(a) * r, 1180 - h1(i + 5) * 120, q * q), .16 + h1(i + 7) * .12, () => boulT(g, 0, 0, 1), i); } if (q < 1) for (let i = 0; i < 10; i++) cir(g, 540 + Math.cos(i * .63) * 300 * q, 760 + Math.sin(i * .63) * 260 * q, 130 * (1 - q * .6), `rgba(230,220,205,${.8 * (1 - q)})`, 0); boomT(g, 'ఢాం!', 540, 740, 200, pk(t, 0.80, 1.60)); } function clampX(x) { return Math.max(200, Math.min(880, x)); } if (t > 2.00) { tagT(g, 'కొంచెం కొంచెమే!', 540, 760, null, null, '#fff', pk(t, 2.20), 82); } }, items: [sayT('జాగ్రత్తగా పేలుస్తారు', 0, 5.5, 0.10, '#c2410c')], shake: [[0.85, .07]] });
+}

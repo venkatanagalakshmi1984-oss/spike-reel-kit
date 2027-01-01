@@ -1,0 +1,7 @@
+// They stitch the loose rock to the strong rock!
+import { Wd, art, boom, cir, ez, faceT, flatT, lerp, line, pk, poly, sayT, tagT } from './atal.js';
+export async function build({ dur = 3.2333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx pop 0.83 pop 1.63 boom 2.33
+  return art(stage, dur, { bg: g => flatT(g, '#e3f3da', '#5d9a63'), fg: (g, t) => { const k = ez((t - 1.93) / .4), d = lerp(60, 0, k), sh = k < 1 ? Math.sin(t * 22) * 7 : 0; poly(g, [[140, 330], [940, 330], [950, 640], [700, 650], [420, 630], [130, 650]], '#7c858d', 20); g.save(); g.translate(sh, d); poly(g, [[130, 680], [420, 660], [700, 680], [950, 670], [930, 920], [660, 950], [360, 930], [150, 940]], '#b3aaa2', 20); faceT(g, 540, 800, 84, k < 1 ? 'o' : 'h'); g.restore(); for (let i = 0; i < 3; i++) { const X = [260, 540, 820][i], q = ez((t - 1.03 - i * .12) / .5); if (i === 1) continue; g.save(); g.beginPath(); g.rect(0, 0, 1080, 1215); g.clip(); if (q > 0) { const y = lerp(1180, 420, q); for (const [C, w] of [[INK, 38], ['#dfe5ea', 21]]) line(g, [[X, y], [X, y + 560 + d * .5]], C, w); cir(g, X, y + 560 + d * .5, 34, '#ffd23c', 12); } g.restore(); } tagT(g, 'గట్టి రాయి', 540, 430, null, null, '#1c1612', pk(t, 1.53), 64); tagT(g, 'వదులు రాయి', 540, 1060, 540, 900, '#fff', pk(t, 0.73), 64); }, items: [sayT('రాయిని రాయికి కుట్టడం!', 0, 5.5, 1.93, '#1f9d4d')], shake: [2.33] });
+}

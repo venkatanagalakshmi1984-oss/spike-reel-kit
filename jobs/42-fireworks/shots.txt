@@ -1,0 +1,99 @@
+### 0.00 - a01_rocket | The Diwali rocket goes up and bang!
+// fx rush @0.8 boom @2.3
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const k = ez((t - @0.3) / 1.9); if (t < @2.3) { for (let i = 0; i < 14; i++) { const q = i / 14; cir(g, 540 + (h1(i) - .5) * 40, lerp(1100, 720, k) + 190 + q * 260 * k, 22 * (1 - q), `rgba(255,190,90,${(1 - q) * .8})`, 0); } rokT(g, 540, lerp(1020, 640, k), .8, 0, t); } bursT(g, 540, 640, 400, t - @2.3, '#ffd23c'); boomT(g, 'ఢాం!', 540, 640, 190, pk(t, @2.3, @2.85)); }, items: [sayT('ఢాం!', 0, 5.5, @2.3, '#e01b1b')], shake: [[@2.35, .08]] });
+### 2.94 cut a02_colours | Red, green, blue!
+// fx boom @3.1 boom @3.65 boom @4.2
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { bursT(g, 300, 540, 250, t - @3.06, '#ff3b3b'); bursT(g, 780, 620, 250, t - @3.6, '#4be05a'); bursT(g, 500, 890, 250, t - @4.14, '#4aa3ff'); }, items: [sayT('ఎరుపు, పచ్చ, నీలం!', 0, 5.5, @3.1, '#8338ec')], shake: [@3.1, @3.65, @4.2] });
+### 4.66 dissolve a03_doubt | Uncle's doubt: is there a paint box inside?
+// fx pop @5.2 pop @6.2 pop @6.8
+return art(stage, dur, { bg: g => flatT(g, '#ffe3b8', '#e0853c'), fg: (g, t) => { personD(g, 290, 1230, 640, 'babai', 'o', 'hips'); rokT(g, 740, 800, 1.5, .05 * Math.sin(t * 3)); at(g, 560, 480, pk(t, @6.1), () => { for (let i = 0; i < 4; i++) { rr(g, -210 + i * 110, -60, 90, 110, 8, '#dfe5ea', INK, 12); ell(g, -165 + i * 110, -60, 45, 14, ['#ff3b3b', '#4be05a', '#4aa3ff', '#ffd23c'][i], 10); } }); qT(g, 920, 560, 96, pk(t, @6.7) * (1 + .05 * Math.sin(t * 9))); }, items: [sayT('లోపల పెయింట్ డబ్బానా?', 0, 5.5, @5.8, '#8338ec')] });
+### 8.30 cut a04_metal | Not paint: they are the colours of metals!
+// fx boom @8.8 pop @9.7 ding @10.4
+return art(stage, dur, { bg: g => flatT(g, '#d8f3ff', '#4b9fd8'), fg: (g, t) => { const p = ez((t - @9.5) / .3); at(g, 540, 780, (1 - p) * pk(t, @8.3) + .001, () => { rr(g, -170, -160, 340, 380, 18, '#dfe5ea', INK, 20); ell(g, 0, -160, 170, 46, '#ff3b3b', 17); txtT(g, 'పెయింట్', 0, 60, 90, INK, 300); }); crossT(g, 720, 640, 110, t < @9.5 ? pk(t, @8.8) : 0); for (let i = 0; i < 3; i++) at(g, 250 + i * 290, 820, pk(t, @9.6 + i * .15), () => { poly(g, [[-110, 60], [-80, -50], [-10, -90], [70, -70], [112, 20], [80, 80], [-40, 90]], ['#b9c2ca', '#9aa5ae', '#cfd6dc'][i], 17); poly(g, [[-60, -20], [-10, -60], [30, -46], [-20, 0]], 'rgba(255,255,255,.7)', 0); cir(g, 0, 200, 50, ['#ff3b3b', '#4be05a', '#ffd23c'][i], 14); }); }, items: [sayT('పెయింట్ కాదు!', 0, 5.5, @8.7, '#e01b1b', { hide: @9.6 }), sayT('లోహాల రంగులు!', 0, 5.5, @9.64, '#1f9d4d')] });
+### 11.76 cut a05_each | When each metal burns, a different colour comes.
+// fx rush @12.3 pop @13.2
+return art(stage, dur, { bg: g => nightT(g, { town: 0 }), fg: (g, t) => { const C = [['#4aa3ff', '#d6ecff'], ['#ff3b3b', '#ffc2b0'], ['#4be05a', '#d6ffd0'], ['#ffd23c', '#fff6c0']]; const j = Math.min(3, Math.floor(clamp01((t - @12.2) / 1.5) * 4)); flamT(g, 540, 1030, 2.3, t, ...C[j]); rr(g, 330, 1030, 420, 110, 18, '#59636b', INK, 18); at(g, 540, 1010, 1, () => poly(g, [[-90, 40], [-60, -40], [20, -60], [90, 0], [70, 44]], '#b9c2ca', 15)); }, items: [sayT('ఒక్కో లోహం, ఒక్కో రంగు!', 0, 5.5, @12.1, '#e01b1b')] });
+### 14.14 cut a06_three | Strontium red, barium green, sodium yellow!
+// fx boom @15.2 boom @16.3 boom @17.6
+return art(stage, dur, { bg: g => nightT(g, { town: 0 }), fg: (g, t) => { const R = [[@14.3, @15.16, '#ff3b3b', 'స్ట్రాన్షియం', 430], [@15.6, @16.2, '#4be05a', 'బేరియం', 750], [@16.76, @17.5, '#ffd23c', 'సోడియం', 1070]]; for (const [a, b, c, s, y] of R) { tagT(g, s, 290, y, null, null, '#fff', pk(t, a), 74); arrT(g, 510, y, 640, y, '#fff', 26, ez((t - b + .1) / .2)); const q = pk(t, b); if (q > .01) SHP.ball(36).forEach(([x, z], i) => { line(g, [[830, y], [830 + x * 140 * q, y + z * 140 * q]], c, 7); cir(g, 830 + x * 140 * q, y + z * 140 * q, 12 + 3 * Math.sin(t * 14 + i), c, 0); }); } }, items: [sayT('ఏది ఏ రంగు?', 0, 5.5, @14.3, '#8338ec')] });
+### 18.66 dissolve a07_salt | There is sodium in our kitchen salt too!
+// fx pop @19.6 ding @20.4
+return art(stage, dur, { bg: g => roomT(g, '#ffe3b8', 1180), fg: (g, t) => { saltT(g, 400, 1020, 1.25 * pk(t, @18.8)); tagT(g, 'సోడియం', 790, 680, 530, 900, '#ffd23c', pk(t, @20.3), 80); personD(g, 850, 1226, 380, 'pinni', 'h', 'down'); }, items: [sayT('మన ఉప్పులో కూడా!', 0, 5.5, @19.4, '#e01b1b')] });
+### 21.06 cut a08_boil | So when salt water boils over on the gas, the flame turns yellow.
+// fx rush @23.6 zap @24.4 ding @24.9
+return art(stage, dur, { bg: g => roomT(g, '#ffd9c4', 1180), fg: (g, t) => { const y = t > @24.0 ? 1 : 0, b = clamp01((t - @23.2) / .7); stovT(g, 540, 1180, t, y); if (y) flamT(g, 540, 1070, 1.1, t, '#ffd23c', '#fff6c0'); rr(g, 330, 700, 420, 290, 26, '#b9c2ca', INK, 20); for (const X of [300, 780]) rr(g, X - 34, 780, 68, 40, 14, INK, INK, 6); for (let i = 0; i < 9; i++) cir(g, 350 + i * 48, 700 - Math.abs(Math.sin(t * 7 + i)) * 34, 44, '#eaf7ff', 9); if (b > 0) for (const s of [-1, 1]) line(g, [[540 + s * 216, 700], [540 + s * 224, 700 + 300 * b]], '#bfe6fa', 38); tagT(g, 'ఉప్పు నీళ్ళు', 540, 850, null, null, '#fff', pk(t, @22.7), 64); tagT(g, 'పసుపు మంట!', 830, 1120, 690, 1040, '#ffd23c', pk(t, @24.5), 58); }, items: [sayT('ఉప్పు నీళ్ళు పొంగితే?', 0, 5.5, @22.6, '#8338ec', { hide: @24.3 }), sayT('మంట పసుపు!', 0, 5.5, @24.34, '#e01b1b')] });
+### 25.26 cut a09_amma | That is the Diwali my mother makes every day!
+// fx pop @25.6 boom @27.1
+return art(stage, dur, { bg: g => roomT(g, '#ffe3b8', 1180), fg: (g, t) => { stovT(g, 690, 1180, t, 1); rr(g, 530, 830, 320, 170, 22, '#b9c2ca', INK, 18); personD(g, 290, 1230, 640, 'pinni', 'h', 'up'); bursT(g, 690, 580, 190, t - @27.0, '#ffd23c', 'ball', 42, 3); }, items: [sayT('అమ్మ రోజూ చేసే దీపావళి!', 0, 5.5, @26.1, '#e01b1b')] });
+### 27.58 dissolve a10_blue | The hardest one is blue!
+// fx pop @28.3 boom @29.0
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { bursT(g, 540, 690, 330, t - @28.98, '#4aa3ff', 'ball', 60, 4); at(g, 540, 690, pk(t, @29.0), () => faceT(g, 0, 0, 130, '-')); for (let i = 0; i < 3; i++) cir(g, 380 + i * 160, 1060, 54 * pk(t, @28.3 + i * .08) + .01, '#e01b1b', 14); if (t > @28.5) for (let i = 0; i < 3; i++) txtT(g, '!', 380 + i * 160, 1066, 84, '#fff'); }, items: [sayT('అన్నిటికంటే కష్టం?', 0, 5.5, @27.8, '#8338ec', { hide: @28.94 }), sayT('నీలం!', 0, 5.5, @28.98, '#2f7fd0')] });
+### 29.62 cut a11_fade | Copper gives it, but a little too hot and the colour vanishes!
+// fx pop @29.8 rush @31.4 whoosh @33.4
+return art(stage, dur, { bg: g => nightT(g, { town: 0 }), fg: (g, t) => { const h = ez((t - @31.3) / 1.6), f = 1 - ez((t - @33.0) / .5); SHP.ball(54).forEach(([a, b], i) => { const c = `rgba(${Math.round(lerp(74, 235, 1 - f))},${Math.round(lerp(163, 240, 1 - f))},255,${.12 + .88 * f})`; line(g, [[400, 760], [400 + a * 280, 760 + b * 280]], c, 8); cir(g, 400 + a * 280, 760 + b * 280, 15, c, 0); }); rr(g, 838, 430, 84, 520, 42, '#fff', INK, 17); cir(g, 880, 990, 84, '#e01b1b', 18); const y = lerp(800, 470, h); line(g, [[880, 980], [880, y]], '#e01b1b', 40); tagT(g, 'రాగి', 400, 470, 400, 640, '#e0873c', pk(t, @29.7, @31.2), 84); tagT(g, 'వేడి!', 690, 540, 838, 560, '#e01b1b', pk(t, @32.2), 70); }, items: [sayT('రాగితో నీలం!', 0, 5.5, @29.7, '#2f7fd0', { hide: @31.3 }), sayT('వేడి ఎక్కువైతే మాయం!', 0, 5.5, @31.9, '#e01b1b')] });
+### 33.98 cut a12_sulk | The sulking colour!
+// fx pop @34.2
+return art(stage, dur, { bg: g => flatT(g, '#cfe3ff', '#3f6fc0'), fg: (g, t) => { const s = Math.sin(t * 4) * 12; cir(g, 540 + s, 790, 280, '#4aa3ff', 22); faceT(g, 540 + s, 770, 190, 'a'); for (const d of [-1, 1]) for (const [C, w] of [[INK, 66], ['#4aa3ff', 40]]) line(g, [[540 + s + d * 260, 860], [540 + s + d * 190, 1000, 540 + s - d * 70, 990]], C, w); }, items: [sayT('అలిగే రంగు!', 0, 5.5, @34.0, '#8338ec')] });
+### 35.36 dissolve a13_shell | In the big shows there is a round ball.
+// fx pop @36.8 ding @37.5
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { bursT(g, 230, 480, 170, t - @35.5, '#ff3b3b', 'ball', 36, 4); bursT(g, 860, 520, 190, t - @35.9, '#4be05a', 'ball', 36, 4); ballT(g, 540, 850, 1.9 * pk(t, @36.7), 'h', .05 * Math.sin(t * 4)); }, items: [sayT('పెద్ద షోలలో ఒక బంతి!', 0, 5.5, @36.5, '#2f7fd0')] });
+### 38.18 cut a14_tube | They put it in a tube and send it to the sky, whoosh!
+// fx pop @38.8 whoosh @39.4 rush @41.0
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const up = ez((t - @40.9) / .8), dn = ez((t - @38.7) / .6); if (t < @40.9) { g.save(); g.beginPath(); g.rect(0, 0, 1080, 830); g.clip(); ballT(g, 540, lerp(560, 1000, dn), .68); g.restore(); } tubT2(g, 540, 1190, 1); if (up > 0) { const Y = lerp(780, 330, up); for (let i = 0; i < 16; i++) cir(g, 540 + (h1(i) - .5) * 60, lerp(Y + 90, 830, i / 16), 30 * (1 - i / 22), 'rgba(255,200,110,.75)', 0); ballT(g, 540, Y, .68, 'o'); } tagT(g, 'గొట్టం', 250, 1000, 440, 1000, '#fff', pk(t, @38.6), 70); }, items: [sayT('గొట్టంలో పెట్టి పైకి!', 0, 5.5, @38.6, '#e01b1b', { hide: @40.9 }), sayT('జుయ్య్!', 0, 5.5, @40.94, '#1f9d4d')], shake: [[@41.0, .05]] });
+### 41.98 dissolve a15_stars | Inside are tiny pellets, called stars!
+// fx pop @42.3 pop @43.5 ding @44.9
+return art(stage, dur, { bg: g => flatT(g, '#e9dcff', '#8a63d2'), fg: (g, t) => { shelT(g, 540, 800, 1.1 * pk(t, @42.0), t); tagT(g, 'చిన్న గోలీలు', 540, 1180, 540, 970, '#fff', pk(t, @43.4), 70); tagT(g, 'స్టార్స్', 540, 800, null, null, '#ffd23c', pk(t, @44.8), 110); }, items: [sayT('బంతి లోపల ఏముంది?', 0, 5.5, @42.2, '#8338ec', { hide: @44.6 }), sayT('పేరే స్టార్స్!', 0, 5.5, @44.64, '#e01b1b')] });
+### 45.52 cut a16_dot | Each pellet is one dot in the sky!
+// fx pop @45.9 rush @46.9 boom @47.3
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const k = ez((t - @46.9) / .5), C = ['#ff4d4d', '#5fe36a', '#ffe14a', '#5aa9ff']; Array.from({ length: 30 }, (_, i) => i < 18 ? [Math.cos(i * .349), Math.sin(i * .349)] : [Math.cos(i * .5236) * .55, Math.sin(i * .5236) * .55]).forEach(([a, b], i) => { const x0 = 360 + (i % 6) * 72, y0 = 620 + Math.floor(i / 6) * 72, x = lerp(x0, 540 + a * 410, k), y = lerp(y0, 740 + b * 400, k); cir(g, x, y, lerp(28, 21, k) + (k > .9 ? 4 * Math.sin(t * 15 + i) : 0), C[i % 4], k > .9 ? 0 : 8); if (k > .9) cir(g, x, y, 8, '#fff', 0); }); }, items: [sayT('ఒక్కో గోలీ = ఒక్కో చుక్క!', 0, 5.5, @46.2, '#1f9d4d')], shake: [@47.2] });
+### 48.38 dissolve a17_when | Why does it burst only after it goes up?
+// fx whoosh @48.6 pop @50.2
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { ballT(g, 380, lerp(1040, 620, ez((t - @48.4) / 1)), .95, 'o'); arrT(g, 620, 1100, 620, 560, '#ffd23c', 40, ez((t - @48.5) / .9)); qT(g, 840, 620, 130, pk(t, @49.9) * (1 + .05 * Math.sin(t * 9))); }, items: [sayT('పైకి వెళ్ళాకే ఎందుకు?', 0, 5.5, @49.4, '#8338ec')] });
+### 50.90 cut a18_fuse | Inside there is a fuse that burns slowly.
+// fx pop @51.3 zap @51.9 pop @53.2
+return art(stage, dur, { bg: g => flatT(g, '#ffe9c2', '#c98a4e'), fg: (g, t) => { shelT(g, 500, 720, 1, t, { fuse: clamp01((t - @51.3) / 3) * .8 }); tagT(g, 'ఒత్తి', 830, 1090, 515, 1060, '#fff', pk(t, @53.0), 84); }, items: [sayT('నెమ్మదిగా కాలే ఒత్తి!', 0, 5.5, @51.8, '#e01b1b')] });
+### 53.88 cut a19_alarm | It is the rocket's alarm!
+// fx ding @54.0 ding @55.2 ding @55.5
+return art(stage, dur, { bg: g => flatT(g, '#d8f3ff', '#4b9fd8'), fg: (g, t) => { clocK(g, 540, 800, 1.5, t, t > @55.0); }, items: [sayT('అది రాకెట్‌కి అలారం!', 0, 5.5, @54.2, '#e01b1b')] });
+### 55.84 dissolve a20_heart | Then how does the heart shape come?
+// fx pop @56.3 pop @57.1
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const q = pk(t, @56.2); SHP.heart(34).forEach(([a, b], i) => cir(g, 540 + a * 330 * q, 740 + b * 320 * q, 21 + 4 * Math.sin(t * 12 + i), '#ff4d6d', 0)); qT(g, 540, 730, 130, pk(t, @57.0) * (1 + .05 * Math.sin(t * 9))); }, items: [sayT('హార్ట్ ఆకారం ఎలా?', 0, 5.5, @56.2, '#e01b1b')] });
+### 57.56 cut a21_inside | They lay the pellets in a heart shape inside.
+// fx pop @58.0 pop @59.3
+return art(stage, dur, { bg: g => flatT(g, '#ffd6e0', '#d1487a'), fg: (g, t) => { const p = clamp01((t - @58.5) / 1.3); at(g, 540, 800, 1.15, () => { cir(g, 0, 0, 300, '#c98a4e', 24); cir(g, 0, 0, 254, '#3d3550', 14); SHP.heart(22).forEach(([a, b], i) => { const q = ez(p * 3 - i * .09); if (q > 0) cir(g, a * 168, lerp(-420, b * 160 + 4, q), 23, '#ff4d6d', 8); }); }); }, items: [sayT('లోపలే హార్ట్‌లా పేరుస్తారు', 0, 5.5, @58.9, '#8338ec')] });
+### 60.80 cut a22_bigheart | When it bursts, a big heart in the sky!
+// fx boom @61.1 ding @63.3
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { bursT(g, 540, 660, 370, t - @61.0, '#ff4d6d', 'heart', 46, 5); if (t > @62.6) for (const [x, k] of [[150, 'guy'], [290, 'kid'], [790, 'pinni'], [930, 'nani']]) personD(g, x, 1240, 250, k, 'h', 'up'); }, items: [sayT('ఆకాశంలో పెద్ద హార్ట్!', 0, 5.5, @61.5, '#e01b1b')], shake: [@61.1] });
+### 63.80 dissolve a23_babai | Uncle brought a heart rocket for aunty.
+// fx pop @64.6 pop @65.4
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { personD(g, 300, 1240, 600, 'babai', 'h', 'hold'); personD(g, 830, 1240, 540, 'pinni', 'h', 'hips'); rokT(g, 560, 800, .85 * pk(t, @64.9), .1, -1, '#ff4d6d', () => txtT(g, '♥', 0, 62, 80, '#fff')); }, items: [sayT('పిన్ని కోసం హార్ట్ రాకెట్!', 0, 5.5, @64.9, '#8338ec')] });
+### 66.66 cut a24_upside | It burst upside down!
+// fx boom @67.3
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { bursT(g, 540, 690, 380, t - @67.1, '#ff4d6d', 'heart', 46, 5, Math.PI); personD(g, 170, 1240, 320, 'babai', 'o', 'up'); personD(g, 910, 1240, 300, 'pinni', 'o', 'down'); }, items: [sayT('తలకిందులుగా పేలింది!', 0, 5.5, @66.9, '#e01b1b')], shake: [@67.2] });
+### 68.02 cut a25_onion | What aunty saw was an onion!
+// fx pop @69.2 ding @69.5
+return art(stage, dur, { bg: g => flatT(g, '#ffe3b8', '#e0853c'), fg: (g, t) => { personD(g, 260, 1230, 600, 'pinni', t > @69.2 ? 'a' : 'o', 'hips'); at(g, 720, 740, pk(t, @68.3), () => { rr(g, -300, -320, 600, 640, 90, '#fff', INK, 18); onioT(g, 0, 10, 1); }); for (const [x, y, r] of [[420, 950, 26], [370, 900, 16]]) cir(g, x, y, r * pk(t, @68.2) + .01, '#fff', 11); }, items: [sayT('ఉల్లిపాయ!', 0, 5.5, @69.2, '#8338ec')] });
+### 69.94 dissolve a26_light | The flash first, the sound after! Because light is much faster than sound.
+// fx zap @70.0 boom @71.2 rush @72.7
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { if (t < @72.0) { bursT(g, 540, 560, 300, t - @69.98, '#ffe14a', 'ball', 54, 4); tagT(g, '1. మెరుపు', 290, 980, null, null, '#ffd23c', pk(t, @70.0), 76); tagT(g, '2. శబ్దం', 790, 980, null, null, '#fff', pk(t, @70.95), 76); if (t > @70.95) for (let i = 0; i < 3; i++) { const q = ((t - @70.95) * 1.3 + i * .33) % 1; g.beginPath(); g.arc(540, 560, 100 + q * 420, 0, 7); g.lineWidth = 15; g.strokeStyle = `rgba(255,255,255,${.8 * (1 - q)})`; g.stroke(); } } else { for (const [y, s, c, v] of [[620, 'వెలుగు', '#ffd23c', 3.4], [960, 'శబ్దం', '#8fd6fb', .22]]) { rr(g, 60, y - 92, 960, 184, 40, 'rgba(255,255,255,.14)', INK, 12); line(g, [[300, y], [980, y]], 'rgba(255,255,255,.35)', 10); const x = 340 + Math.min(600, Math.max(0, t - @72.6) * v * 300); line(g, [[300, y], [x, y]], c, 30); cir(g, x, y, 52, c, 14); faceT(g, x, y, 38, v > 1 ? 'h' : 'o'); txtT(g, s, 210, y - 140, 74, '#fff'); } } }, items: [sayT('ముందు వెలుగు, తర్వాత శబ్దం', 0, 5.5, @70.6, '#2f7fd0', { hide: @72.0 }), sayT('వెలుగే వేగం!', 0, 5.5, @72.9, '#e01b1b')] });
+### 75.20 cut a27_brother | My brother hears scoldings late too!
+// fx pop @76.3 pop @77.4
+return art(stage, dur, { bg: g => roomT(g, '#d9f2dc', 1180), fg: (g, t) => { personD(g, 260, 1230, 620, 'pinni', 'a', 'up'); personD(g, 800, 1230, 480, 'kid', t > @77.4 ? 'o' : 'z', 'down'); for (let i = 0; i < 3; i++) { const q = ez((t - @76.1 - i * .1) / 1.3); g.beginPath(); g.arc(330, 740, 110 + i * 60 + q * 110, -.6, .6); g.lineWidth = 18; g.strokeStyle = '#e01b1b'; if (t > @75.9) g.stroke(); } tagT(g, '...ఏంటి?', 790, 560, null, null, '#fff', pk(t, @77.3), 76); }, items: [sayT('తమ్ముడికి తిట్టు కూడా లేటే!', 0, 5.5, @76.3, '#8338ec')] });
+### 78.54 dissolve a28_never | Never make these at home.
+// fx boom @79.4
+return art(stage, dur, { bg: g => flatT(g, '#ffd2cc', '#b3261e'), fg: (g, t) => { rokT(g, 520, 720, 1.75); crossT(g, 720, 900, 150, pk(t, @79.3)); }, items: [sayT('ఇంట్లో ఎప్పుడూ తయారు చేయకండి!', 0, 5.5, @78.8, '#e01b1b')], shake: [@79.4] });
+### 80.64 cut a29_adults | Children: only when grown ups are there.
+// fx pop @81.1 ding @82.3
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { personD(g, 260, 1240, 640, 'nani', 'h', 'down'); personD(g, 810, 1240, 620, 'babai', 'h', 'down'); personD(g, 540, 1240, 400, 'kid', 'h', 'hold'); sparT(g, 640, 890, .6, t); tickT(g, 540, 560, 100, pk(t, @82.2)); }, items: [sayT('పెద్దవాళ్ళు ఉన్నప్పుడే!', 0, 5.5, @81.1, '#1f9d4d')] });
+### 82.92 cut a30_bucket | Keep a bucket of water beside you!
+// fx pop @83.7 rush @84.1
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { buckT(g, 540, 1180, 1.7 * pk(t, @83.5)); if (t > @83.9) for (let i = 0; i < 10; i++) { const q = (h1(i) + t * 1.2) % 1; cir(g, 540 + (h1(i + 2) - .5) * 420 * q, 820 - Math.sin(q * 3.1) * 150, 15, '#8fd6fb', 6); } }, items: [sayT('పక్కన నీళ్ళ బకెట్!', 0, 5.5, @83.6, '#2f7fd0')] });
+### 84.96 dissolve a31_tata | Grandpa heard this, lit a sparkler and began to explain the science.
+// fx zap @87.0 pop @87.7
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const on = t > @86.9; personD(g, 340, 1240, 680, 'tata', on ? 'o' : 'h', 'hold'); sparT(g, 560, 840, .95, t, on ? 1 : 0); for (const [x, k] of [[790, 'kid'], [940, 'nani']]) personD(g, x, 1240, k === 'kid' ? 320 : 400, k, 'h', 'down'); at(g, 760, 560, pk(t, @87.6), () => { rr(g, -220, -90, 440, 180, 60, '#fff', INK, 15); txtT(g, 'సైన్స్...', 0, 8, 96, INK); }); }, items: [sayT('కాకరపువ్వొత్తి!', 0, 5.5, @86.2, '#e01b1b')] });
+### 88.86 cut a32_out | The sparkler went out. Grandpa did not stop!
+// fx whoosh @89.9 pop @91.5
+return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { const on = t < @89.9; personD(g, 340, 1240, 680, 'tata', Math.sin(t * 16) > 0 ? 'o' : 'h', 'hold'); sparT(g, 560, 840, .95, t, on ? 1 : 0); for (const [x, k] of [[790, 'kid'], [940, 'nani']]) personD(g, x, 1240, k === 'kid' ? 320 : 400, k, on ? 'h' : 'z', 'down'); for (let i = 0; i < 3; i++) if (t > @90.0) tagT(g, ['సైన్స్...', 'ఇంకా...', 'తర్వాత...'][i], 620 + (i % 2) * 200, 720 - i * 130, null, null, '#fff', pk(t, @90.1 + i * .5), 60); }, items: [sayT('ఒత్తి ఆరిపోయింది!', 0, 5.5, @89.2, '#4a4f57', { hide: @90.9 }), sayT('తాతయ్య ఆగలేదు!', 0, 5.5, @90.94, '#e01b1b')] });
+### 91.96 dissolve a33_ask | If you like it: like, subscribe, bell.
+// fx boom @92.2
+return askT(stage, dur, [@92.42, @93.20, @93.66, @94.20], { bg: g => nightT(g), fg: (g, t) => { for (let i = 0; i < 5; i++) bursT(g, 180 + (i * 290) % 800, 420 + (i % 3) * 170, 190, (t - i * .5) % 2.6, ['#ff3b3b', '#4be05a', '#4aa3ff', '#ffd23c', '#ff4d6d'][i], 'ball', 36, 2); }, items: [sayT('రోజూ కొత్త విషయాలు!', 0, 5.5, @92.1, '#e01b1b')] });

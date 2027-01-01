@@ -1,0 +1,7 @@
+// Then they spray concrete on the wall.
+import { Wd, art, boreT, cir, clamp01, h1, lerp, line, pk, sayT, tagT, workT } from './atal.js';
+export async function build({ dur = 2.1333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx pop 0.67 rush 1.27
+  return art(stage, dur, { bg: g => boreT(g), fg: (g, t) => { const k = clamp01((t - 0.97) / 1.1); g.save(); g.beginPath(); g.moveTo(90, 1230); g.lineTo(90, 760); g.arc(540, 760, 450, Math.PI, 0); g.lineTo(990, 1230); g.closePath(); g.clip(); if (k > 0) { g.beginPath(); g.arc(540, 760, 420, Math.PI * 2 - Math.PI * k, Math.PI * 2); if (k >= 1) g.lineTo(960, 1230); g.lineWidth = 70; g.strokeStyle = '#c6ced5'; g.stroke(); line(g, [[960, 760], [960, 1230]], '#c6ced5', 70); if (k >= 1) line(g, [[120, 760], [120, 1230]], '#c6ced5', 70); } g.restore(); const a = Math.PI * 2 - Math.PI * k, X = 540 + Math.cos(a) * 400, Y = 760 + Math.sin(a) * 400; workT(g, 480, 1226, 440, 'h', 'hold'); line(g, [[600, 970], [680, 930]], INK, 44); line(g, [[600, 970], [680, 930]], '#e0592a', 24); if (k > 0 && k < 1) for (let i = 0; i < 24; i++) { const q = (h1(i) + t * 3) % 1; cir(g, lerp(690, X, q) + (h1(i + 2) - .5) * 90 * q, lerp(925, Y, q) + (h1(i + 5) - .5) * 90 * q, 10 + 10 * q, '#dfe5ea', 4); } tagT(g, 'కాంక్రీట్', 330, 680, null, null, '#fff', pk(t, 1.17), 68); }, items: [sayT('గోడ మీద కాంక్రీట్!', 0, 5.5, 0.67, '#2f7fd0')] });
+}

@@ -1,0 +1,7 @@
+// The fed bacteria sink; the clear water on top goes to the river.
+import { Wd, art, bacT, ez, fishD, lerp, line, pk, plantB, sayT, tagT, tankT, wavT } from './drain.js';
+export async function build({ dur = 5.8667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx pop 1.40 rush 1.80 rush 4.00 ding 4.80
+  return art(stage, dur, { bg: g => plantB(g), fg: (g, t) => { const k = ez((t - 1.20) / 1.2), f = ez((t - 3.90) / .5); tankT(g, 390, 1160, 620, 460, .86, '#58b4ee', t * .6, () => { for (let i = 0; i < 8; i++) bacT(g, 150 + (i % 4) * 160 + (i > 3 ? 50 : 0), lerp(840 + (i % 3) * 70, 1090 - (i > 3 ? 54 : 0), k), 46, k > .8 ? 'z' : 'h', ['#7ed957', '#4fd0a8'][i % 2], k > .8 ? 0 : t + i); }); if (f > 0) { g.fillStyle = '#3aa0ea'; g.beginPath(); g.moveTo(690, 770); g.quadraticCurveTo(lerp(690, 800, f), 770, lerp(690, 830, f), lerp(780, 1010, f)); g.lineTo(lerp(690, 780, f), lerp(780, 1010, f)); g.quadraticCurveTo(lerp(690, 760, f), 830, 690, 820); g.fill(); } g.fillStyle = '#54351c'; wavT(g, 745, 1090, 1010, t, '#3aa0ea', 190, 9); line(g, [[745, 1000], [745, 1206], [1090, 1206]], INK, 12); if (t > 4.30) fishD(g, 910, 1100 + Math.sin(t * 5) * 14, .8 * pk(t, 4.30), '#ffb703', 1); tagT(g, 'తేట నీళ్ళు', 300, 600, 300, 800, '#2f7fd0', pk(t, 2.80), 64); tagT(g, 'నది', 910, 920, null, null, '#fff', pk(t, 4.60), 66); }, items: [sayT('కడుపు నిండా... నిద్ర!', 0, 5.5, 1.40, '#1f9d4d', { hide: 2.70 }), sayT('తేట నీళ్ళు నదిలోకి!', 0, 5.5, 2.74, '#2f7fd0')] });
+}

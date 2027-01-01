@@ -1,0 +1,7 @@
+// The flash first, the sound after! Because light is much faster than sound.
+import { Wd, art, boom, bursT, cir, faceT, line, nightT, pk, rr, sayT, tagT, txtT } from './fire.js';
+export async function build({ dur = 5.3667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx zap 0.17 boom 1.37 rush 2.87
+  return art(stage, dur, { bg: g => nightT(g), fg: (g, t) => { if (t < 2.17) { bursT(g, 540, 560, 300, t - 0.15, '#ffe14a', 'ball', 54, 4); tagT(g, '1. మెరుపు', 290, 980, null, null, '#ffd23c', pk(t, 0.17), 76); tagT(g, '2. శబ్దం', 790, 980, null, null, '#fff', pk(t, 1.12), 76); if (t > 1.12) for (let i = 0; i < 3; i++) { const q = ((t - 1.12) * 1.3 + i * .33) % 1; g.beginPath(); g.arc(540, 560, 100 + q * 420, 0, 7); g.lineWidth = 15; g.strokeStyle = `rgba(255,255,255,${.8 * (1 - q)})`; g.stroke(); } } else { for (const [y, s, c, v] of [[620, 'వెలుగు', '#ffd23c', 3.4], [960, 'శబ్దం', '#8fd6fb', .22]]) { rr(g, 60, y - 92, 960, 184, 40, 'rgba(255,255,255,.14)', INK, 12); line(g, [[300, y], [980, y]], 'rgba(255,255,255,.35)', 10); const x = 340 + Math.min(600, Math.max(0, t - 2.77) * v * 300); line(g, [[300, y], [x, y]], c, 30); cir(g, x, y, 52, c, 14); faceT(g, x, y, 38, v > 1 ? 'h' : 'o'); txtT(g, s, 210, y - 140, 74, '#fff'); } } }, items: [sayT('ముందు వెలుగు, తర్వాత శబ్దం', 0, 5.5, 0.77, '#2f7fd0', { hide: 2.17 }), sayT('వెలుగే వేగం!', 0, 5.5, 3.07, '#e01b1b')] });
+}

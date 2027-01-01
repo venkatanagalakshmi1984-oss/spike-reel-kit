@@ -1,0 +1,7 @@
+// A laser light showed the machine the way!
+import { Wd, art, at, cir, ez, lerp, line, pk, rr, sayT, tagT, tbmT } from './utrain.js';
+export async function build({ dur = 3.2667 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx zap 0.33 pop 1.23 ding 2.23
+  return art(stage, dur, { bg: g => { g.fillStyle = '#1c2230'; g.fillRect(0, 0, 1080, 1920); g.fillStyle = '#f1ecd9'; g.fillRect(0, 0, 1080, 420); g.fillRect(0, 1080, 1080, 900); for (const Y of [430, 1070]) { line(g, [[0, Y], [1080, Y]], INK, 60); line(g, [[0, Y], [1080, Y]], '#b9c2ca', 40); } }, fg: (g, t) => { const k = ez((t - 0.23) / .4); tbmT(g, 1010, 800, 1.0, t, { spin: 1, m: t > 1.23 ? 'h' : '-' }); at(g, 130, 620, 1, () => { line(g, [[0, 40], [-50, 440]], INK, 16); line(g, [[0, 40], [50, 440]], INK, 16); rr(g, -90, -50, 190, 100, 18, '#e01b1b', INK, 15); cir(g, 100, 0, 26, '#fff', 11); }); if (k > 0) { const X = lerp(240, 470, k); line(g, [[240, 620], [X, 620]], 'rgba(255,60,60,.4)', 40); line(g, [[240, 620], [X, 620]], '#ff3030', 14); } cir(g, 520, 620, 56, '#fff', 13); cir(g, 520, 620, 32, '#e01b1b', 8); cir(g, 520, 620, 11 + 6 * Math.sin(t * 16), '#ffe14a', 0); line(g, [[520, 676], [520, 710]], INK, 20); tagT(g, 'లేజర్', 200, 510, null, null, '#fff', pk(t, 0.23), 64); tagT(g, 'గురి', 540, 510, null, null, '#fff', pk(t, 0.83), 64); }, items: [sayT('లేజర్ దారి చూపించింది!', 0, 5.5, 1.23, '#e01b1b')] });
+}

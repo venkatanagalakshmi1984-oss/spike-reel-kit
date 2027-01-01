@@ -1,0 +1,7 @@
+// So inside dams like this there are passages for that water to go out.
+import { Wd, art, at, cir, ez, lerp, line, look, personD, pk, sayT, sideT, tagT } from './sagar.js';
+export async function build({ dur = 4.8333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx pop 1.77 rush 2.57 ding 3.97
+  return art(stage, dur, { fg: (g, t) => { look(g, 690, 940, 1.35, () => { sideT(g, t, { m: null }); line(g, [[500, 1140], [890, 1140]], INK, 36); line(g, [[500, 1140], [890, 1140]], '#3aa0ea', 20); const k = pk(t, 1.47); at(g, 612, 1010, k, () => { g.beginPath(); g.moveTo(-46, 46); g.lineTo(-46, -10); g.arc(0, -10, 46, Math.PI, 0); g.lineTo(46, 46); g.closePath(); g.fillStyle = '#fff3cf'; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(); personD(g, 0, 42, 78, 'guy', 'h', 'down', { body: '#ff8a1a' }); }); const d = ez((t - 2.27) / .6); if (d > 0) { line(g, [[612, 1140], [612, lerp(1140, 1062, d)]], INK, 24); line(g, [[612, 1140], [612, lerp(1140, 1062, d)]], '#3aa0ea', 12); line(g, [[656, 1046], [lerp(656, 960, d), lerp(1046, 1078, d)]], INK, 30); line(g, [[656, 1046], [lerp(656, 960, d), lerp(1046, 1078, d)]], '#3aa0ea', 16); } if (d >= 1) for (let i = 0; i < 4; i++) { const q = (i / 4 + t) % 1; cir(g, lerp(660, 950, q), lerp(1046, 1076, q), 6, '#fff', 0); } }, 760); tagT(g, 'లోపల దారి', 290, 700, 400, 850, '#ffd23c', pk(t, 1.57), 64); tagT(g, 'నీళ్ళు బయటికి', 800, 1170, 930, 950, '#2f7fd0', pk(t, 2.87), 56); }, items: [sayT('డ్యామ్ లోపల దారులు!', 0, 5.5, 1.47, '#1f9d4d')] });
+}
