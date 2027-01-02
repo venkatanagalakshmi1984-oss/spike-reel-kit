@@ -93,6 +93,7 @@ win = int(.05 * SR); rms = np.sqrt(np.maximum(0, box_avg(vo ** 2, win)))
 sm = box_avg((rms > .01).astype(float), int(.25 * SR))
 db = lambda d: 10 ** (d / 20)
 mus = mus / (np.abs(mus).max() + 1e-9) * db(-14) * (1 - sm * (1 - db(-8)))
+sfx = sfx * (1 - sm * (1 - db(-E.get('sfxDuck', 0))))  # "sfxDuck": how many dB the effects go down while somebody speaks
 mix = vo + mus + sfx * db(-6); mix = mix / np.abs(mix).max() * db(-1.0)
 def wr(p, a):
     w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()

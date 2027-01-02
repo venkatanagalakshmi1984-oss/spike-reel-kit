@@ -1,0 +1,14 @@
+# Writes the small scene files and edit.json from the list of cut times. python3 jobs/60-pamban-story/plan.py
+import json, os
+J = os.path.dirname(os.path.abspath(__file__))
+S = [('a01_build', 0), ('a02_train', 3.0), ('a03_boat', 4.8), ('a04_hit', 7.1), ('a05_react', 8.5), ('a06_cut', 9.7), ('a07_wish', 12.75), ('a08_ready', 14.6), ('a09_heavy', 16.5), ('a10_slip', 18.65), ('a11_idea', 21.45), ('a12_towers', 23.25), ('a13_weight', 25.05), ('a14_balance', 26.85), ('a15_easy', 28.45), ('a16_under', 30.5), ('a17_floors', 31.6), ('a18_pass', 34.05), ('a19_gap', 35.5), ('a20_coming', 37.45), ('a21_signal', 39.1), ('a22_wait', 41.25), ('a23_salt', 43.25), ('a24_rust', 45.35), ('a25_zinc', 47.1), ('a26_paint', 49.1), ('a27_storm', 50.85), ('a28_sway', 52.6), ('a29_meter', 54.4), ('a30_flag', 56.1), ('a31_number', 57.3), ('a32_red', 58.75), ('a33_morning', 61.5), ('a34_name', 63.85), ('a35_friends', 66.0), ('a36_share', 67.5), ('a37_window', 70.0)]
+END = 72.1; fr = [round(t * 30) for _, t in S] + [round(END * 30)]; at = {n: fr[i] / 30 for i, (n, _) in enumerate(S)}
+shots = [{'file': n, 'dur': round((fr[i + 1] - fr[i]) / 30, 4), 'in': 'cut'} for i, (n, _) in enumerate(S)]
+for s in shots: open(f"{J}/shots/{s['file']}.js", 'w').write(f"import {{ make }} from './scenes.js';\nexport const build = async ({{ dur = {s['dur']} }} = {{}}) => make('{s['file']}', dur);\n")
+T = lambda n, *x: [round(at[n] + v, 2) for v in x]
+sfx = {'boom': T('a01_build', .4, .72, 1.1) + T('a04_hit', .1) + T('a09_heavy', .3) + T('a12_towers', .45, .85) + T('a13_weight', .62) + T('a14_balance', .5) + T('a21_signal', .42) + T('a27_storm', .2, 1.05) + T('a28_sway', .6) + T('a29_meter', .5, 1.3) + T('a31_number', 1.0) + T('a34_name', .42),
+  'whistle': T('a02_train', .1) + T('a20_coming', .25) + T('a37_window', .15), 'zap': T('a06_cut', .2, .5, .8, 1.1, 1.4, 1.7, 2.0, 2.3, 2.6), 'pop': T('a07_wish', .25, .37) + T('a17_floors', .3, .6, .9, 1.2, 1.5) + T('a23_salt', .1, .3, .5, .7, .9, 1.1) + T('a36_share', 1.35),
+  'ding': T('a11_idea', .75) + T('a21_signal', .95) + T('a26_paint', 1.3) + T('a32_red', 1.62) + T('a36_share', 1.85), 'rush': T('a03_boat', .3) + T('a12_towers', .3) + T('a18_pass', .1) + T('a23_salt', .1), 'rain': T('a27_storm', .1) + T('a28_sway', .1) + T('a29_meter', .1) + T('a30_flag', .05) + T('a31_number', .1) + T('a32_red', .1, 1.2), 'click': T('a24_rust', *[.1 + i * .14 for i in range(11)])}
+lines = [c for r in open(J + '/03-script-captions.txt', encoding='utf-8').read().splitlines() for c in r.split('|')]
+json.dump({'name': 'pamban-vanthena-telugu', 'fps': 30, 'music': {'bpm': 116, 'transpose': 0}, 'lufs': -15, 'sfxDuck': 7, 'lines': lines, 'sfx': sfx, 'shots': shots}, open(J + '/edit.json', 'w'), ensure_ascii=False, indent=1)
+print(len(shots), 'scenes,', round(sum(s['dur'] for s in shots), 2), 's')

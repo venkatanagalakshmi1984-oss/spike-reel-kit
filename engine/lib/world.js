@@ -13,7 +13,7 @@ import * as T from './tex.js';
 export const W = 1080, H = 1920;
 
 // ---------- renderer / post ----------
-export function makeStage({ night = false } = {}) {
+export function makeStage({ night = false, aoScale = 1 } = {}) { // aoScale .5 = ambient occlusion at half size: looks the same, renders about twice as fast
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -54,7 +54,7 @@ export function makeStage({ night = false } = {}) {
   // GTAO's depth/normal pre-pass ignores alphaTest, so 2D cards would show as dark rectangles: hide them for that pass.
   const aoRender = ao.render.bind(ao);
   ao.render = (...a) => { const hidden = []; scene.traverse(o => { if (o.userData.billboard && o.visible) { o.visible = false; hidden.push(o); } }); aoRender(...a); hidden.forEach(o => o.visible = true); };
-  if (!window.DBG?.noao) composer.addPass(ao);
+  if (!window.DBG?.noao) { composer.addPass(ao); if (aoScale !== 1) ao.setSize(Math.round(W * aoScale), Math.round(H * aoScale)); }
   const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), night ? 0.8 : 0.3, 0.45, night ? 1.2 : 1.6); if (!window.DBG?.nobloom) composer.addPass(bloom);
   const grade = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, sat: { value: night ? 1.05 : 1.12 }, vig: { value: 0.28 } },

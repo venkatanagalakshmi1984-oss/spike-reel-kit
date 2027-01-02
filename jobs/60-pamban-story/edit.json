@@ -1,0 +1,348 @@
+{
+ "name": "pamban-vanthena-telugu",
+ "fps": 30,
+ "music": {
+  "bpm": 116,
+  "transpose": 0
+ },
+ "lufs": -15,
+ "lines": [
+  "Meeru samudram meedha,",
+  "oka railu vanthena",
+  "kattaaru anukondi.",
+  "Railu haayigaa velthondhi.",
+  "Kaani okaroju,",
+  "oka oda vacchindhi...",
+  "kindha nunchi velladaaniki,",
+  "dhaare ledhu!",
+  "Andhuke meeru,",
+  "vanthena madhya mukkani",
+  "cut chesi,",
+  "lift laa paiki",
+  "lepaalanukunnaaru.",
+  "Kaani aa mukka baruvu...",
+  "aaru vandhala",
+  "aravai tannulu!",
+  "Chinna motor tho laagithe,",
+  "angulam koodaa",
+  "kadhalledhu.",
+  "Appudu meeko idea vacchindhi.",
+  "Rendu vaipulaa",
+  "towerlu katti,",
+  "dhaadhaapu anthe baruvuni,",
+  "atu vaipu velaadadheeshaaru.",
+  "Anthe!",
+  "Chinna motor thone,",
+  "aidhu nimishaallo,",
+  "vanthena aidhu anthasthula",
+  "paiki lechindhi.",
+  "Oda haayigaa vellipoyindhi.",
+  "Kaani vanthena",
+  "inkaa paine undhi...",
+  "atu nunchi railu",
+  "vacchesthondhi!",
+  "Andhuke, vanthena dhigedhaakaa,",
+  "signal erragaane",
+  "undelaa cheshaaru.",
+  "Tharvaatha,",
+  "samudram uppu gaali,",
+  "inumuni thineyadam",
+  "modhalupettindhi.",
+  "Andhuke, zinc pootha vesi,",
+  "paina special paint kottaaru.",
+  "Oka raathri, thufaanu!",
+  "Raile oogipoyentha gaali!",
+  "Andhuke,",
+  "gaalini koliche",
+  "oka machine pettaaru.",
+  "Gaali ekkuvaithe chaalu...",
+  "signal dhaananthata adhe,",
+  "erragaa maaripothundhi!",
+  "Ilaanti vanthena,",
+  "nijamgaane undhi.",
+  "Adhe, mana",
+  "Pamban vanthena!",
+  "Rameswaram veldhaam maamaa...",
+  "ani eppudoo ane",
+  "mee friend ki,",
+  "idhi pampandi.",
+  "Kitikee seatu maathram...",
+  "naadhe!"
+ ],
+ "sfx": {
+  "boom": [
+   0.4,
+   0.72,
+   1.1,
+   7.2,
+   16.8,
+   23.72,
+   24.12,
+   25.69,
+   27.37,
+   39.52,
+   51.07,
+   51.92,
+   53.2,
+   54.9,
+   55.7,
+   58.3,
+   64.29
+  ],
+  "whistle": [
+   3.1,
+   37.72,
+   70.15
+  ],
+  "zap": [
+   9.9,
+   10.2,
+   10.5,
+   10.8,
+   11.1,
+   11.4,
+   11.7,
+   12.0,
+   12.3
+  ],
+  "pop": [
+   12.98,
+   13.1,
+   31.9,
+   32.2,
+   32.5,
+   32.8,
+   33.1,
+   43.37,
+   43.57,
+   43.77,
+   43.97,
+   44.17,
+   44.37,
+   68.85
+  ],
+  "ding": [
+   22.22,
+   40.05,
+   50.4,
+   60.35,
+   69.35
+  ],
+  "rush": [
+   5.1,
+   23.57,
+   34.13,
+   43.37
+  ],
+  "rain": [
+   50.97,
+   52.7,
+   54.5,
+   56.15,
+   57.4,
+   58.83,
+   59.93
+  ],
+  "click": [
+   45.43,
+   45.57,
+   45.71,
+   45.85,
+   45.99,
+   46.13,
+   46.27,
+   46.41,
+   46.55,
+   46.69,
+   46.83
+  ]
+ },
+ "shots": [
+  {
+   "file": "a01_build",
+   "dur": 3.0,
+   "in": "cut"
+  },
+  {
+   "file": "a02_train",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "a03_boat",
+   "dur": 2.3,
+   "in": "cut"
+  },
+  {
+   "file": "a04_hit",
+   "dur": 1.4,
+   "in": "cut"
+  },
+  {
+   "file": "a05_react",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "a06_cut",
+   "dur": 3.0333,
+   "in": "cut"
+  },
+  {
+   "file": "a07_wish",
+   "dur": 1.8667,
+   "in": "cut"
+  },
+  {
+   "file": "a08_ready",
+   "dur": 1.9,
+   "in": "cut"
+  },
+  {
+   "file": "a09_heavy",
+   "dur": 2.1667,
+   "in": "cut"
+  },
+  {
+   "file": "a10_slip",
+   "dur": 2.8,
+   "in": "cut"
+  },
+  {
+   "file": "a11_idea",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "a12_towers",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "a13_weight",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "a14_balance",
+   "dur": 1.6,
+   "in": "cut"
+  },
+  {
+   "file": "a15_easy",
+   "dur": 2.0333,
+   "in": "cut"
+  },
+  {
+   "file": "a16_under",
+   "dur": 1.1,
+   "in": "cut"
+  },
+  {
+   "file": "a17_floors",
+   "dur": 2.4333,
+   "in": "cut"
+  },
+  {
+   "file": "a18_pass",
+   "dur": 1.4667,
+   "in": "cut"
+  },
+  {
+   "file": "a19_gap",
+   "dur": 1.9667,
+   "in": "cut"
+  },
+  {
+   "file": "a20_coming",
+   "dur": 1.6333,
+   "in": "cut"
+  },
+  {
+   "file": "a21_signal",
+   "dur": 2.1667,
+   "in": "cut"
+  },
+  {
+   "file": "a22_wait",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "a23_salt",
+   "dur": 2.0667,
+   "in": "cut"
+  },
+  {
+   "file": "a24_rust",
+   "dur": 1.7667,
+   "in": "cut"
+  },
+  {
+   "file": "a25_zinc",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "a26_paint",
+   "dur": 1.7667,
+   "in": "cut"
+  },
+  {
+   "file": "a27_storm",
+   "dur": 1.7333,
+   "in": "cut"
+  },
+  {
+   "file": "a28_sway",
+   "dur": 1.8,
+   "in": "cut"
+  },
+  {
+   "file": "a29_meter",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "a30_flag",
+   "dur": 1.2,
+   "in": "cut"
+  },
+  {
+   "file": "a31_number",
+   "dur": 1.4333,
+   "in": "cut"
+  },
+  {
+   "file": "a32_red",
+   "dur": 2.7667,
+   "in": "cut"
+  },
+  {
+   "file": "a33_morning",
+   "dur": 2.3667,
+   "in": "cut"
+  },
+  {
+   "file": "a34_name",
+   "dur": 2.1333,
+   "in": "cut"
+  },
+  {
+   "file": "a35_friends",
+   "dur": 1.5,
+   "in": "cut"
+  },
+  {
+   "file": "a36_share",
+   "dur": 2.5,
+   "in": "cut"
+  },
+  {
+   "file": "a37_window",
+   "dur": 2.1,
+   "in": "cut"
+  }
+ ],
+ "sfxDuck": 7
+}

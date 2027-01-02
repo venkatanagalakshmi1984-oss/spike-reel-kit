@@ -143,7 +143,7 @@ export function person(opts = {}) {
   const g = new THREE.Group(), body = new THREE.Group(); body.scale.setScalar(o.size); g.add(body);
   const skin = std({ color: o.skin }), cloth = () => std({ vertexColors: true, roughness: .74 });
   const SK = C(o.skin), TP = C(o.top), BT = C(o.bottomColor), W = o.wide, skirt = ['saree', 'dhoti', 'lungi'].includes(o.bottom), bare = skirt || o.bottom === 'shorts';
-  const torso = new Loft(13, 24, cloth()), arms = [1, -1].map(() => new Loft(LIMB, 14, cloth())), legs = [1, -1].map(() => new Loft(LIMB, 16, cloth())); body.add(torso.mesh, ...arms.map(a => a.mesh), ...legs.map(a => a.mesh));
+  const torso = new Loft(o.bottom === 'saree' ? 14 : 13, 24, cloth()), arms = [1, -1].map(() => new Loft(LIMB, 14, cloth())), legs = [1, -1].map(() => new Loft(LIMB, 16, cloth())); body.add(torso.mesh, ...arms.map(a => a.mesh), ...legs.map(a => a.mesh));
   const head = makeHead(o), neck = new Loft(3, 14, cloth()), hands = [1, -1].map(s => makeHand(skin, s)), feet = [1, -1].map(() => makeFoot(o, skin)), chest = new THREE.Group(); body.add(head, neck.mesh, ...hands, ...feet, chest);
   const sk = skirt ? new Loft(11, 30, o.bottom === 'lungi' ? std({ map: checks(o.bottomColor, o.check || '#ffffff'), roughness: .8 }) : cloth()) : null; if (sk) body.add(sk.mesh);
   // things worn on the chest
@@ -163,7 +163,7 @@ export function person(opts = {}) {
   }
   if (o.towel) { const m = std({ color: o.towel, roughness: .9 }); const p = new THREE.CatmullRomCurve3([V(.1, -.3, .15), V(.115, -.12, .15), V(.11, .03, .09), V(.1, .06, -.02), V(.11, 0, -.12), V(.1, -.2, -.145)]); const t = new THREE.Mesh(new THREE.TubeGeometry(p, 30, .03, 8), m); t.castShadow = true; chest.add(t); }
 
-  if (o.legs === false) for (const q of [...legs.map(a => a.mesh), ...feet]) q.visible = false; // standing behind something: no feet poking through it
+  if (o.legs === false) for (const q of [...legs.map(a => a.mesh), ...feet, ...(sk ? [sk.mesh] : [])]) q.visible = false; // standing behind something: no feet poking through it
   const api = { g, head, hands, feet, o, chest };
   const E = new THREE.Euler(), Q1 = new THREE.Quaternion(), Qp = new THREE.Quaternion(), Qc = new THREE.Quaternion(), Qh = new THREE.Quaternion(), tmp = new THREE.Matrix4();
   api.pose = (P, f = {}) => {
@@ -173,7 +173,7 @@ export function person(opts = {}) {
     // torso
     const at = k => hip.clone().multiplyScalar((1 - k) * (1 - k)).addScaledVector(mid, 2 * k * (1 - k)).addScaledVector(ch, k * k), R = [], lowC = o.bottom === 'saree' ? SK : TP;
     const ring = (k, rx, rz, col, dy = 0) => R.push({ c: at(Math.max(0, Math.min(1, k))).addScaledVector(up1, dy), x: px.clone().lerp(ax, k).normalize(), y: pz.clone().lerp(az, k).normalize(), rx: rx * W, ry: rz * (.6 + .4 * W), col });
-    ring(0, .01, .01, BT, -.12); ring(0, .125, .1, BT, -.1); ring(0, .158, .122, BT, -.05); ring(0, .176, .138, lowC, -.055); ring(.2, .155, .121, lowC); ring(.42, o.bottom === 'saree' ? .135 : .15, .117, lowC); if (o.bottom === 'saree') R[R.length - 1].col = TP; ring(.7, .17, .127, TP); ring(.9, .186, .124, TP); ring(1, .202, .108, TP, .022); ring(1, .158, .092, TP, .056); ring(1, .112, .08, TP, .074); ring(1, .072, .066, TP, .088); ring(1, .01, .01, TP, .09);
+    ring(0, .01, .01, BT, -.12); ring(0, .125, .1, BT, -.1); ring(0, .158, .122, BT, -.05); ring(0, .176, .138, lowC, -.055); ring(.2, .155, .121, lowC); if (o.bottom === 'saree') ring(.4, .136, .117, SK); ring(.41, o.bottom === 'saree' ? .142 : .15, .119, TP); ring(.7, .17, .127, TP); ring(.9, .186, .124, TP); ring(1, .202, .108, TP, .022); ring(1, .158, .092, TP, .056); ring(1, .112, .08, TP, .074); ring(1, .072, .066, TP, .088); ring(1, .01, .01, TP, .09);
     torso.set(R); chest.position.copy(ch); chest.quaternion.copy(Qc);
     // head
     const [hy = 0, hp = 0, hr = 0] = P.head || []; Qh.copy(Qc).slerp(Q1.identity(), .45).multiply(Q1.setFromEuler(E.set(hp, hy, hr, 'YXZ'))); const nb = ch.clone().addScaledVector(up1, .055), hc = ch.clone().addScaledVector(up1, .1).add(V(0, .175, .018).applyQuaternion(Qh)); head.position.copy(hc); head.quaternion.copy(Qh); head.scale.setScalar(1.1);
@@ -201,7 +201,7 @@ export function person(opts = {}) {
     });
     if (sk) { // skirt: waist to hem, wide enough for both feet
       const lo = o.bottom === 'saree' ? .035 : o.bottom === 'dhoti' ? .3 : .2, m = F[0].clone().add(F[1]).multiplyScalar(.5), sx = Math.abs(F[0].x - F[1].x) / 2, sz = Math.abs(F[0].z - F[1].z) / 2, S = [], bd = C(o.border || o.bottomColor), kn = hip.clone().lerp(m, .5); kn.z += Math.max(0, .84 - hip.distanceTo(m)) * 1.1;
-      for (let i = 0; i < 11; i++) { const k = Math.min(1, i / 9), y = lerp(hip.y + .035, m.y - .075 + lo, k), c = k < .5 ? hip.clone().lerp(kn, k * 2) : kn.clone().lerp(m, k * 2 - 1); c.y = y; const fl = .165 * W + .03 * k; S.push({ c, x: V(1), y: V(0, 0, -1), rx: Math.max(fl, sx + .075) * (i === 10 ? .9 : 1), ry: Math.max(.132 + .035 * k, sz * k + .095), col: i >= 9 ? bd : BT }); }
+      for (let i = 0; i < 11; i++) { const k = Math.min(1, i / 9), y = lerp(hip.y + .035, m.y - .075 + lo, k), c = k < .5 ? hip.clone().lerp(kn, k * 2) : kn.clone().lerp(m, k * 2 - 1); c.y = y; const fl = .165 * W + .03 * k; S.push({ c, x: V(1), y: V(0, 0, -1), rx: Math.max(fl, sx + .075) * (i === 10 ? .9 : 1), ry: Math.max(.132 + .035 * k, sz * k + .118), col: i >= 9 ? bd : BT }); }
       if (o.bottom !== 'lungi') { S[8].c.y = S[9].c.y + .055; S[8].col = bd; S[7].c.y = S[9].c.y + .057; } sk.set(S);
     }
     return api;
@@ -245,5 +245,7 @@ export const LOOK = {
   tatayya: { hair: 'bald', hairColor: '#b9b6b0', top: '#f6f2e6', sleeve: .4, bottom: 'lungi', bottomColor: '#2f6fd0', moustache: 1, towel: '#e04a3a', size: .93, skin: '#8f5a39' },
   captain: { hat: 'captain', top: '#f4f4ee', bottomColor: '#f0efe6', moustache: 1, wide: 1.14, buttons: '#d9a520', shoes: '#20242e', skin: '#8d5838' },
   babai: { top: '#1f9aa0', sleeve: .4, bottom: 'dhoti', bottomColor: '#f6f3ea', border: '#d8231f', moustache: 1, wide: 1.1 },
+  ravi: { top: '#2b5fd6', bottomColor: '#2a2f3c' },                                                                        // the two friends of the last lines
+  seenu: { top: '#16a59b', bottomColor: '#4b3728', skin: '#8f5a39', glasses: 1 },
   officer: { top: '#a8cdec', bottomColor: '#20283a', glasses: 1, shoes: '#1a1a1a' }
 };
