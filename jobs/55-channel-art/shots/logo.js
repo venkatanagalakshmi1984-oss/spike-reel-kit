@@ -1,9 +1,16 @@
-// Channel picture: the little girl with the missing tooth in front of a bright sun.
-import { THREE, Wd, show, canvasTex, noAO } from './gg.js';
-export async function build({ dur = 1 } = {}) {
-  const stage = Wd.makeStage({ night: false }); noAO(stage); stage.hemi.intensity = 2.3; stage.renderer.toneMappingExposure = 1.05;
-  const t = canvasTex(1200, 1200, (g, W, H) => { const q = g.createRadialGradient(600, 600, 60, 600, 600, 800); q.addColorStop(0, '#ffb000'); q.addColorStop(.5, '#ff7a00'); q.addColorStop(1, '#c81e00'); g.fillStyle = q; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,196,0,.55)'; for (let i = 0; i < 14; i++) { const k = i * Math.PI / 7; g.beginPath(); g.moveTo(600, 600); g.lineTo(600 + Math.cos(k) * 1400, 600 + Math.sin(k) * 1400); g.lineTo(600 + Math.cos(k + .22) * 1400, 600 + Math.sin(k + .22) * 1400); g.closePath(); g.fill(); } });
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ map: t, fog: false })); p.position.set(0, 2.2, -3); p.userData.billboard = true; stage.scene.add(p);
-  const k = { pos: [0, 2.2, 6], look: [0, 2.2, 0], fov: 22.5 };
-  return show(stage, dur, { set: 'none', keys: [{ t: 0, ...k }, { t: 1, ...k }], who: [['chinni', 0, 3.6, 'happy none grin m:tooth+blush', { z: .6, y: -.38, bob: .001 }]] });
+// Channel picture, 1600 x 1600, same flat bright style as the banner. YouTube shows it round, so everything stays inside the circle.
+// buildLogo(name on or off): logo.js = face only, logo-name.js = with the name.
+import { WHO, expr, poly, cir, line, rr, ell } from './gg.js';
+const INK = '#1c1612';
+const big = async (who, e, k = 5) => { const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${480 * k}" height="${800 * k}" viewBox="-240 -170 480 800">${window.char(window.DRESS({ ...WHO[who], ...expr(e) }))}</svg>`; const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await i.decode(); return i; };
+export async function buildLogo(withName) {
+  const S = 1600, c = document.createElement('canvas'); c.width = c.height = S; c.style.cssText = 'position:absolute;left:0;top:0;z-index:5'; document.body.append(c); const g = c.getContext('2d'); g.lineJoin = g.lineCap = 'round'; g.imageSmoothingQuality = 'high'; await document.fonts.load('800 90px "Baloo Tammudu 2"', 'బొమ్మల పల్లె');
+  let q = g.createLinearGradient(0, 0, 0, 1250); q.addColorStop(0, '#0f86ee'); q.addColorStop(.55, '#4cbcff'); q.addColorStop(1, '#c9f0ff'); g.fillStyle = q; g.fillRect(0, 0, S, S); const CY = withName ? 740 : 800; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(800, CY); g.lineTo(800 + Math.cos(a) * 1700, CY + Math.sin(a) * 1700); g.lineTo(800 + Math.cos(a + .2) * 1700, CY + Math.sin(a + .2) * 1700); g.fill(); }
+  const hill = (x, y, a, b, k) => ell(g, x, y, a, b, k, 0); hill(260, 1420, 900, 330, '#a8dd6a'); hill(1380, 1430, 900, 320, '#93d156'); hill(800, 1640, 1300, 380, '#5fb233');
+  // the girl as a sticker: white edge, then the picture
+  const im = await big('chinni', 'happy none grin m:tooth+blush'), h = withName ? 2780 : 3000, w = h * .6, hx = 800, hy = withName ? 655 : 745, x = hx - w / 2, y = hy - h * 170 / 800, cut = withName ? 1230 : S; const m = document.createElement('canvas'); m.width = m.height = S; const k = m.getContext('2d'); k.save(); k.beginPath(); k.rect(0, 0, S, cut); k.clip(); k.drawImage(im, x, y, w, h); k.restore(); const wh = document.createElement('canvas'); wh.width = wh.height = S; const o = wh.getContext('2d'); o.drawImage(m, 0, 0); o.globalCompositeOperation = 'source-in'; o.fillStyle = '#ffffff'; o.fillRect(0, 0, S, S);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowOffsetY = 22; g.shadowBlur = 12; g.drawImage(wh, 0, 0); g.restore(); for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30; g.drawImage(wh, Math.cos(a) * 30, Math.sin(a) * 30); } g.drawImage(m, 0, 0);
+  if (withName) { const name = 'బొమ్మల పల్లె'; let px = 420; do { px -= 2; g.font = `800 ${px}px "Baloo Tammudu 2"`; } while (g.measureText(name).width > 1150); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const t = g.measureText(name), top = 1108, by = top + t.actualBoundingBoxAscent; q = g.createLinearGradient(0, top, 0, by + t.actualBoundingBoxDescent); q.addColorStop(0, '#fff04a'); q.addColorStop(.55, '#ffc400'); q.addColorStop(1, '#ff8a00'); g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowOffsetY = 18; g.lineWidth = 98; g.strokeStyle = '#ffffff'; g.strokeText(name, 800, by); g.restore(); g.lineWidth = 58; g.strokeStyle = '#a3122a'; g.strokeText(name, 800, by); g.fillStyle = q; g.fillText(name, 800, by); }
+  return { duration: 1, update() {}, stage: { render() {}, renderer: { getContext: () => ({ finish() {} }) } } };
 }
+export const build = () => buildLogo(false);

@@ -4,7 +4,15 @@
   "w": 1600,
   "h": 1600,
   "t": 0,
-  "out": "jobs/55-channel-art/art/1-logo-800.png",
+  "out": "jobs/55-channel-art/art/1-logo-face-800.png",
+  "out_w": 800
+ },
+ {
+  "shot": "jobs/55-channel-art/shots/logo-name",
+  "w": 1600,
+  "h": 1600,
+  "t": 0,
+  "out": "jobs/55-channel-art/art/1-logo-name-800.png",
   "out_w": 800
  },
  {
