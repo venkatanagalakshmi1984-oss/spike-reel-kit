@@ -1,5 +1,5 @@
 # 55: How coal is taken out from deep under Singareni (Telugu, 90 s)
-Status: owner's recording received (2 January 2027); video being made.
+Status: owner's recording received (2 January 2027); video finished.
 
 Facts checked: Singareni's Adriyala longwall mine works about 375 m down (planned range about 300 m and deeper), so 350 m is about 110 floors of 3.2 m. Each powered roof support there is rated 1,152 tonnes. About 40,000 employees, about half of them underground. Coal gives off methane, which fans carry away; steel roof bolts tie rock layers together; in longwall mining the roof behind the supports is allowed to fall, which takes load off the working side; the supports move forward after the cutting machine.
 Limits: this is the longwall method; not every Singareni mine is this deep or uses these machines (said in the description).
