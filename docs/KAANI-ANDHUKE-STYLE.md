@@ -55,6 +55,9 @@ Rules for the table: every problem is true, can be shown without words, and make
 3. `shots/set.js` for the place and the object, then one small file per scene (copy the sample). People and poses: `node engine/render.mjs people --stills 0.3,1.5,2.5` shows them all.
 4. Stills of every scene, look at each one, fix, look again. Then `tools/build_audio.py`, `tools/render_all.sh`, `tools/render_job.mjs --assemble`.
 
+**Second model: `jobs/61-singareni-story/`** for anything under the ground: `set.js` is a village with the ground cut open in front, parts that can be dug away (`P.mine({ dig, shaft, face })`),
+a roof that sags (`P.roof`), headlamps, darkness, and things with faces (gas, steel supports, coal). No children in dangerous work places.
+
 **Model job: `jobs/60-pamban-story/`** (37 scenes, 72 s). All scenes in one file `shots/scenes.js`, the cut times and sounds in `plan.py`.
 Lessons from it: use `makeStage({ aoScale: .5 })` (renders 1.6 times faster, same look; about 25 minutes for 72 s, and 4 more for the join); `"sfxDuck": 7` keeps the voice clear;
 look at a strip of 8 frames of every finished scene, because captions over a face and things flying past the lens do not show in one still.
