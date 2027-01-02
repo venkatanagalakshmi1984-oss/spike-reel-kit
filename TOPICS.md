@@ -53,6 +53,9 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [ ] 50. How the Kailasa temple at Ellora was carved from one hill, top down (jobs/57-ellora-kailasa, script ready, waiting for the recording)
 - [ ] 51. How the heavy top stone was raised onto the Thanjavur temple (jobs/58-thanjavur-temple, script ready, waiting for the recording)
 - [ ] 52. How giant windmills are put up in the middle of the sea (jobs/59-sea-windmill, script ready, waiting for the recording)
+- [ ] 53. What happens when the tank under a petrol pump leaks (jobs/60-petrol-tank-leak, 60 s trial, script ready, waiting for the recording)
+- [ ] 54. How petrol goes from the tanker lorry into the tank under the ground (jobs/61-petrol-unloading, 60 s trial, script ready, waiting for the recording)
+- [ ] 55. How the giant tank is put under a petrol pump (jobs/62-petrol-tank-pit, 60 s trial, script ready, waiting for the recording)
 
 ## The user's own ideas (made first when they send one)
 - [x] How Dubai was built (jobs/06-dubai, the user liked it: copy this style)
