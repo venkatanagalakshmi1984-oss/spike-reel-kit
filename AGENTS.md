@@ -5,6 +5,9 @@ nameless game-engine city, flat 2D stickman cards lit by the 3D scene, and a pun
 counter-intuitive idea. Everything is made with code in this folder: no Blender, no downloaded 3D models, no stock audio.
 Full style reference: `docs/STYLE-GUIDE.md` (read sections 1-7 before writing any script or shot).
 
+**Default style since 2 January 2027 (the owner's choice): `docs/KAANI-ANDHUKE-STYLE.md`**, a problem-and-fix story with round 3D people. Where it differs from
+the Spike Effect rules below (beat map, flat stickman cards, captions, share line at the end), that file wins. Use the Spike Effect style only when asked for it.
+
 Follow the steps in order. Do not skip the questions. Ask them one at a time and wait for each answer.
 
 ---

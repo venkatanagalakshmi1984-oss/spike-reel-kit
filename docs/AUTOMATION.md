@@ -18,6 +18,11 @@ voice of the cooker video (`jobs/04`). What Dubai does well: a story from start 
 characters with feelings (even the sun and the concrete), short scenes (about 2.2 s each), and Taatayya getting it wrong at the end.
 About 90 s, 15 to 17 lines, about 40 scenes.
 
+## New default style: "kaani / andhuke" (the owner asked for it on 2 January 2027)
+The owner sent a reference reel and asked that every topic be given with that concept. **Read `docs/KAANI-ANDHUKE-STYLE.md` before any new script or picture.**
+Round 3D people instead of flat cards, one place from start to finish, problem ("కానీ") then the part that fixes it ("అందుకే") five times, 45 to 50 s.
+Where it differs from the notes below (length, like/subscribe line, first line, caption style), the new file wins. Jobs 55 to 59 were written before it: ask the owner before rewriting them.
+
 ## Clearer videos (since 30 December 2026, the owner asked for more views, more subscribers and easier explanations)
 - **Topics:** big constructions and hidden things under the ground or the sea do best on this channel. Small machines and gadgets do worst. Pick topics from the first group.
 - **First line:** a strong question about the topic itself, with a surprising fact. Never start with a family story: viewers leave before the question comes.

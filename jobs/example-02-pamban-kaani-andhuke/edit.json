@@ -1,0 +1,189 @@
+{
+ "name": "pamban-kaani-andhuke-sample",
+ "fps": 30,
+ "music": {
+  "bpm": 118,
+  "transpose": 2
+ },
+ "lufs": -16,
+ "lines": [
+  [
+   0.15,
+   1.35,
+   "Meeru samudram meedha,"
+  ],
+  [
+   1.4,
+   3.15,
+   "oka railu vanthena kadathaaru!"
+  ],
+  [
+   3.4,
+   4.5,
+   "Kaani oda vasthe..."
+  ],
+  [
+   4.6,
+   5.9,
+   "kindha nunchi velladaaniki"
+  ],
+  [
+   5.95,
+   7.1,
+   "dhaare ledhu!"
+  ],
+  [
+   7.4,
+   8.0,
+   "Andhuke,"
+  ],
+  [
+   8.05,
+   9.3,
+   "madhya mukkani cut chesi,"
+  ],
+  [
+   9.5,
+   11.2,
+   "lift laa paiki leputhaaru!"
+  ],
+  [
+   11.5,
+   12.6,
+   "Kaani dhaani baruvu..."
+  ],
+  [
+   12.65,
+   14.0,
+   "aaru vandhala aravai tannulu!"
+  ],
+  [
+   14.2,
+   15.9,
+   "Chinna motor ki kadhaladhu!"
+  ],
+  [
+   16.2,
+   16.8,
+   "Andhuke,"
+  ],
+  [
+   16.85,
+   17.95,
+   "rendu vaipulaa"
+  ],
+  [
+   18.05,
+   19.9,
+   "anthe baruvu velaadadheesthaaru!"
+  ],
+  [
+   20.2,
+   21.9,
+   "Ippudu chinna motor chaalu!"
+  ],
+  [
+   22.1,
+   23.2,
+   "Aidhu nimishaallo,"
+  ],
+  [
+   23.25,
+   24.9,
+   "aidhu anthasthula paiki!"
+  ]
+ ],
+ "sfx": {
+  "boom": [
+   0.42,
+   1.9,
+   4.55,
+   9.1,
+   9.35,
+   13.45,
+   15.45,
+   16.85,
+   18.55
+  ],
+  "whistle": [
+   1.75
+  ],
+  "zap": [
+   7.45,
+   7.7,
+   7.95,
+   8.2,
+   8.45
+  ],
+  "pop": [
+   10.1,
+   10.25,
+   12.45,
+   22.5,
+   22.8,
+   23.05,
+   23.35,
+   23.7
+  ],
+  "ding": [
+   11.2,
+   19.0,
+   24.3
+  ],
+  "rush": [
+   9.05
+  ]
+ },
+ "shots": [
+  {
+   "file": "s1_hook",
+   "dur": 3.3,
+   "in": "cut"
+  },
+  {
+   "file": "s2_stuck",
+   "dur": 2.3,
+   "in": "cut"
+  },
+  {
+   "file": "s3_react",
+   "dur": 1.7,
+   "in": "cut"
+  },
+  {
+   "file": "s4_cut",
+   "dur": 4.1,
+   "in": "cut"
+  },
+  {
+   "file": "s5_heavy",
+   "dur": 2.7,
+   "in": "cut"
+  },
+  {
+   "file": "s6_slip",
+   "dur": 2.0,
+   "in": "cut"
+  },
+  {
+   "file": "s7_weight",
+   "dur": 1.9,
+   "in": "cut"
+  },
+  {
+   "file": "s8_balance",
+   "dur": 2.1,
+   "in": "cut"
+  },
+  {
+   "file": "s9_easy",
+   "dur": 1.9,
+   "in": "cut"
+  },
+  {
+   "file": "s10_up",
+   "dur": 3.1,
+   "in": "cut"
+  }
+ ]
+}

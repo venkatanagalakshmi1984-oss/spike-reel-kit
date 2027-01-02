@@ -14,7 +14,15 @@ cuts = [starts[i] + (D / 2 if s.get('in') == 'dissolve' else 0) for i, s in enum
 
 # ---- captions ----
 caps = []
-for s, e, ch in E['phrases']:
+# "lines" (docs/KAANI-ANDHUKE-STYLE.md): whole lines with the spoken word in gold. Either [start, end, line] or just "line" (then the times come from words.json).
+if 'lines' in E:
+    wt = json.load(open(os.path.join(J, 'words.json'))) if any(isinstance(l, str) for l in E['lines']) else None; k = 0
+    for l in E['lines']:
+        ws = (l if wt else l[2]).split(' ')
+        if wt: t0 = [wt[k + i][1] for i in range(len(ws))] + [wt[k + len(ws) - 1][2]]; k += len(ws)
+        else: c = np.cumsum([0] + [len(x) + 1.5 for x in ws]); t0 = list(l[0] + c / c[-1] * (l[1] - l[0]))
+        caps += [[round(float(t0[i]), 3), round(float(t0[i + 1]), 3), ' '.join(ws), i] for i in range(len(ws))]
+for s, e, ch in E.get('phrases', []):
     w = np.array([len(c.replace(' ', '')) + 2 for c in ch], float); w = w / w.sum() * (e - s); x = s
     for c, d in zip(ch, w): caps.append([round(x, 3), round(x + d, 3), c]); x += d
 for i in range(len(caps) - 1):
@@ -77,7 +85,8 @@ def rd(p):
     w = wave.open(p); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
     if w.getnchannels() > 1: a = a.reshape(-1, w.getnchannels()).mean(1)
     return a
-vo = np.zeros(n); v = rd(os.path.join(J, 'audio', 'vo.wav')); vo[:min(n, len(v))] = v[:n]
+vo = np.zeros(n); vp = os.path.join(J, 'audio', 'vo.wav'); v = rd(vp) if os.path.exists(vp) else np.zeros(1); vo[:min(n, len(v))] = v[:n]
+if not os.path.exists(vp): print('NO VOICE FILE: this mix has only music and sound effects')
 def box_avg(a, w):  # moving average via running sum (same as np.convolve(a, ones(w)/w, 'same'), far faster)
     c = np.concatenate([[0], np.cumsum(np.pad(a, (w // 2, w - 1 - w // 2)))]); return (c[w:] - c[:-w]) / w
 win = int(.05 * SR); rms = np.sqrt(np.maximum(0, box_avg(vo ** 2, win)))

@@ -5,6 +5,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #cap{position:absolute;left:40px;right:40px;top:1290px;text-align:center;font:900 92px/1.1 Montserrat,sans-serif;color:#fff;
  -webkit-text-stroke:13px #000;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.55);letter-spacing:-1px;white-space:nowrap}
+#cap.line{top:1450px;font:800 62px/1.15 Montserrat,sans-serif;-webkit-text-stroke:9px rgba(0,0,0,.8);text-shadow:0 5px 8px rgba(0,0,0,.6)} #cap.line b{font-weight:800;color:#ffc83a}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script src="/kit.js"></script>
@@ -24,6 +25,9 @@ window.renderFrame = async (t) => {
   api.update(t);
   const gt = Q.get('caps') ? t + offset : t;
   const w = caps.filter(c => gt >= c[0] && gt < c[1]).pop();
+  // [start, end, text] = big 1-2 word caption; [start, end, line, i] = whole line with word i in gold
+  cap.className = w && w.length > 3 ? 'line' : '';
+  if (w && w.length > 3) { cap.replaceChildren(...w[2].split(' ').flatMap((x, i) => { const e = document.createElement(i === w[3] ? 'b' : 'span'); e.textContent = x; return [e, ' ']; })); cap.style.fontSize = w[2].length > 26 ? Math.floor(62 * 26 / w[2].length) + 'px' : ''; api.stage.render(); api.stage.renderer.getContext().finish(); return true; }
   cap.textContent = w ? w[2] : '';
   cap.style.fontSize = w && w[2].length > 19 ? Math.floor(92 * 19 / w[2].length) + 'px' : '';   // long words shrink to stay on screen
   api.stage.render(); api.stage.renderer.getContext().finish();
