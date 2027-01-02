@@ -1,0 +1,7 @@
+// At last the coal comes up on a belt.
+import { Wd, art, cir, cloudT, coalT, coalW, layT, lerp, line, pk, sayT, skyT, tagT } from './coal.js';
+export async function build({ dur = 2.5 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx rush 0.87 pop 1.37
+  return art(stage, dur, { bg: g => { skyT(g, 640, '#4fb0f2', '#fff3cf'); cloudT(g, 200, 430, .9); layT(g, 0, 640, 1080, 1180, 5, 1); coalW(g, 0, 1100, 1080, 1300, 4); layT(g, 0, 1300, 1080, 1960, 4, 3); g.fillStyle = '#6fb75f'; g.fillRect(0, 630, 1080, 24); line(g, [[0, 652], [1080, 652]], INK, 10); line(g, [[0, 1100], [1080, 1100]], INK, 10); line(g, [[0, 1300], [1080, 1300]], INK, 10); line(g, [[-60, 1230], [930, 560]], INK, 250); line(g, [[-60, 1230], [930, 560]], '#4a3f33', 224); g.fillStyle = '#4fb0f2'; g.globalAlpha = 0; g.globalAlpha = 1; }, fg: (g, t) => { const A = [-80, 1290], B = [850, 660]; line(g, [A, B], INK, 52); line(g, [A, B], '#59636b', 28); for (let i = 0; i < 9; i++) { const u = (i / 9 + .05) % 1; cir(g, lerp(A[0], B[0], u), lerp(A[1], B[1], u) + 30, 22, ST3(), 9); } function ST3() { return '#c9d2da'; } for (let i = 0; i < 9; i++) { const u = (i / 9 + t * .32) % 1; coalT(g, lerp(A[0], B[0], u), lerp(A[1], B[1], u) - 62, 52, i % 3 ? null : 'h'); } coalT(g, 960, 610, 58); coalT(g, 880, 620, 46); coalT(g, 1030, 630, 50); coalT(g, 950, 530, 50, 'h'); tagT(g, 'బెల్ట్', 760, 960, 520, 890, '#fff', pk(t, 1.27), 74); }, items: [sayT('బొగ్గు పైకి వస్తుంది!', 0, 5.5, 1.07, '#2f7fd0')] });
+}

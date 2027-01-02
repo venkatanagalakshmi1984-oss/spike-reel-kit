@@ -48,7 +48,7 @@ Five videos a day. When 5 or fewer topics have no script yet, ask for the next l
 - [x] 45. How the Atal Tunnel was dug through a snow mountain (jobs/52-atal-tunnel, 89.9 s)
 - [x] 46. Where the waste water of our homes goes (jobs/53-drainage-water, 90.3 s)
 - [x] 47. How the Nagarjuna Sagar dam holds back so much water (jobs/54-nagarjuna-sagar, 90.6 s)
-- [ ] 48. How coal is taken out from deep under Singareni (jobs/55-singareni-coal, script ready, waiting for the recording)
+- [ ] 48. How coal is taken out from deep under Singareni (jobs/55-singareni-coal, recording received, video being made)
 - [ ] 49. How the Pamban railway bridge lifts itself for ships (jobs/56-pamban-bridge, script ready, waiting for the recording)
 - [ ] 50. How the Kailasa temple at Ellora was carved from one hill, top down (jobs/57-ellora-kailasa, script ready, waiting for the recording)
 - [ ] 51. How the heavy top stone was raised onto the Thanjavur temple (jobs/58-thanjavur-temple, script ready, waiting for the recording)

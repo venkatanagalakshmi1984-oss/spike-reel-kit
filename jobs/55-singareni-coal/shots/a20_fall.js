@@ -1,0 +1,7 @@
+// If you dig below, a layer breaks off and falls!
+import { FY, LAY, RY, Wd, art, boom, clamp01, coalW, dustT, ez, faceT, layT, lerp, line, rr, sayT } from './coal.js';
+export async function build({ dur = 2.3333 } = {}) {
+  const stage = Wd.makeStage({ night: false }); const { scene } = stage;
+  // fx rush 0.33 pop 1.13 boom 1.83
+  return art(stage, dur, { fg: (g, t) => { layT(g, 0, -40, 1080, 480, 4, 0); coalW(g, 0, RY, 1080, FY, 3); const k = ez((t - 0.13) / .9), L = lerp(540, 150, k), R = lerp(540, 930, k), q = clamp01((t - 1.45) / .38), y = 480 + (t > 1.03 ? 14 + 5 * Math.sin(t * 50) * (q > 0 ? 0 : 1) : 0) + q * q * (FY - RY - 14), dr = t > 1.03; if (k > 0) { g.fillStyle = '#6a5a46'; g.fillRect(L, RY, R - L, FY - RY); } if (dr) { g.fillStyle = '#1c1612'; g.fillRect(L, 476, R - L, 126); } for (const [a, b, Y] of dr ? [[0, L, 480], [R, 1080, 480], [L + 8, R - 8, y]] : [[0, 1080, 480]]) { g.fillStyle = LAY[4]; g.fillRect(a, Y, b - a, 120); rr(g, a, Y, b - a, 120, 4, null, INK, 13); } layT(g, 0, FY, 1080, 1960, 5, 2); g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, FY, 1080, 810); line(g, [[0, FY], [1080, FY]], INK, 14); if (k > 0) { line(g, [[L, RY], [L, FY]], INK, 13); line(g, [[R, RY], [R, FY]], INK, 13); } faceT(g, 540, (dr ? y : 480) + 58, 50, dr ? 'o' : '-'); dustT(g, 540, FY - 20, (t - 1.81) / .8, 420); }, items: [sayT('కింద తవ్వితే...', 0, 5.5, 0.11, '#2f7fd0', { hide: 1.03 }), sayT('పొర ఊడి పడుతుంది!', 0, 5.5, 1.07, '#e01b1b')], shake: [[1.83, .14]] });
+}
