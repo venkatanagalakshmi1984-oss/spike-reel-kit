@@ -46,7 +46,9 @@ Rules for the table: every problem is true, can be shown without words, and make
 - Light music, and a sound for every physical thing (`boom` when a part lands, `zap` for cutting, `pop` for signs, `whistle`, `ding` when it works).
 
 ## 5. Steps
-1. Table (section 1), facts checked. Then `02-script-telugu.txt` and `03-script-captions.txt`. Send the script to the owner for the recording.
+1. Table (section 1), facts checked, then `02-script-telugu.txt`. **First give the owner only the concept and the script, in the chat, written in Telugu**
+   (the owner asked for this on 2 January 2027): the idea in two or three lines, the problem-and-fix table, the full script. No pictures, no test video,
+   no English and no technical notes at this point. Start the pictures only after the owner says the script is fine. Then `03-script-captions.txt`.
 2. Recording arrives: word times as in `docs/AUTOMATION.md` steps 3 and 4. Put the caption lines in `edit.json` as `"lines": ["...", "..."]`, same words, same order.
 3. `shots/set.js` for the place and the object, then one small file per scene (copy the sample). People and poses: `node engine/render.mjs people --stills 0.3,1.5,2.5` shows them all.
 4. Stills of every scene, look at each one, fix, look again. Then `tools/build_audio.py`, `tools/render_all.sh`, `tools/render_job.mjs --assemble`.
