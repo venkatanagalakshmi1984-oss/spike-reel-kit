@@ -21,6 +21,7 @@ About 90 s, 15 to 17 lines, about 40 scenes.
 ## Clearer videos (since 30 December 2026, the owner asked for more views, more subscribers and easier explanations)
 - **Topics:** big constructions and hidden things under the ground or the sea do best on this channel. Small machines and gadgets do worst. Pick topics from the first group.
 - **First line:** a strong question about the topic itself, with a surprising fact. Never start with a family story: viewers leave before the question comes.
+- **Bad first, then good (the owner's idea, 2 January 2027, from job 55 on):** lines 1 to 3 show the danger, the loss or the failure (a real event when there is one, never an invented one). Line 4 turns it round with "కానీ". Then every step is a problem and its answer, and the end is hopeful. No joke next to deaths. The first 20 seconds decide whether people stay, so the first pictures must show the danger itself.
 - **Explaining:** go step by step ("మొదటి పని, రెండో పని"), and say *why* each step is needed. Compare with something from daily life. Two or three short jokes in the whole video, not one in every scene.
 - **Like, subscribe, bell:** one short line about three quarters in, with a reason, before the last answer. Not at the very end: viewers leave as soon as it starts.
 - **Last line:** a question to answer in the comments.
