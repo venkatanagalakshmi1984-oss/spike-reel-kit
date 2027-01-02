@@ -1,0 +1,163 @@
+[
+ {
+  "shot": "jobs/55-channel-art/shots/logo",
+  "w": 1600,
+  "h": 1600,
+  "t": 0,
+  "out": "jobs/55-channel-art/art/1-logo-800.png",
+  "out_w": 800
+ },
+ {
+  "shot": "jobs/55-channel-art/shots/banner",
+  "w": 2560,
+  "h": 1440,
+  "t": 0,
+  "out": "jobs/55-channel-art/art/2-banner-2560x1440.png"
+ },
+ {
+  "shot": "jobs/50-gurthukostunnayi/shots/s17_kite",
+  "dur": 3.4,
+  "t": 1.6,
+  "out": "jobs/55-channel-art/art/thumb-gurthukostunnayi.jpg",
+  "caption": [
+   {
+    "text": "గుర్తుకొస్తున్నాయి!",
+    "top": 96,
+    "size": 116,
+    "color": "#ffe14a",
+    "rot": -3
+   },
+   {
+    "text": "చిన్ననాటి స్నేహం",
+    "top": 1560,
+    "size": 74,
+    "color": "#1c1612",
+    "bg": "#ffd23c"
+   }
+  ]
+ },
+ {
+  "shot": "jobs/51-vana-jallu/shots/r21_squeeze",
+  "dur": 2.17,
+  "t": 1.15,
+  "out": "jobs/55-channel-art/art/thumb-vana-jallu-part1.jpg",
+  "caption": [
+   {
+    "text": "ఒకే గొడుగు...",
+    "top": 215,
+    "size": 150,
+    "color": "#ffffff",
+    "rot": -3
+   },
+   {
+    "text": "ఐదుగురు!",
+    "top": 372,
+    "size": 190,
+    "color": "#ffe14a",
+    "rot": -3
+   },
+   {
+    "text": "PART 1",
+    "top": 1560,
+    "size": 74,
+    "color": "#1c1612",
+    "bg": "#ffd23c"
+   }
+  ]
+ },
+ {
+  "shot": "jobs/51-vana-jallu/shots/r31_goat",
+  "dur": 1.77,
+  "t": 1.45,
+  "out": "jobs/55-channel-art/art/thumb-vana-jallu-part2.jpg",
+  "caption": [
+   {
+    "text": "చున్నీ",
+    "top": 210,
+    "size": 190,
+    "color": "#ffffff",
+    "rot": -3
+   },
+   {
+    "text": "ఎక్కడ?!",
+    "top": 416,
+    "size": 200,
+    "color": "#ffe14a",
+    "rot": -3
+   },
+   {
+    "text": "PART 2",
+    "top": 1560,
+    "size": 74,
+    "color": "#1c1612",
+    "bg": "#ffd23c"
+   }
+  ]
+ },
+ {
+  "shot": "jobs/52-muta-mestri/shots/m09_vegdance",
+  "dur": 1.2,
+  "t": 0.62,
+  "out": "jobs/55-channel-art/art/thumb-muta-mestri.jpg",
+  "caption": [
+   {
+    "text": "కూరగాయల",
+    "top": 210,
+    "size": 170,
+    "color": "#ffffff",
+    "rot": -3
+   },
+   {
+    "text": "డాన్స్!",
+    "top": 446,
+    "size": 230,
+    "color": "#ffe14a",
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "shot": "jobs/53-vana-vana/shots/d07_eyes",
+  "dur": 2.67,
+  "t": 1.3,
+  "out": "jobs/55-channel-art/art/thumb-vana-vana.jpg",
+  "caption": [
+   {
+    "text": "పాప కళ్ళలో",
+    "top": 1330,
+    "size": 160,
+    "color": "#ffffff",
+    "rot": -3
+   },
+   {
+    "text": "నాన్న!",
+    "top": 1566,
+    "size": 230,
+    "color": "#ffe14a",
+    "rot": -3
+   }
+  ]
+ },
+ {
+  "shot": "jobs/54-gum-gumainchu/shots/g06_fire",
+  "dur": 2.3,
+  "t": 1.2,
+  "out": "jobs/55-channel-art/art/thumb-gum-gumainchu.jpg",
+  "caption": [
+   {
+    "text": "పల్లె",
+    "top": 210,
+    "size": 190,
+    "color": "#ffffff",
+    "rot": -3
+   },
+   {
+    "text": "సంక్రాంతి!",
+    "top": 416,
+    "size": 200,
+    "color": "#ffe14a",
+    "rot": -3
+   }
+  ]
+ }
+]
