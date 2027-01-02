@@ -27,8 +27,8 @@ export async function build() {
   for (let i = 0; i < 230; i++) { const x = 900 + h1(i) * 1660, y = h1(i + 300) * 640, r = .8 + h1(i + 600) ** 3 * 3; cir(g, x, y, r, `rgba(225,236,255,${.35 + h1(i + 20) * .65})`, 0); } light(g, 2300, 190, 330, '150,190,255', .5); cir(g, 2300, 190, 62, '#fff6da', 0); light(g, 2300, 190, 90, '255,255,240', .5);
   // people: outer ones are for the computer and the TV, the child with the lantern is for everybody
   const I = await Promise.all([['ravi', 'happy up grin'], ['malli', 'happy up smile m:blush'], ['mestri', 'happy up grin hips'], ['chinni', 'happy none grin GIVEL m:tooth+blush']].map(a => big(...a)));
-  light(g, 2150, 800, 620, '60,120,255', .3); person(g, I[0], 2446, 690, 88, { lx: -1, cool: .5, warm: .42, rim: '#ffb45a' }); person(g, I[2], 2215, 652, 100, { lx: -1, cool: .62, warm: .5 }); const LX = 1606, LY = 905; light(g, 1838, 800, 430, '255,150,50', .5); person(g, I[3], 1842, 664, 106, { lx: -1, cool: .34, warm: .5 });
-  lantern(g, LX, LY - 8, .72);
+  light(g, 2150, 800, 620, '60,120,255', .3); person(g, I[0], 2440, 700, 86, { lx: -1, cool: .5, warm: .42, rim: '#ffb45a' }); person(g, I[2], 2215, 674, 96, { lx: -1, cool: .62, warm: .5 }); const LX = 1606, LY = 905; light(g, 1838, 800, 430, '255,150,50', .5); person(g, I[3], 1842, 664, 106, { lx: -1, cool: .34, warm: .5 });
+  lantern(g, LX, LY - 40, .6);
   // the name
   const e = gold(g, 'బొమ్మల పల్లె', '800 $px "Baloo Tammudu 2"', TX - 8, 536, 722, { deep: 17 }); const f = gold(g, 'BOMMALA PALLE', '900 $px Montserrat', TX - 8, Math.max(e + 12, 744), 560, { deep: 7, bevel: .12, space: '7px', ramp: [[90, 70, 50], [190, 160, 120], [240, 222, 186], [255, 248, 226], [255, 255, 255]] });
   g.font = '800 46px "Baloo Tammudu 2"'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tg = 'పల్లె నవ్వులు  •  పాటలు  •  కథలు'; for (const [b, col] of [[30, 'rgba(90,170,255,.95)'], [12, 'rgba(140,200,255,.9)']]) { g.save(); g.shadowColor = col; g.shadowBlur = b; g.fillStyle = '#ffffff'; g.fillText(tg, TX - 44, f + 60); g.restore(); }
