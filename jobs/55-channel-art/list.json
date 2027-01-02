@@ -1,5 +1,27 @@
 [
  {
+  "shot": "jobs/55-channel-art/shots/banner-bg",
+  "w": 2560,
+  "h": 1440,
+  "t": 0.3,
+  "out": "jobs/55-channel-art/art/src-banner-backdrop.jpg"
+ },
+ {
+  "shot": "jobs/55-channel-art/shots/banner",
+  "w": 2560,
+  "h": 1440,
+  "t": 0,
+  "out": "jobs/55-channel-art/art/2-banner-2560x1440.png"
+ },
+ {
+  "shot": "jobs/55-channel-art/shots/logo-cine",
+  "w": 1600,
+  "h": 1600,
+  "t": 0,
+  "out": "jobs/55-channel-art/art/1-logo-cinema-800.png",
+  "out_w": 800
+ },
+ {
   "shot": "jobs/55-channel-art/shots/logo",
   "w": 1600,
   "h": 1600,
@@ -14,13 +36,6 @@
   "t": 0,
   "out": "jobs/55-channel-art/art/1-logo-name-800.png",
   "out_w": 800
- },
- {
-  "shot": "jobs/55-channel-art/shots/banner",
-  "w": 2560,
-  "h": 1440,
-  "t": 0,
-  "out": "jobs/55-channel-art/art/2-banner-2560x1440.png"
  },
  {
   "shot": "jobs/55-channel-art/shots/thumb-gurthu",
